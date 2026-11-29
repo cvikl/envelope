@@ -31,7 +31,7 @@ Every result carries a badge taken from the SDK's own `inferenceSource` report: 
 ## What can leave the browser
 
 ```json
-{"notice_type":"VALIDATION_NOTICE","window_open":true,"days_remaining":23,"items_not_found":["ITEMIZATION"],"debt_category":"MEDICAL","user_goal":"DO_NOT_RECOGNISE"}
+{"notice_type":"VALIDATION_NOTICE","window_open":true,"days_remaining":3,"items_not_found":[],"debt_category":"MEDICAL","user_goal":"DO_NOT_RECOGNISE"}
 ```
 
 Five codes and one number. The schema in `src/core/packet.ts` has no field that accepts free text, so a name, an address, an account number or a line of the letter has nowhere to travel. `src/core/guard.ts` validates the packet and scans the outbound prompt immediately before every cloud call. A second scan runs on the exact request body the Firebase AI Logic SDK hands to the network (`src/lib/evidence.ts`): it checks every value marked on the letter, every line of the letter and the details the person types for the reply, and a body that fails is not sent. The **Request evidence** screen shows each body that was sent, to compare with Chrome DevTools, Network.

@@ -13,7 +13,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "eval:serve": "ENVELOPE_EVAL=1 vite build --outDir out/eval-dist --emptyOutDir && vite preview --outDir out/eval-dist --port 5174",
-    "eval:score": "node scripts/score.mjs docs/results/final-nano-extended.json docs/results/final-rules-extended.json"
+    "eval:score": "node scripts/score.mjs docs/results/final-nano-extended.json docs/results/final-rules-extended.json",
+    "build:blaze": "node scripts/copy-ocr.mjs && tsc --noEmit && vite build --mode blaze"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
