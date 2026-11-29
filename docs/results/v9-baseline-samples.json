@@ -2,7 +2,7 @@
  "meta": {
   "measuredAt": "Sun Nov 29 2026 11:19:37 GMT+0100 (Central European Standard Time)",
   "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-  "note": "Bernard v9 onDevicePrompt and reviewRecord, unchanged"
+  "note": "v9 onDevicePrompt and reviewRecord, unchanged"
  },
  "rules": {
   "summary": {

@@ -1,4 +1,4 @@
-// Tests for the layers around Bernard's core: court lines, the grounding gate, the wording
+// Tests for the layers around the core: court lines, the grounding gate, the wording
 // rules, privacy marking, the network-boundary scan, the reminder and the extended letter set.
 import { describe, expect, it } from "vitest";
 import { courtDecision } from "../src/lib/courtLines";
@@ -16,7 +16,7 @@ const TODAY = "2026-11-29";
 const L = (texts: string[]) => numberLines(texts.map((text) => ({ text })));
 const BODY = cloudPrompt('{"notice_type":"VALIDATION_NOTICE","window_open":true,"days_remaining":23,"items_not_found":["ITEMIZATION"],"debt_category":"MEDICAL","user_goal":"DO_NOT_RECOGNISE"}');
 
-describe("court lines (our stricter layer beside Bernard's courtSignals)", () => {
+describe("court lines (a stricter layer beside courtSignals)", () => {
   it("stops on a summons with a case number", () => expect(courtDecision(L(["SUPERIOR COURT OF THE STATE OF CALIFORNIA, COUNTY OF FRESNO", "Harbor Point Recovery LLC, Plaintiff, Case No. CV-2026-4411", "SUMMONS"])).state).toBe("STOP"));
   it("a summons alone stops", () => expect(courtDecision(L(["SUMMONS"])).state).toBe("STOP"));
   it("does not stop a letter that only mentions possible legal action", () => expect(courtDecision(L(["If this account is not resolved, our client may consider legal action. No lawsuit has been filed."])).state).toBe("CLEAR"));

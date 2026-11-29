@@ -1,4 +1,4 @@
-// Bernard's rule: the letter text goes to readModel and nothing else, and chipModel, optionsModel
+// The one rule: the letter text goes to readModel and nothing else, and chipModel, optionsModel
 // and explainModel are called only from src/ai/packetCalls.ts. This test fails if any other file
 // imports them.
 import { expect, it } from "vitest";

@@ -119,7 +119,7 @@ export function App() {
     reset();
     setLetter(l);
     const texts = l.lines.map((x) => x.text);
-    // The court stop runs first, on plain code only. Bernard's rule, plus one stricter rule of ours:
+    // The court stop runs first, on plain code only. The core's rule, plus one stricter rule:
     // a summons alone stops; a single weaker signal asks the user to confirm.
     const b = courtSignals(texts);
     const ours = courtDecision(l.lines);

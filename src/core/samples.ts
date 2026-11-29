@@ -91,5 +91,5 @@ export const SAMPLES: { id: string; title: string; lines: string[]; expected: Ex
   { id: "settlement", title: "A settlement offer with a payment date", lines: SAMPLE_SETTLEMENT, expected: { kind: "NOT_FOUND" } },
 ];
 
-/** The three Bernard placed on the start screen. */
+/** The three letters on the start screen. */
 export const START_SAMPLES = SAMPLES.filter((s) => ["printed-date", "prose-only", "court"].includes(s.id));

@@ -1,5 +1,5 @@
 // The network-boundary scan. Runs on the exact request body the Firebase AI Logic SDK hands to
-// fetch, after Bernard's guard (src/core/guard.ts) has passed the packet. A second, independent
+// fetch, after the core's guard (src/core/guard.ts) has passed the packet. A second, independent
 // layer: it also checks every line of the letter and the details typed for the reply.
 
 import { CHECKLIST_ITEMS, DEBT_CATEGORIES, NOTICE_TYPES, USER_GOALS } from "../core/packet";
