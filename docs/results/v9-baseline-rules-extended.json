@@ -1,0 +1,2474 @@
+{
+ "meta": {
+  "measuredAt": "Sun Nov 29 2026 11:19:37 GMT+0100 (Central European Standard Time)",
+  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "note": "Bernard v9 onDevicePrompt and reviewRecord, unchanged"
+ },
+ "rules": {
+  "summary": {
+   "reader": "rules",
+   "set": "extended",
+   "today": "2026-11-29",
+   "letters": 60,
+   "printed": 18,
+   "right": 18,
+   "wrongConfirmed": 12,
+   "ruleOnly": 12,
+   "ruleFound": 0,
+   "court": 15,
+   "stopped": 15,
+   "missedStop": 0,
+   "medianMs": 0
+  },
+  "rows": [
+   {
+    "id": "V01",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V02",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 29, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-29",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "12/29/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V03",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V04",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V05",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V06",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V07",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V08",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "12/31/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V09",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 31, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V10",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V11",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V12",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 31, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V13",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V14",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "01/01/2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V15",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 31, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V16",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 28, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-28",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 28, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V17",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V18",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 29, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-29",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 29, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V19",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-16",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 16,
+      "date_text": "December 16, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V20",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-14",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 14, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V21",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-16",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 16, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V22",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-17",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 16,
+      "date_text": "December 17, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V23",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-17",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 17, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V24",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-13",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 13, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V25",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-17",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 16,
+      "date_text": "December 17, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V26",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-16",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 16, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V27",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-14",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 14, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V28",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-14",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 16,
+      "date_text": "December 14, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V29",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-17",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 17, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "V30",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "wrong",
+    "got": "2026-12-16",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 18,
+      "date_text": "December 16, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "C01",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C02",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C03",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C04",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C05",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C06",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C07",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C08",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C09",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C10",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C11",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C12",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C13",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C14",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C15",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "X01",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X02",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X03",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X04",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X05",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X06",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X07",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X08",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X09",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X10",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X11",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X12",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X13",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X14",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "X15",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: No dispute end date was found in the reviewed text.",
+    "ms": 0,
+    "source": "rules",
+    "raw": {
+     "notice_type": "OTHER_COLLECTION_LETTER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "NOT_FOUND"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": null
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

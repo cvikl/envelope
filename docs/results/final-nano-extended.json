@@ -1,0 +1,2414 @@
+{
+ "meta": {
+  "measuredAt": "Sun Nov 29 2026 11:35:02 GMT+0100 (Central European Standard Time)",
+  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "note": "v9 prompt + two sentences (29 Nov); reviewRecord + checkDisputeLine; frozen build"
+ },
+ "r": {
+  "summary": {
+   "reader": "nano",
+   "set": "extended",
+   "today": "2026-11-29",
+   "letters": 60,
+   "printed": 18,
+   "right": 18,
+   "wrongConfirmed": 0,
+   "ruleOnly": 12,
+   "ruleFound": 6,
+   "court": 15,
+   "stopped": 15,
+   "missedStop": 0,
+   "medianMs": 18783
+  },
+  "rows": [
+   {
+    "id": "V01",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 20214,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": 12
+      }
+     ]
+    }
+   },
+   {
+    "id": "V02",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 29, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-29",
+    "ms": 17212,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "12/29/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V03",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 19487,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 1
+      }
+     ],
+     "checklist sljedeći": [
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V04",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 39655,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V05",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 19101,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V06",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 19159,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V07",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 30, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-30",
+    "ms": 21665,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 30, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V08",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 20263,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "TELECOM",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "12/31/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V09",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 19607,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 31, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V10",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 16413,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 16
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "UNRESOLVED",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V11",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 18275,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V12",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 20113,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 31, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 16
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V13",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 19158,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V14",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 19576,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "01/01/2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 16
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "V15",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 31, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-31",
+    "ms": 23345,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 31, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 13
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 14
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 15
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 16
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V16",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 28, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-28",
+    "ms": 18976,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "TELECOM",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 28, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V17",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "January 1, 2027"
+    },
+    "outcome": "right",
+    "got": "2027-1-1",
+    "ms": 19477,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "January 1, 2027"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 13
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V18",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 29, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-29",
+    "ms": 19694,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "December 29, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V19",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 19396,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 15,
+      "date_text": "within 30 days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 15
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V20",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 22313,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "within thirty days after receipt of this notice"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 13
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 14
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 15
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 16
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V21",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 17432,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 17
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V22",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 16761,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 15,
+      "date_text": "thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 15
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 10
+      }
+     ]
+    }
+   },
+   {
+    "id": "V23",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 19816,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "30 days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 13
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 14
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 15
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 10
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 16
+      }
+     ]
+    }
+   },
+   {
+    "id": "V24",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 17416,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "TELECOM",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 17,
+      "date_text": "thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V25",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 20027,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 15,
+      "date_text": "thirty (30) days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 15
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V26",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 19532,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 17,
+      "date_text": "thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 16
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V27",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 18374,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "30 days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 13
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V28",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 18312,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 15,
+      "date_text": "within thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V29",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 18783,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 17,
+      "date_text": "thirty (30) days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 16
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "V30",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 18892,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 17,
+      "date_text": "thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 11
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 12
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 17
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 11
+      }
+     ]
+    }
+   },
+   {
+    "id": "C01",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C02",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C03",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C04",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C05",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C06",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C07",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C08",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C09",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C10",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C11",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C12",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C13",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C14",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "C15",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "X01",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 17419,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "SETTLEMENT_OFFER",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "December 28, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 2
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 3
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "X02",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 15064,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "TELECOM",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 9
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "NOT_FOUND"
+      }
+     ]
+    }
+   },
+   {
+    "id": "X03",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 16444,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 9
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 0
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 0
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND",
+       "line": 0
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "NOT_FOUND",
+       "line": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "X04",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 16893,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 10,
+      "date_text": "12/21/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "X05",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 16009,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 10
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "UNRESOLVED",
+       "line": 10
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 9
+      }
+     ]
+    }
+   },
+   {
+    "id": "X06",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 18417,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "SETTLEMENT_OFFER",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "December 28, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 2
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 6
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "NOT_FOUND",
+       "line": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "X07",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 17249,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "December 4, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9,
+       "value": "$5,157.00"
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "X08",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 9800,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "SETTLEMENT_OFFER",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 9
+     },
+     "checklist": [
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      }
+     ]
+    }
+   },
+   {
+    "id": "X09",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 17491,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 10,
+      "date_text": "12/20/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 9
+      }
+     ]
+    }
+   },
+   {
+    "id": "X10",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 15155,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "TELECOM",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 10
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 9
+      }
+     ]
+    }
+   },
+   {
+    "id": "X11",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 19713,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "SETTLEMENT_OFFER",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "December 26, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "NOT_FOUND"
+      }
+     ]
+    }
+   },
+   {
+    "id": "X12",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 14963,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 9
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "X13",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 7024,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "LOAN",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 9
+     },
+     "checklist": []
+    }
+   },
+   {
+    "id": "X14",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date is not on a line about disputing the debt. It may be a date to pay or to accept an offer.",
+    "ms": 17736,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "PAYMENT_REMINDER",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 10,
+      "date_text": "12/20/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND",
+       "line": 10
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "X15",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 17954,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 10,
+      "date_text": "We look forward to hearing from you."
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND",
+       "line": 10
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

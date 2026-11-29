@@ -4,19 +4,46 @@
 // and the reason is shown. src/lib/evidence.ts scans the real request body again at the network
 // boundary, so the guard runs twice: on what we build, and on what the SDK actually sends.
 
-import { scanForIdentity, type Identity } from "../core/guard";
+import { guardOutbound, scanForIdentity, type Identity } from "../core/guard";
 import { chipPrompt, cloudPrompt, optionsPrompt, type QuestionChip } from "../core/prompts";
+import { CHECKLIST_ITEMS, DEBT_CATEGORIES, NOTICE_TYPES, USER_GOALS } from "../core/packet";
 import { deviceDate } from "../lib/findDates";
 import { withRetry, type FailureKind } from "../lib/errors";
 import { gate, type GateResult } from "../lib/grounding";
 import { refusedWording } from "../lib/wording";
-import { chipModel, cloudPolicy, explainModel, optionsModel } from "./firebase";
+import { chipModel, cloudPolicy, deviceStatus, explainModel, optionsModel } from "./firebase";
 
 let identity: Identity = {};
+
+// Words of our own fixed prompts. A word such as "State" in "100 State Street" is also in the
+// prompt ("state law"), so the part-by-part identity scan would block every call. Such words are
+// removed from the identity values before the scan; whole values, numbers, amounts and e-mails
+// are still checked, and the network-boundary scan (src/lib/evidence.ts) checks again.
+const PROMPT_WORDS = new Set(
+  [cloudPrompt(""), chipPrompt("", "WHAT_IS_THIS_LETTER"), chipPrompt("", "WHAT_HAPPENS_IF_I_DISPUTE"), chipPrompt("", "WHAT_IF_THE_WINDOW_HAS_CLOSED"), chipPrompt("", "WHAT_SHOULD_I_KEEP"), optionsPrompt(""), ...NOTICE_TYPES, ...CHECKLIST_ITEMS, ...DEBT_CATEGORIES, ...USER_GOALS]
+    .join(" ").toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 5),
+);
+const strip = (v?: string) => v?.split(/\s+/).filter((w) => !PROMPT_WORDS.has(w.toLowerCase().replace(/[^a-z]/g, ""))).join(" ") || undefined;
+
 /** The values the scan looks for: the letter's marked identity and what the user typed locally. */
-export const setScanIdentity = (id: Identity) => (identity = id);
+export const setScanIdentity = (id: Identity) =>
+  (identity = { name: strip(id.name), address: strip(id.address), account: id.account, email: id.email, phone: id.phone, extra: (id.extra ?? []).map(strip).filter((x): x is string => !!x) });
 
 export class Blocked extends Error {}
+
+/** The guard runs again immediately before every call: the body must be exactly what guardOutbound makes of it. */
+function guarded(body: string): string {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    throw new Blocked("Blocked before sending: the packet is not valid JSON.");
+  }
+  const g = guardOutbound(parsed, identity);
+  if (!g.ok) throw new Blocked(`Blocked before sending: ${g.reasons.join("; ")}.`);
+  if (g.body !== body) throw new Blocked("Blocked before sending: the packet is not in its checked form.");
+  return g.body;
+}
 
 function scanned(prompt: string): string {
   const hits = scanForIdentity(prompt, identity);
@@ -43,7 +70,7 @@ export interface Explanation {
 /** ONLY_IN_CLOUD with Grounding with Google Search. */
 export async function explainRules(body: string, onRetry?: (n: number, k: FailureKind) => void): Promise<Explanation> {
   await cloudAllowed();
-  const prompt = scanned(cloudPrompt(body));
+  const prompt = scanned(cloudPrompt(guarded(body)));
   const res = await withRetry(() => explainModel.generateContent(prompt), { onRetry });
   const r = res.response;
   const g = gate(r.text(), r.candidates?.[0]?.groundingMetadata, deviceDate());
@@ -56,14 +83,21 @@ export async function explainRules(body: string, onRetry?: (n: number, k: Failur
 
 /** PREFER_IN_CLOUD. Offline it falls back to the device, which is safe: the input is the packet. */
 export async function explainOptions(body: string): Promise<ModelText> {
-  const prompt = scanned(optionsPrompt(body));
+  await cloudAllowed();
+  const prompt = scanned(optionsPrompt(guarded(body)));
   const res = await withRetry(() => optionsModel.generateContent(prompt));
   return checked({ text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" });
 }
 
 /** PREFER_ON_DEVICE. The input is the packet and a fixed question, so the cloud fallback is safe. */
 export async function answerChip(body: string, chip: QuestionChip): Promise<ModelText> {
-  const prompt = scanned(chipPrompt(body, chip));
+  // With the cloud switched off, a chip may run only if Gemini Nano is on this device.
+  try {
+    await cloudAllowed();
+  } catch (e) {
+    if ((await deviceStatus()) !== "available") throw e;
+  }
+  const prompt = scanned(chipPrompt(guarded(body), chip));
   const res = await withRetry(() => chipModel.generateContent(prompt));
   return checked({ text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" });
 }

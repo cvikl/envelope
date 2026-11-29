@@ -130,4 +130,25 @@ describe("Firebase AI Logic hybrid inference, through the real SDK", () => {
     await expect(explainRules(guarded().replace("MEDICAL", "Maria Delgado"))).rejects.toThrow(/Blocked before sending/);
     expect(sent).toHaveLength(0);
   });
+
+  it("an address with words from our own prompt (State Street, Federal Way) does not block a clean call", async () => {
+    const { explainRules, setScanIdentity } = await import("../src/ai/packetCalls");
+    setScanIdentity({ name: "Pat Person", address: "100 State Street, Federal Way, WA 98003", extra: ["100 State Street, Federal Way, WA 98003", "Plain Road"] });
+    await expect(explainRules(guarded())).resolves.toBeTruthy();
+    expect(sent).toHaveLength(1);
+  });
+
+  it("a packet changed after the guard (an extra field, or not in its checked form) is blocked before any request", async () => {
+    const { explainRules, explainOptions, answerChip, setScanIdentity } = await import("../src/ai/packetCalls");
+    setScanIdentity({});
+    const body = guarded();
+    const extra = JSON.stringify({ ...JSON.parse(body), note: "hello" });
+    const reordered = JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(body)).reverse()));
+    for (const bad of [extra, reordered, "not json"]) {
+      await expect(explainRules(bad)).rejects.toThrow(/Blocked before sending/);
+      await expect(explainOptions(bad)).rejects.toThrow(/Blocked before sending/);
+      await expect(answerChip(bad, "WHAT_SHOULD_I_KEEP")).rejects.toThrow(/Blocked before sending/);
+    }
+    expect(sent).toHaveLength(0);
+  });
 });

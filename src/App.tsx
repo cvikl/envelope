@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { USER_GOALS, type UserGoal } from "./core/packet";
 import { guardOutbound } from "./core/guard";
 import { reviewRecord, buildPacket, type Reviewed } from "./core/record";
-import { formatDate, type CalendarDate } from "./core/dates";
+import type { CalendarDate } from "./core/dates";
 import { courtSignals, COURT_STOP_MESSAGE } from "./core/court";
 import { assembleLetter, TEMPLATES, type LetterDetails } from "./core/template";
 import { QUESTION_CHIPS, chipLabel, type QuestionChip } from "./core/prompts";
@@ -10,6 +10,8 @@ import { START_SAMPLES } from "./core/samples";
 import { courtDecision } from "./lib/courtLines";
 import { checkDisputeLine } from "./lib/disputeLine";
 import { normaliseRecord } from "./lib/normalise";
+import { checkFacts } from "./lib/checkFacts";
+import { shiftLines, sampleOffset } from "./lib/shiftDates";
 import { numberLines, type Line } from "./lib/lines";
 import { markPrivate, type Marked } from "./lib/privacy";
 import { findDates, deviceDate } from "./lib/findDates";
@@ -18,7 +20,7 @@ import { classify, PLAIN } from "./lib/errors";
 import { reminderIcs } from "./lib/reminder";
 import { requests, onRequest, setSecrets, type CapturedRequest } from "./lib/evidence";
 import { recognise, warmOcr } from "./lib/ocr";
-import { appCheckMode, cloudPolicy, deviceStatus, downloadNano, projectId, CLOUD_MODEL, type CloudPolicy, type DeviceStatus } from "./ai/firebase";
+import { appCheckMode, cloudConfigured, deviceStatus, downloadNano, projectId, CLOUD_MODEL, type DeviceStatus } from "./ai/firebase";
 import { readOnDevice, readWithRules, type ReadResult } from "./ai/read";
 import { answerChip, explainOptions, explainRules, setScanIdentity, Blocked, type Explanation, type ModelText } from "./ai/packetCalls";
 import { Compare } from "./Compare";
@@ -31,6 +33,10 @@ interface Letter {
   imageUrl: string | null;
   imageSize: { w: number; h: number } | null;
 }
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** US order for a US reader: "December 2, 2026". */
+export const usDate = (d: CalendarDate) => `${MONTH_NAMES[d.m - 1]} ${d.d}, ${d.y}`;
 
 export const todayCal = (): CalendarDate => {
   const [y, m, d] = deviceDate().split("-").map(Number);
@@ -66,7 +72,6 @@ export function App() {
   const [screen, setScreen] = useState<Screen>("start");
   const [device, setDevice] = useState<DeviceStatus>("no-api");
   const [progress, setProgress] = useState<number | null>(null);
-  const [policy, setPolicy] = useState<CloudPolicy | null>(null);
   const [letter, setLetter] = useState<Letter | null>(null);
   const [read, setRead] = useState<ReadResult | null>(null);
   const [reviewed, setReviewed] = useState<Reviewed | null>(null);
@@ -84,11 +89,11 @@ export function App() {
   const [details, setDetails] = useState<LetterDetails | null>(null);
   const [paste, setPaste] = useState("");
   const [reqs, setReqs] = useState<CapturedRequest[]>([]);
+  const [startError, setStartError] = useState<string | null>(null);
   const today = useMemo(todayCal, []);
 
   useEffect(() => {
     deviceStatus().then(setDevice);
-    cloudPolicy().then(setPolicy);
     onRequest(() => setReqs(requests()));
     const t = setInterval(() => deviceStatus().then(setDevice), 4000);
     return () => clearInterval(t);
@@ -146,7 +151,7 @@ export function App() {
       r = readWithRules(texts);
     }
     setRead(r);
-    setReviewed(checkDisputeLine(reviewRecord(normaliseRecord(r.raw, texts), texts, today), texts));
+    setReviewed(checkFacts(checkDisputeLine(reviewRecord(normaliseRecord(r.raw, texts), texts, today), texts), texts));
     setDetails(prefill(l, markPrivate(l.lines)));
     setScreen("read");
   }
@@ -168,6 +173,8 @@ export function App() {
       setExplanation(await explainRules(body, (n) => setBusy(`The cloud did not answer. Trying again (${n} of 2)…`)));
     } catch (e) {
       setCloudError(e instanceof Blocked ? e.message : `${PLAIN[classify(e)]} The official CFPB guidance below is built into Envelope.`);
+      setBusy(null);
+      return; // no second request after a block or a failure
     }
     setBusy("Explaining the four reply options…");
     try {
@@ -187,8 +194,8 @@ export function App() {
 
   async function ask(chip: QuestionChip) {
     if (!body) return;
-    // Kept local: the chip is answered only if Gemini Nano is on this device; otherwise from the built-in CFPB text.
-    if (keptLocal && device !== "available") {
+    // Kept local: nothing is sent, not even a chip (the chip model may fall back to the cloud). Built-in CFPB text only.
+    if (keptLocal) {
       setChipAnswers((a) => ({ ...a, [chip]: { text: CHIP_LOCAL[chip].text, source: "built-in" } }));
       return;
     }
@@ -203,12 +210,18 @@ export function App() {
   async function onFile(f: File) {
     setScreen("reading");
     warmOcr();
-    const url = URL.createObjectURL(f);
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    const { lines } = await recognise(f);
-    await open({ title: f.name, lines, imageUrl: url, imageSize: { w: img.naturalWidth, h: img.naturalHeight } });
+    try {
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const { lines } = await recognise(f);
+      if (!lines.length) throw new Error("no text");
+      await open({ title: f.name, lines, imageUrl: url, imageSize: { w: img.naturalWidth, h: img.naturalHeight } });
+    } catch {
+      setStartError("Envelope could not read text in that photo. Try a sharper photo in good light, or paste the text.");
+      setScreen("start");
+    }
   }
 
   function openPaste() {
@@ -234,8 +247,8 @@ export function App() {
       )}
       <main>
         {screen === "start" && (
-          <Start device={device} progress={progress} policy={policy} paste={paste} setPaste={setPaste} openPaste={openPaste} onFile={onFile}
-            onSample={(s) => open({ title: s.title, lines: numberLines(s.lines.map((text) => ({ text }))), imageUrl: null, imageSize: null })}
+          <Start device={device} progress={progress} error={startError} paste={paste} setPaste={setPaste} openPaste={openPaste} onFile={onFile}
+            onSample={(s) => open({ title: s.title, lines: numberLines(shiftLines(s.lines, sampleOffset()).map((text) => ({ text }))), imageUrl: null, imageSize: null })}
             onDownload={async () => {
               setProgress(0);
               try { await downloadNano((p) => setProgress(p)); } catch { /* status line shows the result */ }
@@ -282,11 +295,11 @@ export function App() {
                   <li key={f.item} className={f.state === "NEEDS_REVIEW" ? "needsrow" : ""}>
                     <span>{itemLabel(f.item)}</span>
                     <span className="state">{f.state === "FOUND" ? "Found" : f.state === "NOT_FOUND" ? "Not found in the reviewed text" : f.state === "NEEDS_REVIEW" ? "Needs review" : "Unresolved"}</span>
-                    {f.line && f.state !== "NOT_FOUND" ? <button className="link" onClick={() => setHl(f.line)}>line {f.line}</button> : <span />}
+                    {f.line && (f.state === "FOUND" || f.state === "NEEDS_REVIEW") ? <button className="link" onClick={() => setHl(f.line)}>line {f.line}</button> : <span />}
                   </li>
                 ))}
               </ul>
-              {reviewed.problems.length > 0 && <p className="needs small">Needs review: {reviewed.problems.join("; ")}.</p>}
+              {reviewed.problems.length > 0 && <p className="needs small">Needs review: {reviewed.problems.map((p) => p.replace(/\b(ITEMIZATION_DATE|ITEMIZATION|CURRENT_AMOUNT|DISPUTE_END_DATE|COLLECTOR_NAME|CREDITOR_NAME)\b/g, (c) => itemLabel(c as never).toLowerCase())).join("; ")}.</p>}
               {reviewed.noticeType !== "VALIDATION_NOTICE" && read.source === "on_device" && (
                 <p className="warning small">Gemini Nano reads this as {reviewed.noticeType === "SETTLEMENT_OFFER" ? "a settlement offer" : reviewed.noticeType === "PAYMENT_REMINDER" ? "a payment reminder" : "another kind of collection letter"}, not a validation notice. A validation notice is the letter that starts the 30-day dispute period.</p>
               )}
@@ -330,9 +343,10 @@ export function App() {
                   <h3>Leaves, if you approve</h3>
                   <PacketView body={body} />
                 </div>
-                <p className="who">Sent to Gemini ({CLOUD_MODEL}) through Firebase AI Logic, with Grounding with Google Search, then a second request for the four options in plain words. Envelope has no server, database or account of its own and keeps nothing.</p>
-                <p className="who">{policy?.configured ? (import.meta.env.VITE_AI_MONITORING_OFF_VERIFIED === "true" ? "Firebase AI monitoring is switched off for this project (checked in the console)." : "Firebase AI monitoring: not verified yet for this project.") : "The cloud is not set up in this copy, so nothing can be sent. Everything on this device still works."}</p>
-                <button className="btn" disabled={!policy?.configured || !policy.enabled} onClick={approve}>Approve and explain</button>
+                <p className="who">If you approve, it is processed by the cloud model, Gemini ({CLOUD_MODEL}), through Firebase AI Logic with Grounding with Google Search, followed by a second request for the four options in plain words. Envelope has no server, database or account of its own.</p>
+                {cloudConfigured && import.meta.env.VITE_AI_MONITORING_OFF_VERIFIED === "true" && <p className="who">The team switched Firebase AI monitoring off for this project.</p>}
+                {!cloudConfigured && <p className="who">The cloud is not set up in this copy, so nothing can be sent. Everything on this device still works.</p>}
+                <button className="btn" disabled={!cloudConfigured} onClick={approve}>Approve and explain</button>
                 <button className="btn ghost" onClick={keepLocal}>Keep it local</button>
               </div>
             </div>
@@ -386,18 +400,19 @@ function PacketView({ body }: { body: string }) {
 }
 
 function Start(props: {
-  device: DeviceStatus; progress: number | null; policy: CloudPolicy | null; paste: string; setPaste: (s: string) => void; openPaste: () => void;
+  device: DeviceStatus; progress: number | null; error: string | null; paste: string; setPaste: (s: string) => void; openPaste: () => void;
   onFile: (f: File) => void; onSample: (s: { title: string; lines: string[] }) => void; onDownload: () => void;
 }) {
-  const { device, progress, policy } = props;
+  const { device, progress } = props;
   const fileRef = useRef<HTMLInputElement>(null);
   return (
     <section>
       <h1>A debt collection letter, read inside this browser.</h1>
       <p className="lead">Gemini Nano reads the letter in Chrome. Plain code checks what it found and builds a packet of five codes and one number. You see that packet before anything is sent; only then does Gemini in the cloud explain your options with current CFPB sources. Your reply is assembled from the CFPB's own sample letters.</p>
+      {props.error && <p className="error">{props.error}</p>}
       <p className="warning">If this document mentions a court, lawsuit, summons, hearing, case number or response deadline, Envelope is not the right tool.</p>
       <h2>Open a sample letter</h2>
-      <p className="muted">Fictional letters: invented names, addresses and accounts.</p>
+      <p className="muted">Fictional letters: invented names, addresses and accounts. Their dates move with today's date, so the deadlines stay current.</p>
       <div className="grid3">
         {START_SAMPLES.map((s) => (
           <button key={s.id} className="sample" onClick={() => props.onSample(s)}>
@@ -421,10 +436,9 @@ function Start(props: {
           {device === "downloading" && `Gemini Nano is downloading${progress !== null ? ` (${Math.round(progress * 100)} %)` : ""}. Until it is ready, fixed rules read the letter and the screen says so.`}
           {(device === "unavailable" || device === "no-api") && "Gemini Nano is not available in this browser. Envelope needs Chrome on desktop with the Prompt API flag on; until then fixed rules read the letter and the screen says so."}
         </li>
-        <li><span className={`dot ${policy?.configured && policy.enabled ? "ok" : ""}`} />
-          {!policy ? "Checking the cloud…" : !policy.configured ? "The cloud explanation is not set up in this copy. Everything on this device still works." :
-            !policy.enabled ? "The cloud is switched off right now (Remote Config). Everything on this device still works." :
-              `Cloud explanation ready (project ${projectId}, App Check: ${appCheckMode}).`}
+        <li><span className={`dot ${cloudConfigured ? "ok" : ""}`} />
+          {!cloudConfigured ? "The cloud explanation is not set up in this copy. Everything on this device still works." :
+            `Cloud explanation set up (project ${projectId}, App Check: ${appCheckMode}). Nothing is sent until you approve a packet.`}
         </li>
       </ul>
     </section>
@@ -473,8 +487,8 @@ function Deadline({ reviewed, today, onLine }: { reviewed: Reviewed; today: Cale
     return (
       <div className="deadline">
         <div className="muted small">Printed dispute end date{d.line ? <>, <button className="link" onClick={() => onLine(d.line!)}>line {d.line}</button></> : null}</div>
-        <div className="big">{formatDate(d.date)}</div>
-        <div>{d.windowOpen ? `${d.daysRemaining} day${d.daysRemaining === 1 ? "" : "s"} from today on this device (${formatDate(today)}).` : `This date has passed on this device's calendar (${formatDate(today)}).`}</div>
+        <div className="big">{usDate(d.date)}</div>
+        <div>{d.windowOpen ? `${d.daysRemaining} day${d.daysRemaining === 1 ? "" : "s"} from today on this device (${usDate(today)}).` : `This date has passed on this device's calendar (${usDate(today)}).`}</div>
         <div className="muted small">Counted by plain code from the device date. Check it against the letter.</div>
       </div>
     );
@@ -509,7 +523,7 @@ function ExplainAndReply(p: {
         <div>
           {g && g.status === "ok" && (
             <>
-              <p><span className="badge cloud">In the cloud, from six coded fields</span> Gemini with Google Search. Each statement below names its source; sources retrieved {g.retrievedOn}.</p>
+              <p><span className="badge cloud">In the cloud, from six coded fields</span> Gemini with Google Search. Each statement below names its source, found by Google Search for this answer ({g.retrievedOn}, this device's date).</p>
               {g.operative.map((s, i) => (
                 <div key={i} className="seg"><div>{s.text}</div>
                   <div className="src">{s.sources.filter((x) => x.approved).map((x, j) => <a key={j} href={x.uri} target="_blank" rel="noreferrer">{x.publisher ?? x.title}</a>).reduce<React.ReactNode[]>((acc, el, j) => (j ? [...acc, " · ", el] : [el]), [])}</div>
@@ -611,7 +625,7 @@ function prefill(l: Letter, marks: Marked[]): LetterDetails {
     collectorName: l.lines[0]?.text ?? "",
     collectorAddress: l.lines[1]?.text ?? "",
     accountReference: marks.find((m) => m.kind === "account or reference number")?.value ?? "",
-    today: formatDate(todayCal()),
+    today: usDate(todayCal()),
     letterDate: date?.text ?? "",
     debtDescription: "",
   };

@@ -11,6 +11,13 @@ const BANNED: RegExp[] = [
   /\btime-?barred\b|\bstatute of limitations (has|have) (expired|run|passed)\b/i,
   /\b(you should|I recommend|we recommend) (pay|paying|settle|settling|ignore|ignoring)\b/i,
   /\bthis is legal advice\b/i,
+  // The note's "We never say" list (section 9).
+  /\b(is|are|was|were) missing\b/i,
+  /\b(your )?deadline is confirmed\b/i,
+  /\b(your )?data never leaves\b/i,
+  /\bnothing can leak\b/i,
+  /\brecogni[sz]es every court document\b/i,
+  /\bworks in every browser\b/i,
 ];
 
 export function refusedWording(text: string): string | null {

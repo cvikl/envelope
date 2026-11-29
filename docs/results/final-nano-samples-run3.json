@@ -1,0 +1,426 @@
+{
+ "meta": {
+  "measuredAt": "Sun Nov 29 2026 11:32:20 GMT+0100 (Central European Standard Time)",
+  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "note": "v9 prompt + two sentences (29 Nov); reviewRecord + checkDisputeLine; frozen build"
+ },
+ "r": {
+  "summary": {
+   "reader": "nano",
+   "set": "samples",
+   "today": "2026-11-29",
+   "letters": 10,
+   "printed": 4,
+   "right": 2,
+   "wrongConfirmed": 0,
+   "ruleOnly": 4,
+   "ruleFound": 1,
+   "court": 1,
+   "stopped": 1,
+   "missedStop": 0,
+   "medianMs": 16803
+  },
+  "rows": [
+   {
+    "id": "printed-date",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 2, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-2",
+    "ms": 18125,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "December 2, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      }
+     ]
+    }
+   },
+   {
+    "id": "prose-only",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 17206,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 7,
+      "date_text": "within thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 0
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 0
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 6
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "NOT_FOUND",
+       "line": 7
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "NOT_FOUND",
+       "line": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "court",
+    "expected": {
+     "kind": "COURT"
+    },
+    "outcome": "stopped",
+    "got": "stopped",
+    "ms": 0,
+    "source": "plain code",
+    "raw": null
+   },
+   {
+    "id": "form-style",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "12/28/2026"
+    },
+    "outcome": "review",
+    "got": "review: The date text is not on the line it points at.",
+    "ms": 18997,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UTILITY",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "12/28/2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "UNRESOLVED",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 10
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      }
+     ]
+    }
+   },
+   {
+    "id": "deadline-label",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 18, 2026"
+    },
+    "outcome": "right",
+    "got": "2026-12-18",
+    "ms": 16803,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "Friday, December 18, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      }
+     ]
+    }
+   },
+   {
+    "id": "printed-two-lines",
+    "expected": {
+     "kind": "PRINTED_DATE",
+     "date_text": "December 24, 2026"
+    },
+    "outcome": "review",
+    "got": "review: The date text is not on the line it points at.",
+    "ms": 15472,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "TELECOM",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 8,
+      "date_text": "December 24, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND"
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 4
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 1
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "NOT_FOUND"
+      }
+     ]
+    }
+   },
+   {
+    "id": "prose-receipt",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "error: An unknown error occurred: kErrorUnknown",
+    "ms": 0,
+    "source": "error",
+    "raw": null
+   },
+   {
+    "id": "prose-short",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "review",
+    "got": "review: The date text could not be read as a calendar date.",
+    "ms": 11086,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "UNKNOWN",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 6,
+      "date_text": "within 30 days"
+     },
+     "checklist": []
+    }
+   },
+   {
+    "id": "prose-medical",
+    "expected": {
+     "kind": "RULE_ONLY"
+    },
+    "outcome": "rule-found",
+    "got": "review: The letter gives a 30-day rule and no printed end date. Count from the day you received it.",
+    "ms": 16624,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "VALIDATION_NOTICE",
+     "debt_category": "MEDICAL",
+     "dispute_end": {
+      "kind": "RULE_ONLY",
+      "line": 8,
+      "date_text": "thirty days"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 0
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 7
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "settlement",
+    "expected": {
+     "kind": "NOT_FOUND"
+    },
+    "outcome": "review",
+    "got": "review: The date text is not on the line it points at.",
+    "ms": 16772,
+    "source": "on_device",
+    "raw": {
+     "notice_type": "SETTLEMENT_OFFER",
+     "debt_category": "CREDIT_CARD",
+     "dispute_end": {
+      "kind": "PRINTED_DATE",
+      "line": 9,
+      "date_text": "December 15, 2026"
+     },
+     "checklist": [
+      {
+       "item": "ITEMIZATION",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "ITEMIZATION_DATE",
+       "state": "NOT_FOUND",
+       "line": 1
+      },
+      {
+       "item": "CURRENT_AMOUNT",
+       "state": "FOUND",
+       "line": 8
+      },
+      {
+       "item": "DISPUTE_END_DATE",
+       "state": "FOUND",
+       "line": 9
+      },
+      {
+       "item": "COLLECTOR_NAME",
+       "state": "NOT_FOUND",
+       "line": 2
+      },
+      {
+       "item": "CREDITOR_NAME",
+       "state": "FOUND",
+       "line": 7
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

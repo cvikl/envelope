@@ -11,8 +11,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "eval": "ENVELOPE_EVAL=1 vite build --outDir out/eval-dist --emptyOutDir && node scripts/eval.mjs --serve out/eval-dist",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval:serve": "ENVELOPE_EVAL=1 vite build --outDir out/eval-dist --emptyOutDir && vite preview --outDir out/eval-dist --port 5174",
+    "eval:score": "node scripts/score.mjs docs/results/final-nano-extended.json docs/results/final-rules-extended.json"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

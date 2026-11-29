@@ -91,3 +91,13 @@ describe("misc", () => {
     expect(ls.filter((l) => l.kind === "confusing").length).toBe(15);
   });
 });
+
+describe("sample dates follow the device date", () => {
+  it("shifts every date in its own format and fixes the weekday", async () => {
+    const { shiftText, sampleOffset } = await import("../src/lib/shiftDates");
+    expect(sampleOffset("2026-12-11")).toBe(12);
+    expect(shiftText("Last day to dispute in writing: Friday, December 18, 2026.", 12)).toBe("Last day to dispute in writing: Wednesday, December 30, 2026.");
+    expect(shiftText("Call or write to us by 12/28/2026 to dispute", 12)).toBe("Call or write to us by 01/09/2027 to dispute");
+    expect(shiftText("As of June 1, 2026, you owed $1,190.00.", 0)).toBe("As of June 1, 2026, you owed $1,190.00.");
+  });
+});

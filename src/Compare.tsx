@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { SAMPLES, type Expected } from "./core/samples";
+import { SAMPLES as RAW_SAMPLES, type Expected } from "./core/samples";
+import { shiftLines, shiftText, sampleOffset } from "./lib/shiftDates";
 import { reviewRecord, type Reviewed } from "./core/record";
 import { courtSignals } from "./core/court";
-import { parsePrintedDate, formatDate, type CalendarDate } from "./core/dates";
+import { parsePrintedDate, type CalendarDate } from "./core/dates";
 import { readOnDevice, readWithRules } from "./ai/read";
 import type { DeviceStatus } from "./ai/firebase";
 import { checkDisputeLine } from "./lib/disputeLine";
@@ -29,6 +30,14 @@ export function score(expected: Expected, rev: Reviewed | null, stopped: boolean
   return expected.kind === "RULE_ONLY" && kind === "RULE_ONLY" ? "rule-found" : "review";
 }
 
+// The panel shows the samples with their dates moved to today, like the start screen.
+const OFFSET = sampleOffset();
+const SAMPLES = RAW_SAMPLES.map((s) => ({
+  ...s,
+  lines: shiftLines(s.lines, OFFSET),
+  expected: s.expected.kind === "PRINTED_DATE" ? { kind: "PRINTED_DATE" as const, date_text: shiftText(s.expected.date_text, OFFSET) } : s.expected,
+}));
+
 interface Row { rules: Outcome; rulesText: string; nano?: Outcome; nanoText?: string; nanoMs?: number; nanoSource?: string }
 
 const LABEL: Record<Outcome, string> = {
@@ -38,14 +47,15 @@ const CLS: Record<Outcome, string> = { right: "ok", review: "rev", wrong: "bad",
 
 function describe(rev: Reviewed | null): string {
   if (!rev) return "";
-  return rev.deadline.state === "confirmed" ? formatDate(rev.deadline.date) : rev.deadline.reason;
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return rev.deadline.state === "confirmed" ? `${MONTHS[rev.deadline.date.m - 1]} ${rev.deadline.date.d}, ${rev.deadline.date.y}` : rev.deadline.reason;
 }
 
 export function Compare({ device, today, onBack }: { device: DeviceStatus; today: CalendarDate; onBack: () => void }) {
   const [rows, setRows] = useState<Row[]>(() =>
     SAMPLES.map((s) => {
       const stopped = courtSignals(s.lines).stop;
-      const raw = stopped ? null : readWithRules(s.lines).raw;
+      const raw = stopped ? null : normaliseRecord(readWithRules(s.lines).raw, s.lines);
       const rev = raw ? checkDisputeLine(reviewRecord(raw, s.lines, today), s.lines) : null;
       return { rules: score(s.expected, rev, stopped, raw), rulesText: stopped ? "Court signals" : describe(rev) };
     }),

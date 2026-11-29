@@ -25,7 +25,8 @@ export default defineConfig({
   plugins: [react(), saveResults],
   build: {
     target: "es2022",
-    sourcemap: true,
+    // No source maps in the hosted build (the code is public in the repository anyway).
+    sourcemap: false,
     rollupOptions: { input: process.env.ENVELOPE_EVAL ? { index: "index.html", eval: "eval.html" } : { index: "index.html" } },
   },
   test: {

@@ -37,23 +37,25 @@ export type AppCheckMode = "recaptcha-enterprise" | "recaptcha-v3" | "debug" | "
 function setupAppCheck(app: FirebaseApp): AppCheckMode {
   const enterpriseKey: string | undefined = env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
   const v3Key: string | undefined = env.VITE_RECAPTCHA_V3_SITE_KEY;
-  const debug: string | undefined = env.VITE_APPCHECK_DEBUG;
-  const debugOn = !!debug && debug !== "false";
-  // Debug provider only on localhost; never shipped to the hosted app.
-  if (debugOn && ["localhost", "127.0.0.1"].includes(location.hostname)) {
-    (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = debug === "true" ? true : debug;
+  // Debug provider: only the value "true", only on localhost, and only in the dev server. A debug
+  // token string is never read from the environment, so none can be built into the public bundle.
+  const debugOn = import.meta.env.DEV && env.VITE_APPCHECK_DEBUG === "true" && ["localhost", "127.0.0.1"].includes(location.hostname);
+  // Tokens are fetched on the first cloud call, not at page load.
+  const auto = false;
+  if (debugOn) {
+    (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
     initializeAppCheck(app, {
       provider: enterpriseKey ? new ReCaptchaEnterpriseProvider(enterpriseKey) : v3Key ? new ReCaptchaV3Provider(v3Key) : new CustomProvider({ getToken: () => Promise.reject(new Error("no provider")) }),
-      isTokenAutoRefreshEnabled: true,
+      isTokenAutoRefreshEnabled: auto,
     });
     return "debug";
   }
   if (enterpriseKey) {
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(enterpriseKey), isTokenAutoRefreshEnabled: true });
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(enterpriseKey), isTokenAutoRefreshEnabled: auto });
     return "recaptcha-enterprise";
   }
   if (v3Key) {
-    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(v3Key), isTokenAutoRefreshEnabled: true });
+    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(v3Key), isTokenAutoRefreshEnabled: auto });
     return "recaptcha-v3";
   }
   return "off";
@@ -65,6 +67,8 @@ const cfg = readConfig();
 const app = initializeApp(cfg ?? { apiKey: "device-only", projectId: "device-only", appId: "device-only" });
 export const appCheckMode: AppCheckMode = cfg ? setupAppCheck(app) : "off";
 export const projectId: string | null = cfg?.projectId ?? null;
+/** True when a Firebase config is present. Nothing is fetched to know this. */
+export const cloudConfigured = !!cfg;
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 
 const TEXT_EN = [{ type: "text" as const, languages: ["en"] }];
@@ -83,7 +87,8 @@ export const chipModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_
 export const optionsModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: cloud(false), onDeviceParams: { createOptions: deviceCreate } });
 export const explainModel = getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: cloud(true) });
 
-// ---- Remote Config: one flag, cloud_enabled. It can only make the app stricter. ----
+// ---- Remote Config: one flag, cloud_enabled. It can only make the app stricter. Fetched on the
+// first cloud call (after the person approves), never at page load. ----
 
 export interface CloudPolicy {
   configured: boolean;

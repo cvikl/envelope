@@ -6,20 +6,23 @@ Envelope helps a person in the United States answer a debt collection letter. Ge
 
 Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference. Platform: Web, Chrome on desktop.
 
-- Live app: {{HOSTED_URL}}
-- Film: {{YOUTUBE_URL}}
+- Live app: added when the app is hosted.
+- Film: added when the film is published.
 - Not legal advice. Envelope reports what it found in a letter. It never says whether a debt is owed or a notice is valid.
 
-## Every model call, and why it uses that mode
+## The four model calls
 
-| Task | Where | Mode | Why this mode and no other | File |
-|---|---|---|---|---|
-| Classify the letter, recover the deadline, map the checklist | Device | `ONLY_ON_DEVICE`, structured output | The raw letter must never have a cloud path | `src/ai/read.ts` |
-| Check the record, count the days, build the packet | Device | plain code | A deadline must never depend on a model | `src/core/record.ts`, `src/core/dates.ts`, `src/lib/disputeLine.ts` |
-| Answer a question chip | Device first | `PREFER_ON_DEVICE` | The input is the packet and a fixed question, so the cloud fallback is safe by construction | `src/ai/packetCalls.ts` |
-| Explain the rules and options with sources | Cloud | `ONLY_IN_CLOUD`, Search grounding | Needs current official sources. Receives only the approved packet | `src/ai/packetCalls.ts` |
-| Explain each reply option in plain words | Cloud first | `PREFER_IN_CLOUD` | Better wording in the cloud. Offline it falls back to the device, which is safe | `src/ai/packetCalls.ts` |
-| Assemble the reply | Device | plain code | The wording comes only from CFPB sample letters. No model writes it | `src/core/template.ts` |
+Firebase AI Logic for web has four inference modes. Envelope uses each one for a reason that can be stated in one line.
+
+| Task | Mode | Why this mode and no other |
+|---|---|---|
+| Read the letter into a typed record | `ONLY_ON_DEVICE`, structured output | The raw letter must never have a cloud path |
+| Answer a fixed question chip | `PREFER_ON_DEVICE` | Works offline. The input is the packet and a fixed question, so the cloud fallback is safe by construction |
+| Explain the four reply options | `PREFER_IN_CLOUD` | Better wording in the cloud. Offline it falls back to the device, which is safe for the same reason |
+| Explain the rules with sources | `ONLY_IN_CLOUD`, Search grounding | Needs current official sources. Receives only the approved packet |
+| Check, count, build the packet, assemble the reply | plain code | A deadline and a letter must never depend on a model |
+
+Files: the read is `src/ai/read.ts`; the three packet calls are `src/ai/packetCalls.ts`; the plain code is `src/core/` (record, dates, packet, guard, template) and `src/lib/` (the extra checks below).
 
 The four model instances are created once, one per mode, in `src/ai/firebase.ts`. The letter text is passed to the on-device model and to nothing else: only `src/ai/read.ts` imports it, and only `src/ai/packetCalls.ts` imports the other three, each call taking the guarded packet as its only data. A test fails if any other file imports them (`test/isolation.test.ts`).
 
@@ -61,22 +64,38 @@ npm run dev
 
 **Deploy:** `npm run build`, then `npx firebase-tools deploy --only hosting`.
 
+**Measure it yourself:** `npm run eval:serve`, open http://localhost:5174/eval.html in Chrome with Gemini Nano ready, and in the console run `await runCompare({ reader: "nano", set: "extended", today: "2026-11-29" })`.
+
 ## Tests
 
-`npm test` runs {{TEST_COUNT}} tests: Bernard's 29 core tests (packet, guard, dates, review, court stop, rules baseline, template, prompts), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
+`npm test` runs 58 tests: the 29 core tests from Bernard's starter (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
 
 ## Compare: Gemini Nano against a rules-only reader
 
-The same letters, read by Gemini Nano on the device and by a rules-only reader (`src/core/rulesBaseline.ts`), and checked by the same plain code. A deadline counts only when plain code confirms the exact printed date. All letters are fictional and were written by us. Measured in Chrome 158 on Linux on {{MEASURED_ON}}; raw answers in `docs/results/`.
+The same letters, read by Gemini Nano on the device and by a rules-only reader (`src/core/rulesBaseline.ts`), and checked by the same plain code. A deadline counts only when plain code confirms the exact printed date. All letters are fictional and were written by us. Measured in Chrome 158 on Linux on 29 November 2026, with the device date fixed at that day; every raw answer is in `docs/results/` and `docs/results/SUMMARY.txt` re-scores them (`node scripts/score.mjs <file>`).
 
-{{COMPARE_TABLE}}
+Two plain-code steps run on every reading, from either reader, before anything is shown: `src/lib/normalise.ts` (a quoted date that sits one line away from the line the model named is moved to that line; a "date" that is really a number of days becomes "only a rule is stated") and `src/lib/disputeLine.ts` (a date is confirmed only on a line about disputing, never on a line about paying). Then `reviewRecord` and the checklist check decide. Both steps were added on 29 Nov after the first runs on these letters, so the letters are not a held-out test.
+
+| On the 60-letter set (18 printed deadlines, 12 stating only a 30-day rule, 15 court papers, 15 other collection letters) | Gemini Nano | Rules-only reader |
+|---|---|---|
+| Printed deadlines confirmed, right date | 18 of 18 | 18 of 18 |
+| Wrong dates confirmed | 0 | 0 |
+| Letters with only a 30-day rule, recognised as a rule with its line | 12 of 12 | 0 of 12 (it cannot) |
+| Court papers stopped (plain code, before any reading) | 15 of 15 | 15 of 15 |
+| Without the two plain-code steps: wrong dates confirmed | 7 | 12 |
+| Median time per letter | 18.8 s | under 1 ms |
+
+On the ten letters in the Compare panel, three runs of Gemini Nano: 4 of 4 printed deadlines in every run (the rules-only reader: 3 of 4; it misses "Last day to dispute in writing: Friday, December 18, 2026"), the 30-day rule recognised in 4, 4 and 3 of 4 letters, and 0 wrong dates in every run. Gemini Nano's answers vary from run to run; plain code is what keeps the varying answers from becoming wrong dates.
+
+What this means: on these letters Gemini Nano's edge over fixed rules is reading the deadline in wording a pattern does not expect and naming the 30-day rule when no date is printed. The safety against wrong dates comes from the plain-code checks, for both readers.
 
 ## Limits
 
 - Tested in Chrome on desktop only.
 - Federal rules only. No state law.
-- The court-document stop detects common signals. It does not recognise every court document.
-- The sample letters are fictional, and the photo path was tested on rendered letters, not photographs.
+- The court-document stop detects common signals. It does not recognise every court document, and it also stops on a collection letter that merely mentions a summons.
+- The sample letters are fictional and were written by us. The photo path uses text recognition in the browser and was not tested on photographs of real letters.
+- The CFPB publishes no sample letter for a debt already paid, so that goal has no reply letter.
 - Not reviewed by a lawyer.
 
 ## Team

@@ -33,9 +33,9 @@ export const letterRecordSchema = {
   },
 } as const;
 
-/** Cloud prompt. Its only variable input is the guarded packet string. Used with ONLY_IN_CLOUD and Search grounding. */
+/** Cloud prompt. Its only variable input is the guarded packet string. (29 Nov: one sentence added, because buildPacket sends an unconfirmed deadline as window_open false, days_remaining 0.) Used with ONLY_IN_CLOUD and Search grounding. */
 export const cloudPrompt = (guardedPacketBody: string) => `A person in the United States received a letter from a debt collector. You are given a small set of coded facts about it and nothing else. You do not know who they are and must not ask.
-Explain in plain words, for a non-lawyer: what these facts mean together, what the person can ask the collector for, and what happens after a written dispute. Use current guidance from consumerfinance.gov and cite it. Federal rules only. Do not state any state law. Do not say whether the debt is owed or whether the notice is valid. Do not draft a letter. This is general information, not legal advice.
+If window_open is false and days_remaining is 0, the letter's deadline may simply not have been confirmed; do not say that the dispute period has ended. Explain in plain words, for a non-lawyer: what these facts mean together, what the person can ask the collector for, and what happens after a written dispute. Use current guidance from consumerfinance.gov and cite it. Federal rules only. Do not state any state law. Do not say whether the debt is owed or whether the notice is valid. Do not draft a letter. This is general information, not legal advice.
 
 FACTS
 ${guardedPacketBody}`;

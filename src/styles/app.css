@@ -67,7 +67,7 @@ mark.stays { background: var(--stays-bg); color: var(--stays-ink); border-radius
 .who { font-size: 0.9rem; color: var(--muted); }
 .stopbox { border-top: 6px solid var(--stop); background: #fbe9e7; padding: 1.2rem 1.4rem 1.8rem; border-radius: 0 0 var(--radius) var(--radius); max-width: 52rem; }
 .stopbox h1 { color: var(--stop); }
-.confirmbox { border-top: 6px solid var(--review-ink); background: var(--review-bg); padding: 1.2rem 1.4rem; border-radius: 0 0 var(--radius) var(--radius); max-width: 52rem; }
+.confirmbox { border-top: 6px solid var(--blue); background: var(--blue-tint); padding: 1.2rem 1.4rem; border-radius: 0 0 var(--radius) var(--radius); max-width: 52rem; }
 .seg { margin: 0 0 0.8rem; }
 .src { font-size: 0.84rem; color: var(--muted); }
 .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
@@ -78,11 +78,11 @@ mark.stays { background: var(--stays-bg); color: var(--stays-ink); border-radius
 .page { background: #fff; border: 1px solid var(--line); padding: 2rem 2.2rem; font-family: Georgia, "Times New Roman", serif; font-size: 0.95rem; white-space: pre-wrap; line-height: 1.5; }
 .req { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
 .req pre { font-family: var(--mono); font-size: 0.8rem; white-space: pre-wrap; word-break: break-word; background: #f2f0ea; padding: 0.7rem; border-radius: 8px; max-height: 28rem; overflow: auto; }
-.error { border-left: 4px solid var(--stop); background: #fbe9e7; padding: 0.55rem 0.9rem; border-radius: 0 8px 8px 0; }
+.error { border-left: 4px solid var(--ink); background: var(--card); padding: 0.55rem 0.9rem; border-radius: 0 8px 8px 0; }
 table.compare { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.9rem; }
 table.compare th, table.compare td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
 table.compare td.ok { color: var(--device-ink); font-weight: 600; }
-table.compare td.bad { color: var(--stop); font-weight: 600; }
+table.compare td.bad { color: var(--ink); font-weight: 800; text-decoration: underline; }
 table.compare td.rev { color: var(--review-ink); }
 .spinner { width: 40px; height: 40px; margin: 3rem auto 1rem; border: 4px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

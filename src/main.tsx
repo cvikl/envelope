@@ -11,4 +11,12 @@ import { installCapture } from "./lib/evidence";
 
 installCapture();
 createRoot(document.getElementById("app")!).render(<StrictMode><App /></StrictMode>);
-if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // Hand the worker every same-origin file this page has loaded, so a reload works offline.
+  navigator.serviceWorker.ready.then((reg) => {
+    const send = () => reg.active?.postMessage({ precache: performance.getEntriesByType("resource").map((r) => r.name).concat(location.href) });
+    send();
+    setTimeout(send, 8000); // after the text-recognition engine has loaded
+  });
+}
