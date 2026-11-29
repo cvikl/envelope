@@ -120,9 +120,9 @@ export function Landing() {
           <pre className="l-pre">{`notice_type      VALIDATION_NOTICE
 window_open      true
 days_remaining   3
-items_not_found  ITEMIZATION_DATE
+items_not_found  []
 debt_category    MEDICAL
-user_goal        DO_NOT_RECOGNISE`}</pre>
+user_goal        HOW_TO_CONTACT_ME`}</pre>
           <figcaption className="l-src">Captured from the live app on 29 Nov 2026, sample letter. Plus our fixed instructions; nothing else.</figcaption>
         </figure>
         <div>
