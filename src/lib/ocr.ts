@@ -3,7 +3,7 @@
 // network request. Lines come back with their boxes, which is what tap-to-highlight uses.
 
 import { createWorker, type Worker } from "tesseract.js";
-import { numberLines, type Line } from "./core/lines";
+import { numberLines, type Line } from "./lines";
 
 let worker: Promise<Worker> | null = null;
 

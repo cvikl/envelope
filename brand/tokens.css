@@ -1,0 +1,23 @@
+/* Envelope design tokens. The deck, the thumbnail and the app should look like one product. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap");
+:root {
+  --paper: #F6F4EF;        /* page background, warm white */
+  --card: #FFFFFF;
+  --ink: #14171C;          /* text, and the dark packet panel */
+  --muted: #5B616B;
+  --line: #D9DCE0;
+  --blue: #2F5D8A;         /* the one accent. Buttons, links, headings */
+  --blue-deep: #1B3C5E;
+  --blue-tint: #E7EEF5;
+  --stays-bg: #FBEDEA;     /* identity that stays on the device */
+  --stays-ink: #9C3A33;
+  --review-bg: #FBF1D9;    /* amber, only for "Needs review" */
+  --review-ink: #7A5A12;
+  --device-bg: #E8F4EE;    /* green, only for the "On this device" badge */
+  --device-ink: #1F6B4F;
+  --stop: #B3261E;         /* red, only for the court-document stop */
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(27, 36, 48, .08);
+  --font: "Inter", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;  /* letter text and the packet */
+}

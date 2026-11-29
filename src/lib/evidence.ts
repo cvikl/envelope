@@ -3,7 +3,7 @@
 // leaves. If the body fails the guard, the request is not sent. Headers (API key, App Check
 // token) are never recorded. Chrome DevTools > Network shows the same request independently.
 
-import { scanRequest, type Secrets } from "./core/guard";
+import { scanRequest, type Secrets } from "./requestScan";
 
 export interface CapturedRequest {
   at: string;

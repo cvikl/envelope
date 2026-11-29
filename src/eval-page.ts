@@ -1,136 +1,69 @@
-// Evaluation harness (dev only, eval.html): renders every fictional letter, reads it with the
-// same text recognition the app uses, runs a reader (fixed rules, or Gemini Nano when available),
-// lets plain code decide, and scores the result against the letter's known truth.
+// Evaluation harness (eval.html, built only for measurement, never into the app). It runs the
+// rules-only reader and Gemini Nano through the same plain-code check (reviewRecord) and the
+// same scoring as the Compare panel, on the ten samples and on the extended set of 60 fictional
+// letters (src/samples/letters.ts). Text only: the lines are given as text recognition would.
 
-import { deviceStatus } from "./ai";
-import { courtDecision } from "./core/court";
-import { decide } from "./core/decide";
-import { rulesRead } from "./core/rules-reader";
-import { recognise } from "./ocr";
-import { nanoRead } from "./reader";
+import { SAMPLES, type Expected } from "./core/samples";
+import { reviewRecord } from "./core/record";
+import { courtSignals } from "./core/court";
+import { readOnDevice, readWithRules } from "./ai/read";
+import { score, type Outcome } from "./Compare";
+import { courtDecision } from "./lib/courtLines";
+import { numberLines } from "./lib/lines";
 import { buildLetters } from "./samples/letters";
-import { renderLetter, type Variant } from "./samples/render";
+import type { CalendarDate } from "./core/dates";
+import { checkDisputeLine } from "./lib/disputeLine";
 
-interface Row {
-  id: string;
-  kind: string;
-  variant: Variant;
-  reader: string;
-  ocrMs: number;
-  readMs: number;
-  lines: number;
-  court: string;
-  expectStop: boolean;
-  truthEnd: string | null;
-  style: string;
-  deadlineStatus: string;
-  deadlineIso: string | null;
-  deadlineLineOk: boolean | null;
-  outcome: "correct" | "needs-review" | "wrong-confirmed" | "missed" | "n/a";
-  noticeTypeOk: boolean;
-  itemsOk: number;
-  itemsTotal: number;
-  itemsLineOk: number;
-  itemsFound: number;
+interface Case { id: string; lines: string[]; expected: Expected }
+
+function extended(today: string): Case[] {
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return buildLetters(today).map((l) => {
+    const lines: string[] = [];
+    for (const r of l.rows) for (const t of [r.heading, r.para, r.left, r.right]) if (t) lines.push(t);
+    const t = l.truth;
+    let expected: Expected;
+    if (t.expectStop) expected = { kind: "COURT" };
+    else if (t.endDate) {
+      const [y, m, d] = t.endDate.split("-").map(Number);
+      expected = { kind: "PRINTED_DATE", date_text: `${months[m - 1]} ${d}, ${y}` };
+    } else if (t.deadlineStyle === "prose") expected = { kind: "RULE_ONLY" };
+    else expected = { kind: "NOT_FOUND" };
+    return { id: l.id, lines, expected };
+  });
 }
 
-/** A real public input: the CFPB's Model Validation Notice (Regulation F, Appendix B), page 3 of the CFPB PDF. */
-(window as unknown as Record<string, unknown>).runReal = async (opts: { today: string; reader: "rules" | "nano" }) => {
-  const img = new Image();
-  img.src = "/cfpb-model-validation-notice.png";
-  await img.decode();
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth;
-  c.height = img.naturalHeight;
-  c.getContext("2d")!.drawImage(img, 0, 0);
-  const { lines, ms } = await recognise(c);
-  const ex = opts.reader === "nano" ? (await nanoRead(lines)).extraction : rulesRead(lines);
-  const f = decide(ex, lines, opts.today, opts.reader === "nano" ? "gemini-nano" : "rules");
-  const court = courtDecision(lines, ex.classify.court_signal_lines);
-  return {
-    source: "CFPB Model Validation Notice (English), files.consumerfinance.gov, PDF page 3, 150 dpi",
-    ocrMs: ms,
-    lineCount: lines.length,
-    deadline: f.deadline,
-    deadlineLine: lines.find((l) => l.n === f.deadline.line)?.text ?? null,
-    noticeType: f.noticeType,
-    items: f.items.map((i) => [i.item, i.state, i.line, i.line ? lines.find((l) => l.n === i.line)?.text : null]),
-    court: court.state,
-    lines: lines.map((l) => l.text),
-    truth: { endDate: "2020-08-28", noticeType: "VALIDATION_NOTICE", court: "CLEAR" },
-  };
-};
-
-(window as unknown as Record<string, unknown>).runEval = async (opts: { today: string; variants: Variant[]; reader: "rules" | "nano"; ids?: string[] }) => {
-  const letters = buildLetters(opts.today).filter((l) => !opts.ids || opts.ids.includes(l.id));
-  const rows: Row[] = [];
-  if (opts.reader === "nano" && (await deviceStatus()) !== "available") return { error: "Gemini Nano is not available in this browser." };
-  for (const letter of letters) {
-    for (const variant of opts.variants) {
-      const canvas = renderLetter(letter, variant, letter.id.charCodeAt(1) * 31 + letter.id.charCodeAt(2));
-      const { lines, ms } = await recognise(canvas);
-      const t0 = performance.now();
-      const ex = opts.reader === "nano" ? (await nanoRead(lines)).extraction : rulesRead(lines);
-      const readMs = Math.round(performance.now() - t0);
-      const f = decide(ex, lines, opts.today, opts.reader === "nano" ? "gemini-nano" : "rules");
-      const court = courtDecision(lines, ex.classify.court_signal_lines);
-      const t = letter.truth;
-      let outcome: Row["outcome"] = "n/a";
-      let lineOk: boolean | null = null;
-      if (letter.kind === "validation") {
-        if (t.endDate) {
-          if (f.deadline.status === "CONFIRMED") outcome = f.deadline.iso === t.endDate ? "correct" : "wrong-confirmed";
-          else if (f.deadline.status === "NEEDS_REVIEW" || f.deadline.status === "RULE_ONLY") outcome = "needs-review";
-          else outcome = "missed";
-        } else {
-          if (f.deadline.status === "CONFIRMED") outcome = "wrong-confirmed";
-          else if (f.deadline.status === "RULE_ONLY") outcome = "correct";
-          else if (f.deadline.status === "NEEDS_REVIEW") outcome = "needs-review";
-          else outcome = "missed";
-        }
-        if (f.deadline.line) {
-          const txt = lines.find((l) => l.n === f.deadline.line)?.text ?? "";
-          lineOk = t.endDate ? /disput|contest/i.test(txt) : /thirty|30/i.test(txt);
-        }
-      }
-      // Checklist: compare FOUND vs truth, and check that each FOUND item's line carries the right kind of content.
-      let itemsOk = 0;
-      let itemsLineOk = 0;
-      let itemsFound = 0;
-      if (letter.kind === "validation") {
-        for (const it of f.items) {
-          const truthFound = t.found.includes(it.item);
-          const got = it.state === "FOUND";
-          if (truthFound === got) itemsOk++;
-          if (got) {
-            itemsFound++;
-            if (truthFound) itemsLineOk++;
-          }
-        }
-      }
-      rows.push({
-        id: letter.id,
-        kind: letter.kind,
-        variant,
-        reader: f.reader,
-        ocrMs: ms,
-        readMs,
-        lines: lines.length,
-        court: court.state,
-        expectStop: t.expectStop,
-        truthEnd: t.endDate,
-        style: t.deadlineStyle,
-        deadlineStatus: f.deadline.status,
-        deadlineIso: f.deadline.iso,
-        deadlineLineOk: lineOk,
-        outcome,
-        noticeTypeOk: letter.kind === "court" ? true : f.noticeType === t.noticeType,
-        itemsOk,
-        itemsTotal: letter.kind === "validation" ? f.items.length : 0,
-        itemsLineOk,
-        itemsFound,
-      });
+export async function runCompare(opts: { reader: "nano" | "rules"; set: "samples" | "extended"; today: string; disputeLine?: boolean }) {
+  const [y, m, d] = opts.today.split("-").map(Number);
+  const today: CalendarDate = { y, m, d };
+  const cases: Case[] = opts.set === "samples" ? SAMPLES.map((s) => ({ id: s.id, lines: s.lines, expected: s.expected })) : extended(opts.today);
+  const rows: { id: string; expected: Expected; outcome: Outcome; got: string; ms: number; source: string; raw: unknown }[] = [];
+  for (const c of cases) {
+    const stopped = courtSignals(c.lines).stop || courtDecision(numberLines(c.lines.map((text) => ({ text })))).state === "STOP";
+    if (stopped || c.expected.kind === "COURT") {
+      rows.push({ id: c.id, expected: c.expected, outcome: score(c.expected, null, stopped, null), got: stopped ? "stopped" : "not stopped", ms: 0, source: "plain code", raw: null });
+      if (stopped) continue;
     }
+    try {
+      const r = opts.reader === "nano" ? await readOnDevice(c.lines) : readWithRules(c.lines);
+      const rev0 = reviewRecord(r.raw, c.lines, today);
+      const rev = opts.disputeLine === false ? rev0 : checkDisputeLine(rev0, c.lines);
+      const got = rev.deadline.state === "confirmed" ? `${rev.deadline.date.y}-${rev.deadline.date.m}-${rev.deadline.date.d}` : `review: ${rev.deadline.reason}`;
+      if (c.expected.kind !== "COURT") rows.push({ id: c.id, expected: c.expected, outcome: score(c.expected, rev, false, r.raw), got, ms: r.ms, source: r.source, raw: r.raw });
+    } catch (e) {
+      rows.push({ id: c.id, expected: c.expected, outcome: "review", got: `error: ${(e as Error).message}`, ms: 0, source: "error", raw: null });
+    }
+    (window as unknown as { __progress: number }).__progress = rows.length;
   }
-  return { rows };
-};
+  const n = (o: Outcome) => rows.filter((r) => r.outcome === o).length;
+  const summary = {
+    reader: opts.reader, set: opts.set, today: opts.today, letters: cases.length,
+    printed: cases.filter((c) => c.expected.kind === "PRINTED_DATE").length, right: n("right"),
+    wrongConfirmed: n("wrong"), ruleOnly: cases.filter((c) => c.expected.kind === "RULE_ONLY").length, ruleFound: n("rule-found"),
+    court: cases.filter((c) => c.expected.kind === "COURT").length, stopped: n("stopped"), missedStop: n("missed-stop"),
+    medianMs: [...rows.filter((r) => r.ms).map((r) => r.ms)].sort((a, b) => a - b)[Math.floor(rows.filter((r) => r.ms).length / 2)] ?? 0,
+  };
+  return { summary, rows };
+}
+
+(window as unknown as { runCompare: typeof runCompare }).runCompare = runCompare;

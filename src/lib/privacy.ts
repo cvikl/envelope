@@ -3,7 +3,7 @@
 // every request for them. The boundary does not depend on this step (the packet has no text
 // field); it is defence in depth and the list on the "What leaves this device" screen.
 
-import { findDates } from "./dates";
+import { findDates } from "./findDates";
 import type { Line } from "./lines";
 
 export interface Marked {

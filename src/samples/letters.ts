@@ -4,7 +4,10 @@
 // receipt of the notice, disputes the validity of the debt..."), plus settlement offers,
 // payment reminders and court papers as the false-positive and refusal sets.
 
-import type { ChecklistItem, DebtCategory, NoticeType } from "../core/schema";
+// Kept as plain strings: this extended test set predates the v9 packet codes and is scored on the deadline and the court stop only.
+type NoticeType = string;
+type DebtCategory = string;
+type ChecklistItem = string;
 
 export type Kind = "validation" | "court" | "confusing";
 

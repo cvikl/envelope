@@ -1,120 +1,88 @@
 # Envelope
 
-**Answer a debt collection letter without handing your identity to the cloud.**
+**Your letter stays in this browser. Five codes and a number go to the cloud.**
 
-Envelope is a web app for Chrome. You photograph a US debt collection letter (or open a built-in sample). Text recognition and Gemini Nano, running in your browser through Firebase AI Logic, read it, find the dispute deadline, check it against the federal checklist and link every fact to the line it came from. Envelope then builds a tiny typed packet, made only of codes, booleans and bounded numbers, and shows it to you under the heading **What leaves this device**. Only after you approve it does Gemini in the cloud, through the same Firebase AI Logic SDK with Google Search grounding, explain your options from current CFPB sources. The reply letter is assembled by plain code from the CFPB's own sample letters, and your details are filled in on your device.
+Envelope helps a person in the United States answer a debt collection letter. Gemini Nano reads the letter inside Chrome. Plain code checks what it found and builds a six-field packet with no free text. The person sees that packet, and only after they approve it does Gemini in the cloud explain their options with current sources. Plain code then assembles a reply from the CFPB's own sample letters.
 
-Most hybrid apps use the on-device model as a fallback for when the network drops. Envelope uses Firebase AI Logic's hybrid inference as an enforceable privacy boundary: the device reads the letter, the cloud reads only a packet you have seen, and plain code decides everything that matters.
+Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference. Platform: Web, Chrome on desktop.
 
-> Demo video: [YouTube link] · Hosted app: [link] · Platform: Web (Chrome on desktop, 139 or later)
+- Live app: {{HOSTED_URL}}
+- Film: {{YOUTUBE_URL}}
+- Not legal advice. Envelope reports what it found in a letter. It never says whether a debt is owed or a notice is valid.
 
-## Why this matters
+## Every model call, and why it uses that mode
 
-The CFPB received about 207,800 debt collection complaints in 2024, and the most common issue was attempts to collect debt not owed (CFPB, FDCPA Annual Report 2025). A collector's validation notice must state the end date of a dispute period, and a written dispute sent in time makes the collector stop collecting until it has sent verification. The notice is confusing, and everything on it (full name, address, account number, amount) is exactly what nobody should paste into a chatbot.
+| Task | Where | Mode | Why this mode and no other | File |
+|---|---|---|---|---|
+| Classify the letter, recover the deadline, map the checklist | Device | `ONLY_ON_DEVICE`, structured output | The raw letter must never have a cloud path | `src/ai/read.ts` |
+| Check the record, count the days, build the packet | Device | plain code | A deadline must never depend on a model | `src/core/record.ts`, `src/core/dates.ts`, `src/lib/disputeLine.ts` |
+| Answer a question chip | Device first | `PREFER_ON_DEVICE` | The input is the packet and a fixed question, so the cloud fallback is safe by construction | `src/ai/packetCalls.ts` |
+| Explain the rules and options with sources | Cloud | `ONLY_IN_CLOUD`, Search grounding | Needs current official sources. Receives only the approved packet | `src/ai/packetCalls.ts` |
+| Explain each reply option in plain words | Cloud first | `PREFER_IN_CLOUD` | Better wording in the cloud. Offline it falls back to the device, which is safe | `src/ai/packetCalls.ts` |
+| Assemble the reply | Device | plain code | The wording comes only from CFPB sample letters. No model writes it | `src/core/template.ts` |
 
-Two users: the person who has just opened a validation notice, and the legal aid clinic or financial counsellor triaging a pile of them without sending clients' identities to a third party.
+The four model instances are created once, one per mode, in `src/ai/firebase.ts`. The letter text is passed to the on-device model and to nothing else: only `src/ai/read.ts` imports it, and only `src/ai/packetCalls.ts` imports the other three, each call taking the guarded packet as its only data. A test fails if any other file imports them (`test/isolation.test.ts`).
 
-## How Envelope uses hybrid inference
+Every result carries a badge taken from the SDK's own `inferenceSource` report: **On this device** or **In the cloud**. If Gemini Nano is not ready, a rules-only reader runs on the device and the badge says **Fixed rules on this device**; the letter never falls back to the cloud, because `ONLY_ON_DEVICE` refuses instead.
 
-The mode for every task is chosen by how sensitive its input is, then by what it needs.
+## What can leave the browser
 
-| Task | Where | Firebase AI Logic mode | Why this mode and no other |
-|---|---|---|---|
-| Read the photo into numbered lines with positions | Device | Plain code (text recognition in the browser) | Text recognition is the authority for where each fact sits on the page, so tap-to-highlight never depends on a model |
-| Classify the letter, recover the deadline, map the checklist items, each pointing at a line | Device | `ONLY_ON_DEVICE`, structured output (`responseConstraint`) | Raw letter text must never have a cloud path. Gemini Nano reads prose a fixed pattern can miss, and plain code rejects any reference to a line that does not exist |
-| Mark what stays private, for the privacy screen | Device | Plain code | Patterns mark names, addresses, account and reference numbers, amounts and dates so the user can see what stays, and every request is scanned for them. The boundary does not depend on this step |
-| Check the checklist, count days, compare with the device date | Device | Plain code | A deadline must never depend on a model |
-| Answer a question chip | Device first | `PREFER_ON_DEVICE` | Fast, free, offline. The input is the packet and an enum, so the cloud fallback is safe by construction |
-| Explain the federal rules and options with sources | Cloud | `ONLY_IN_CLOUD`, Google Search grounding | Needs the stronger model and current official sources with dates. Receives only the approved packet |
-| Explain each response option in plain words | Cloud first | `PREFER_IN_CLOUD` | Better wording in the cloud; offline it falls back to the device, which is safe because the input is the packet |
-| Assemble the reply letter and fill in the user's details | Device | Plain code | The operative wording comes only from the CFPB's sample letters. No model writes or edits it, and no model sees the real details |
+```json
+{"notice_type":"VALIDATION_NOTICE","window_open":true,"days_remaining":23,"items_not_found":["ITEMIZATION"],"debt_category":"MEDICAL","user_goal":"DO_NOT_RECOGNISE"}
+```
 
-Every model result carries a badge, **On this device** or **In the cloud**, taken from the SDK's `inferenceSource` report. When Gemini Nano is not available, the letter is read by a fixed-rules reader on the device and the screen says so; it never falls back to the cloud (`ONLY_ON_DEVICE` refuses instead).
+Five codes and one number. The schema in `src/core/packet.ts` has no field that accepts free text, so a name, an address, an account number or a line of the letter has nowhere to travel. `src/core/guard.ts` validates the packet and scans the outbound prompt immediately before every cloud call. A second scan runs on the exact request body the Firebase AI Logic SDK hands to the network (`src/lib/evidence.ts`): it checks every value marked on the letter, every line of the letter and the details the person types for the reply, and a body that fails is not sent. The **Request evidence** screen shows each body that was sent, to compare with Chrome DevTools, Network.
 
-## Privacy is structural
+Other safeguards, all plain code:
 
-- **The packet schema is compiled into the app** (`src/core/schema.ts`): six fields (kind of letter, dispute window open, days remaining, checklist items not found, kind of debt, the user's goal) and no unconstrained or user-generated text field. Every value is an allowlisted code, a boolean or a bounded integer. Any field a model invents is dropped.
-- **The guard** (`src/core/guard.ts`) checks the packet against the schema, then scans the serialised request for every value marked on the letter and every detail the user types (spacing, case and partial numbers allowed for), long digit strings, amounts, e-mail addresses, phone numbers and lines of the letter. A failure is blocked with a reason on screen.
-- **Wording rules in code** (`src/core/wording.ts`): model text that says the user does not owe a debt, that a notice is invalid or non-compliant, that a debt is time-barred, or that advises paying or settling is refused, and Envelope's built-in CFPB text is shown instead.
-- **At the network boundary** (`src/evidence.ts`), the exact body the Firebase AI Logic SDK hands to `fetch` is scanned again and recorded for the **Request evidence** screen; a body that fails is not sent. It can be compared with the same request in Chrome DevTools > Network.
-- **Remote Config can only tighten** (`src/core/policy.ts`): switch cloud features off, pick a model from a compiled list. It can never add a field.
-- **No backend of our own.** No server, database, account or case store. The cloud path goes through Firebase AI Logic with App Check.
-- **Grounded-source gate** (`src/core/grounding.ts`): works on the grounding metadata, not the prose. A segment of the answer counts as guidance only when one of its sources resolves to an approved publisher (consumerfinance.gov first). Everything else is shown as general information. If nothing rests on an approved source, a built-in panel summarising CFPB pages carries the guidance. Google's Search suggestions are displayed as required.
-- **Court documents stop the app.** Deterministic signals (court caption, case or docket number, summons, plaintiff/defendant, hearing, answer deadline) trigger: *"Envelope detected signals that this may be a court document. It will not prepare a debt collection reply."* A single weaker signal asks the user to confirm before going on. Gemini Nano may add a signal; it is never the only basis for the stop.
+- **Court documents stop the app** (`src/core/court.ts`, plus `src/lib/courtLines.ts`, which also stops on a summons alone and asks the person to confirm when there is a single weaker signal).
+- **Grounded-source gate** (`src/lib/grounding.ts`): a sentence counts as guidance only when its grounding source resolves to an approved official publisher, consumerfinance.gov first. Otherwise a built-in panel written from CFPB pages carries the guidance. Google's Search suggestions are shown as required.
+- **Wording rules** (`src/lib/wording.ts`): model text that says a debt is not owed, a notice is invalid or non-compliant, a debt is time-barred, or that advises paying, is refused.
+- **Remote Config** has one flag, `cloud_enabled`. It can only switch the cloud off.
+- **No backend of our own.** No server, database or account. The cloud path is Firebase AI Logic with App Check.
 
-What we claim, precisely: in the automated tests at the SDK boundary (`tests/sdk.test.ts`), no letter line, saved identity value, amount, e-mail, phone number or account identifier appeared in any Firebase AI Logic request body.
+## Check it yourself in two minutes
 
-## What a judge can check in two minutes
-
-1. Open the app in Chrome, tick **Guided two-minute walkthrough** (or add `?judge`), open **Validation notice with a printed date**.
-2. The deadline card comes first, with the line it came from; tap it and the line lights up on the page. The badge says where the read ran.
-3. **Next**, pick **I do not recognise this debt**, and see **What leaves this device**: the letter on the left, the packet on the right.
-4. **Approve and explain**: the explanation arrives with official sources and the retrieval date. Open **Request evidence**: the real request body, beside the compiled schema.
-5. **Next**: the reply letter, built from the CFPB sample it names. Then open **Court summons** from the start screen: Envelope stops.
+1. Open the live app in Chrome on desktop and pick a sample letter.
+2. Turn Wi-Fi off. The letter is still read, and the result carries the badge "On this device".
+3. Turn Wi-Fi on, open DevTools, go to Network, choose a goal and press "Approve and explain". The request body holds the six fields and the fixed instructions, nothing else.
 
 ## Run it
 
-Requirements: Node 20+, Chrome on desktop 139+. Built and tested on Chrome 158 on Linux (x86-64).
+Requirements: Chrome desktop 139 or later with `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` enabled (press **Download Gemini Nano** on the start screen once), and Node 20 or later. Built and tested on Chrome 158 on Linux.
 
-```bash
+```
 npm install
-cp .env.example .env.local      # add your Firebase web config (or leave it: device-only mode)
-npm run dev                     # http://localhost:5173
+npm test
+npm run dev
 ```
 
-**Gemini Nano in Chrome.** Enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, restart Chrome, then press **Download Gemini Nano** on Envelope's start screen. Chrome needs free disk space for the model; see the Chrome documentation for the current requirement.
+**Firebase.** Create a project, add a web app, open **AI Logic** and choose the **Gemini Developer API** (no billing needed). Copy `.env.example` to `.env.local` and paste the web app config. App Check is enforced for Firebase AI Logic: for local work keep `VITE_APPCHECK_DEBUG=true` and register the debug token printed in the browser console (**App Check, Apps, Manage debug tokens**); for the hosted app register reCAPTCHA Enterprise and set `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`. Optional Remote Config: a Boolean `cloud_enabled`. Without a config the app runs on the device only and says so.
 
-**Firebase.** Create a Firebase project on the free Spark plan, add a web app, open **AI Logic** and choose the **Gemini Developer API**. App Check is enforced for Firebase AI Logic: for local work set `VITE_APPCHECK_DEBUG=true` and register the debug token printed in the console (**Security > App Check > Apps > Manage debug tokens**); for the hosted app register reCAPTCHA and set the site key. Optional Remote Config parameters: `cloud_enabled`, `emergency_off`, `options_cloud_enabled`, `chips_cloud_fallback`, `cloud_model` (one of the models compiled into `src/core/policy.ts`).
+**Deploy:** `npm run build`, then `npx firebase-tools deploy --only hosting`.
 
-**Deploy** (optional): `npm run build`, then `npx firebase-tools deploy --only hosting`.
+## Tests
 
-## Tests and evaluation
+`npm test` runs {{TEST_COUNT}} tests: Bernard's 29 core tests (packet, guard, dates, review, court stop, rules baseline, template, prompts), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
 
-```bash
-npm test          # unit tests + integration tests through the Firebase AI Logic SDK
-npm run eval      # renders 60 fictional letters x 3 photo variants, reads them, scores against the truth
-```
+## Compare: Gemini Nano against a rules-only reader
 
-`npm run eval` writes `out/eval-rules.json` (the results below are kept in `docs/results/`); `node scripts/offline-check.mjs` reads three samples with the browser switched offline. With Gemini Nano available, `node scripts/eval.mjs --serve out/eval-dist --reader nano` runs the same set through Gemini Nano.
+The same letters, read by Gemini Nano on the device and by a rules-only reader (`src/core/rulesBaseline.ts`), and checked by the same plain code. A deadline counts only when plain code confirms the exact printed date. All letters are fictional and were written by us. Measured in Chrome 158 on Linux on {{MEASURED_ON}}; raw answers in `docs/results/`.
 
-The test set (`src/samples/letters.ts`) is fictional: 30 validation notices in the format of the CFPB model notice and the dispute wording collectors take from 15 U.S.C. 1692g (12 state the deadline only as prose), 15 court papers, and 15 confusing non-court letters (settlement offers, payment reminders, hospital statements). The skewed and dim variants are synthetic, not photographs.
+{{COMPARE_TABLE}}
 
-Measured on 29 Nov 2026 with the **fixed-rules reader** (the baseline; Gemini Nano's run on the same set is not in this table yet), device date 2026-11-29, every letter rendered and read by text recognition in a headless Chrome:
+## Limits
 
-| Measure | Clean | Skewed | Dim |
-|---|---|---|---|
-| Dispute deadline correct or sent to "Needs review" (30 notices) | 30/30 | 30/30 | 30/30 |
-| of which sent to "Needs review" | 3 | 3 | 3 |
-| Wrong dates shown as confirmed | 0 | 0 | 0 |
-| Printed end dates read correctly (18) | 18/18 | 18/18 | 18/18 |
-| Prose-only deadlines recognised as a rule (12) | 9/12 | 9/12 | 9/12 |
-| Checklist states matching the letter | 262/270 | 262/270 | 262/270 |
-| Court papers stopped (15) | 15/15 | 15/15 | 15/15 |
-| Non-court letters wrongly stopped (15) | 0/15 | 0/15 | 0/15 |
-| Median text recognition per page | 1.2 s | 1.3 s | 1.2 s |
-
-The three prose deadlines the fixed rules miss all use the same wording ("Federal law gives you thirty days after you receive this letter to dispute..."). In the first run (`docs/results/eval-rules-before-review-fixes.json`) those three showed "No dispute deadline found"; we then changed the rule so that a validation notice without a found deadline is always sent to "Needs review", and re-ran (`docs/results/eval-rules.json`). The synthetic skew and dimming were mild and did not change the result. The real CFPB notice and the offline run are in `docs/results/real-rules.json` and `docs/results/offline.json`; screenshots in `docs/results/screens/`.
-
-On a real document, the CFPB's own Model Validation Notice (page 3 of the CFPB PDF): the printed end date (August 28, 2020) was read from the right line and flagged as passed, the notice was classed as a validation notice, and the court check stayed clear. The fixed rules marked two items that are on the page, fees and payments since the itemization date, as not found: the notice's two-column layout merges into single lines. That is the kind of page Gemini Nano is in Envelope to read.
-
-## Scope
-
-Envelope supports English-language US consumer debt validation notices, one page at a time, and the federal Regulation F checklist as observed states: found, not found in the reviewed text, unresolved, not applicable. It does not handle court documents, state-law conclusions, limitation periods, compliance rulings, settlement advice or free-form drafting, and it never sends anything for you. It explains the user's options and the CFPB's guidance; it is not legal advice. The CFPB notes that its sample letters are not legal advice either.
-
-## Sources
-
-- CFPB, *What should I do when a debt collector contacts me?* and its five sample letters (consumerfinance.gov, page last reviewed Oct 15, 2026)
-- CFPB, *Debt Collection Model Forms: Model Validation Notice* (Regulation F, Appendix B)
-- CFPB, *Can a debt collector still collect a debt after I've disputed it?*
-- 15 U.S.C. 1692g, Validation of debts
-- Firebase AI Logic documentation: hybrid inference for web apps, Grounding with Google Search, App Check
+- Tested in Chrome on desktop only.
+- Federal rules only. No state law.
+- The court-document stop detects common signals. It does not recognise every court document.
+- The sample letters are fictional, and the photo path was tested on rendered letters, not photographs.
+- Not reviewed by a lawyer.
 
 ## Team
 
-Timotej Cvikl, University of Ljubljana: computer science, software engineering. Bernard Liu, University of Cambridge: IP and technology governance.
-
-Built for #BuildHybridAI 2026 during the submission period.
+Timotej Cvikl, University of Ljubljana: computer science, software engineering. Bernard Liu, University of Cambridge: IP and technology governance. Jeremy Wong, advisor: security.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+Apache 2.0. See `LICENSE`.
