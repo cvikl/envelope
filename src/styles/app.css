@@ -37,6 +37,7 @@ h3 { font-size: 1rem; margin: 0 0 0.3rem; font-weight: 600; }
 .badge.device { background: var(--device-bg); color: var(--device-ink); }
 .badge.cloud { background: var(--ink); color: #fff; }
 .badge.rules { background: var(--line); color: var(--ink); }
+.fb-mark { display: inline-block; width: 24px; height: 24px; vertical-align: middle; margin: 0 0.5rem 0 0.1rem; }
 .letter { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 0; font-family: var(--mono); font-size: 0.84rem; box-shadow: var(--shadow); position: sticky; top: 1rem; }
 .letter .ln { display: grid; grid-template-columns: 2.6rem 1fr; padding: 0.12rem 1rem 0.12rem 0; cursor: default; }
 .letter .ln .n { color: var(--muted); text-align: right; padding-right: 0.8rem; user-select: none; }
@@ -175,3 +176,7 @@ table.results thead th { font-size: 0.85rem; color: var(--muted); font-weight: 6
 .l-prefig .l-pre { margin: 0 0 0.6rem; }
 .form label.check { display: flex; align-items: center; gap: 0.5rem; color: var(--ink); }
 .form label.check input { display: inline-block; width: auto; }
+
+.l-figcap { margin: 0; }
+.l-figcap .l-src { margin-top: 0.6rem; }
+.l-fbh .fb-mark { width: 32px; height: 32px; margin: 0 0.6rem 0 0; vertical-align: -0.1em; }

@@ -54,10 +54,16 @@ const GOAL_TITLE: Record<UserGoal, string> = {
 const STEP_ORDER: Screen[] = ["start", "read", "goal", "leaves", "explain"];
 const STEP_LABEL = ["Open a letter", "Read on this device", "Your goal", "What leaves this browser", "Explanation and reply"];
 
+/** Firebase's official logomark (brand assets, firebase.google.com/brand-guidelines), shown small beside
+ * every result that came through Firebase AI Logic. Logomark only, unaltered, 24 px high. */
+function FirebaseMark() {
+  return <img className="fb-mark" src="/brand/firebase-logomark.svg" width={24} height={24} alt="Firebase AI Logic" title="Firebase AI Logic" />;
+}
+
 function Badge({ source }: { source: string }) {
-  if (source === "on_device") return <span className="badge device">On this device</span>;
+  if (source === "on_device") return <><span className="badge device">On this device</span><FirebaseMark /></>;
   if (source === "rules") return <span className="badge rules">Fixed rules on this device</span>;
-  if (source === "in_cloud") return <span className="badge cloud">In the cloud</span>;
+  if (source === "in_cloud") return <><span className="badge cloud">In the cloud</span><FirebaseMark /></>;
   return <span className="badge rules">Source not reported</span>;
 }
 
@@ -543,7 +549,7 @@ function ExplainAndReply(p: {
         <div>
           {g && g.status === "ok" && (
             <>
-              <p><span className="badge cloud">In the cloud, from six coded fields</span> Gemini with Google Search. Each statement below names its source, found by Google Search for this answer ({g.retrievedOn}, this device's date).</p>
+              <p><span className="badge cloud">In the cloud, from six coded fields</span><FirebaseMark /> Gemini with Google Search. Each statement below names its source, found by Google Search for this answer ({g.retrievedOn}, this device's date).</p>
               {g.operative.map((s, i) => (
                 <div key={i} className="seg"><div><Md text={s.text} /></div>
                   <div className="src">{s.sources.filter((x) => x.approved).map((x, j) => <a key={j} href={x.uri} target="_blank" rel="noreferrer">{x.publisher ?? x.title}</a>).reduce<React.ReactNode[]>((acc, el, j) => (j ? [...acc, " · ", el] : [el]), [])}</div>
@@ -562,7 +568,7 @@ function ExplainAndReply(p: {
           )}
           {p.options && (
             <>
-              <h2>The four reply options in plain words <span className={`badge ${p.options.inferenceSource === "on_device" ? "device" : "cloud"}`}>{p.options.inferenceSource === "on_device" ? "On this device" : "In the cloud"}</span></h2>
+              <h2>The four reply options in plain words <span className={`badge ${p.options.inferenceSource === "on_device" ? "device" : "cloud"}`}>{p.options.inferenceSource === "on_device" ? "On this device" : "In the cloud"}</span><FirebaseMark /></h2>
               <div className="answer" style={{ whiteSpace: "pre-wrap" }}><Md text={p.options.text} /></div>
             </>
           )}
@@ -576,7 +582,7 @@ function ExplainAndReply(p: {
               <div key={c} className="answer">
                 <b>{chipLabel(c)}</b><br />
                 {"error" in a ? <span className="error">{a.error} <br />{CHIP_LOCAL[c].text}</span> :
-                  <>{a.source === "built-in" ? <span className="badge rules">Built-in CFPB text</span> : <span className={`badge ${a.source === "on_device" ? "device" : "cloud"}`}>{a.source === "on_device" ? "On this device" : "In the cloud"}</span>} <Md text={a.text} /></>}
+                  <>{a.source === "built-in" ? <span className="badge rules">Built-in CFPB text</span> : <span className={`badge ${a.source === "on_device" ? "device" : "cloud"}`}>{a.source === "on_device" ? "On this device" : "In the cloud"}</span>}{a.source !== "built-in" && <FirebaseMark />} <Md text={a.text} /></>}
               </div>
             );
           })}

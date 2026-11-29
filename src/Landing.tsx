@@ -104,7 +104,7 @@ export function Landing() {
           <table className="results">
             <thead><tr><th /><th>Gemini Nano</th><th>Fixed rules</th></tr></thead>
             <tbody>
-              <tr><th>Wrong deadlines confirmed</th><td>0</td><td>0</td></tr>
+              <tr><th>Wrong dates shown as confirmed</th><td>0</td><td>0</td></tr>
               <tr><th>30-day rule recognised</th><td>12 of 12</td><td>0 of 12 (cannot)</td></tr>
               <tr><th>Wrong dates without plain-code checks</th><td>7</td><td>12</td></tr>
             </tbody>
@@ -112,7 +112,10 @@ export function Landing() {
           <p className="l-note">Plain code is what stops varying model answers from becoming wrong dates.</p>
           <p className="l-src">Letters we wrote; the two plain-code checks were added after the first runs on these same letters, so this is not a held-out test. Every raw answer and the scoring script: <a href={`${REPO}/tree/main/docs/results`}>docs/results</a>.</p>
         </div>
-        <Frame src="/img/compare-crop.png" w={1205} h={592} alt="The Compare panel: fixed rules against Gemini Nano on the ten sample letters" />
+        <figure className="l-figcap">
+          <Frame src="/img/compare-crop.png" w={1205} h={592} alt="The Compare panel: fixed rules against Gemini Nano on the ten sample letters" />
+          <figcaption className="l-src">The Compare panel in the app runs ten of these letters live, on your device.</figcaption>
+        </figure>
       </section>
 
       <section className="l-sec l-split">
@@ -136,11 +139,11 @@ user_goal        DO_NOT_RECOGNISE`}</pre>
           <h2>A reply you can post</h2>
           <p className="l-note">Built from the CFPB sample letter it names, with your details typed into fields that never leave the page. Print it and send it by certified mail.</p>
         </div>
-        <Frame src="/img/reply-crop.png" w={595} h={749} alt="The reply letter assembled from the CFPB sample letter" />
+        <Frame src="/img/reply-crop.png" w={570} h={749} alt="The reply letter assembled from the CFPB sample letter" />
       </section>
 
       <section className="l-sec">
-        <h2>Firebase AI Logic, one mode per task</h2>
+        <h2 className="l-fbh"><img className="fb-mark" src="/brand/firebase-logomark.svg" width={24} height={24} alt="Firebase" />Firebase AI Logic, one mode per task</h2>
         <table className="modes">
           <tbody>
             <tr><th>Read the letter</th><td><code>ONLY_ON_DEVICE</code>, structured output</td><td>No cloud path, ever</td></tr>
