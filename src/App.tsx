@@ -25,6 +25,7 @@ import { readOnDevice, readWithRules, type ReadResult } from "./ai/read";
 import { answerChip, explainOptions, explainRules, setScanIdentity, Blocked, type Explanation, type ModelText } from "./ai/packetCalls";
 import { Compare } from "./Compare";
 import { REAL_CFPB_NOTICE, REAL_CFPB_SOURCE } from "./samples/realNotice";
+import fbMark from "./assets/firebase-logomark.svg?inline";
 
 type Screen = "start" | "reading" | "court" | "court-confirm" | "read" | "goal" | "leaves" | "explain" | "evidence" | "compare";
 
@@ -57,7 +58,7 @@ const STEP_LABEL = ["Open a letter", "Read on this device", "Your goal", "What l
 /** Firebase's official logomark (brand assets, firebase.google.com/brand-guidelines), shown small beside
  * every result that came through Firebase AI Logic. Logomark only, unaltered, 24 px high. */
 function FirebaseMark() {
-  return <img className="fb-mark" src="/brand/firebase-logomark.svg" width={24} height={24} alt="Firebase AI Logic" title="Firebase AI Logic" />;
+  return <img className="fb-mark" src={fbMark} width={24} height={24} alt="Firebase AI Logic" title="Firebase AI Logic" />;
 }
 
 function Badge({ source }: { source: string }) {

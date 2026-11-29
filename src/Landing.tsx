@@ -1,3 +1,4 @@
+import fbMark from "./assets/firebase-logomark.svg?inline";
 // The landing page: the pitch in the deck's order. Composition after signal.org's first screen
 // (measured 29 Nov 2026: 60px/64px headline at 800, 20px/28px subhead, one button on a tinted band,
 // the product as large tilted images on the right), with Envelope's own content and images.
@@ -143,7 +144,7 @@ user_goal        DO_NOT_RECOGNISE`}</pre>
       </section>
 
       <section className="l-sec">
-        <h2 className="l-fbh"><img className="fb-mark" src="/brand/firebase-logomark.svg" width={24} height={24} alt="Firebase" />Firebase AI Logic, one mode per task</h2>
+        <h2 className="l-fbh"><img className="fb-mark" src={fbMark} width={24} height={24} alt="Firebase" />Firebase AI Logic, one mode per task</h2>
         <table className="modes">
           <tbody>
             <tr><th>Read the letter</th><td><code>ONLY_ON_DEVICE</code>, structured output</td><td>No cloud path, ever</td></tr>
