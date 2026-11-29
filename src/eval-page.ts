@@ -34,6 +34,32 @@ interface Row {
   itemsFound: number;
 }
 
+/** A real public input: the CFPB's Model Validation Notice (Regulation F, Appendix B), page 3 of the CFPB PDF. */
+(window as unknown as Record<string, unknown>).runReal = async (opts: { today: string; reader: "rules" | "nano" }) => {
+  const img = new Image();
+  img.src = "/cfpb-model-validation-notice.png";
+  await img.decode();
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth;
+  c.height = img.naturalHeight;
+  c.getContext("2d")!.drawImage(img, 0, 0);
+  const { lines, ms } = await recognise(c);
+  const ex = opts.reader === "nano" ? (await nanoRead(lines)).extraction : rulesRead(lines);
+  const f = decide(ex, lines, opts.today, opts.reader === "nano" ? "gemini-nano" : "rules");
+  const court = courtDecision(lines, ex.classify.court_signal_lines);
+  return {
+    source: "CFPB Model Validation Notice (English), files.consumerfinance.gov, PDF page 3, 150 dpi",
+    ocrMs: ms,
+    lines: lines.length,
+    deadline: f.deadline,
+    deadlineLine: lines.find((l) => l.n === f.deadline.line)?.text ?? null,
+    noticeType: f.noticeType,
+    items: f.items.map((i) => [i.item, i.state, i.line, i.line ? lines.find((l) => l.n === i.line)?.text : null]),
+    court: court.state,
+    truth: { endDate: "2020-08-28", noticeType: "VALIDATION_NOTICE", court: "CLEAR" },
+  };
+};
+
 (window as unknown as Record<string, unknown>).runEval = async (opts: { today: string; variants: Variant[]; reader: "rules" | "nano"; ids?: string[] }) => {
   const letters = buildLetters(opts.today).filter((l) => !opts.ids || opts.ids.includes(l.id));
   const rows: Row[] = [];

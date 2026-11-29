@@ -18,14 +18,15 @@ if (serve) {
 }
 const reader = arg("reader", "rules");
 const today = arg("today", "2026-11-29");
-const variants = arg("variants", "clean,skewed,dim").split(",");
+const variants = arg("variants", "clean,skewed,dim").split(",").filter((v) => v && v !== "none");
 const chrome = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 
-const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-first-run", "--no-default-browser-check"] });
+const browser = await puppeteer.launch({ executablePath: chrome, headless: true, protocolTimeout: 0, args: ["--no-first-run", "--no-default-browser-check"] });
 const page = await browser.newPage();
 await page.goto(`${url}/eval.html`, { waitUntil: "networkidle0" });
 await page.waitForFunction(() => typeof window.runEval === "function");
 const t0 = Date.now();
+const real = await page.evaluate((o) => window.runReal(o), { today, reader });
 const res = await page.evaluate((o) => window.runEval(o), { today, variants, reader });
 await browser.close();
 if (server) await server.close();
@@ -35,7 +36,8 @@ if (res.error) {
 }
 const rows = res.rows;
 mkdirSync("out", { recursive: true });
-writeFileSync(`out/eval-${reader}.json`, JSON.stringify({ at: new Date().toISOString(), today, variants, reader, rows }, null, 1));
+writeFileSync(variants.length ? `out/eval-${reader}.json` : `out/real-${reader}.json`, JSON.stringify({ at: new Date().toISOString(), today, variants, reader, real, rows }, null, 1));
+console.log(`REAL INPUT (${real.source}): ${real.lines} lines; deadline ${real.deadline.status} ${real.deadline.iso ?? ""} flag=${real.deadline.flag} (truth ${real.truth.endDate}); line: ${real.deadlineLine}; type ${real.noticeType}; court ${real.court}; checklist found ${real.items.filter((i) => i[1] === "FOUND").length}/9`);
 
 const by = (f) => rows.filter(f);
 const pct = (a, b) => (b ? `${a}/${b} (${Math.round((100 * a) / b)} %)` : "0/0");

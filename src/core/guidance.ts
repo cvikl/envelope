@@ -110,8 +110,8 @@ export const CHIP_LOCAL: Record<QuestionChip, GuidancePoint> = {
     url: ASK,
   },
   WHAT_HAPPENS_AFTER_I_DISPUTE: {
-    text: "If you dispute in writing within the period, the collector must stop collecting the disputed amount until it sends you verification. Read the reply carefully; if they say they intend to sue, take that seriously.",
-    source: "CFPB: Can a debt collector still collect a debt after I've disputed it?",
+    text: "A written dispute sent within 30 days of the validation notice requires the collector to stop collection activity until it has sent you verification that responds to your dispute. After that, collection can restart; if you still disagree, you may continue to dispute the debt. Keep a record of every letter and call.",
+    source: "CFPB: Can a debt collector still collect a debt after I've disputed it? (last reviewed Dec 9, 2024)",
     url: DISPUTED,
   },
   HOW_DO_I_SEND_THIS: {

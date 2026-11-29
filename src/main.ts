@@ -145,7 +145,9 @@ function deviceLine(): string {
 }
 
 function viewStart(): string {
-  const samples = BUILT_IN.map((id) => `<button class="sample" data-sample="${id}">${esc(BUILT_IN_LABEL[id])}</button>`).join("");
+  const samples =
+    BUILT_IN.map((id) => `<button class="sample" data-sample="${id}">${esc(BUILT_IN_LABEL[id])}</button>`).join("") +
+    `<button class="sample" data-sample="CFPB">The CFPB's own model validation notice (real document, dates from 2020)</button>`;
   return `
   <section class="hero">
     <h1>A debt collection letter, read on your device.</h1>
@@ -153,7 +155,7 @@ function viewStart(): string {
     <p class="warning-line">${esc(CAPTURE_WARNING)}</p>
     <label class="primary file">Photograph or choose a letter<input type="file" accept="image/*" capture="environment" data-act="file" hidden></label>
     <h2>Or open a built-in sample</h2>
-    <p class="muted">All sample letters are fictional: invented names, addresses and accounts, in the format of the CFPB's model validation notice.</p>
+    <p class="muted">The first four samples are fictional: invented names, addresses and accounts, in the format of the CFPB's model validation notice. The last is the CFPB's published model notice itself (Regulation F, Appendix B).</p>
     <div class="samples">${samples}</div>
     <label class="toggle"><input type="checkbox" data-act="judge" ${S.judge ? "checked" : ""}> Guided two-minute walkthrough</label>
   </section>
@@ -213,6 +215,17 @@ async function startFromCanvas(canvas: HTMLCanvasElement): Promise<void> {
 }
 
 async function openSample(id: string): Promise<void> {
+  if (id === "CFPB") {
+    const img = new Image();
+    img.src = `${import.meta.env.BASE_URL}cfpb-model-validation-notice.png`;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    c.getContext("2d")!.drawImage(img, 0, 0);
+    await startFromCanvas(c);
+    return;
+  }
   const letter = buildLetters(deviceDate()).find((l) => l.id === id)!;
   await startFromCanvas(renderLetter(letter, "clean"));
 }
