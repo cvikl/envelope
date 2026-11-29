@@ -12,7 +12,11 @@ const BANNED: RegExp[] = [
   /\b(you should|I recommend|we recommend) (pay|paying|settle|settling|ignore|ignoring)\b/i,
   /\bthis is legal advice\b/i,
   // The note's "We never say" list (section 9).
-  /\b(is|are|was|were) missing\b/i,
+  /\bmissing\b/i,
+  /\bmissed\b/i,
+  /\b(notice|letter|collector)s? (lacks?|lacked|failed|fails|omits?|omitted|did not include|does not include)\b/i,
+  /\black(s|ing)? (the )?required\b/i,
+  /\bcompliant\b/i,
   /\b(your )?deadline is confirmed\b/i,
   /\b(your )?data never leaves\b/i,
   /\bnothing can leak\b/i,

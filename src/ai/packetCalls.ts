@@ -75,8 +75,8 @@ export async function explainRules(body: string, onRetry?: (n: number, k: Failur
   const r = res.response;
   const g = gate(r.text(), r.candidates?.[0]?.groundingMetadata, deviceDate());
   // Sentences that break the wording rules are removed, whatever their source.
-  g.operative = g.operative.filter((s) => !refusedWording(s.text));
-  g.general = g.general.filter((s) => !refusedWording(s.text));
+  g.operative = dedupe(g.operative.filter((s) => !refusedWording(s.text)));
+  g.general = dedupe(g.general.filter((s) => !refusedWording(s.text)));
   if (!g.operative.length && g.status === "ok") g.status = "no-approved-source";
   return { gate: g, inferenceSource: r.inferenceSource ?? "in_cloud" };
 }
@@ -100,6 +100,12 @@ export async function answerChip(body: string, chip: QuestionChip): Promise<Mode
   const prompt = scanned(chipPrompt(guarded(body), chip));
   const res = await withRetry(() => chipModel.generateContent(prompt));
   return checked({ text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" });
+}
+
+/** Grounding supports can overlap ("A" and "A, B"): keep only segments not contained in a longer one. */
+function dedupe<T extends { text: string }>(segs: T[]): T[] {
+  const norm = (x: string) => x.replace(/\*\*/g, "").trim();
+  return segs.filter((s, i) => !segs.some((o, j) => j !== i && norm(o.text).length > norm(s.text).length && norm(o.text).includes(norm(s.text))));
 }
 
 function checked(t: ModelText): ModelText {

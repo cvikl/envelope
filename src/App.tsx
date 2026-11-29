@@ -382,6 +382,12 @@ export function App() {
   );
 }
 
+/** Model text: **bold** shown as bold, goal codes shown as their titles, nothing else interpreted. */
+function Md({ text }: { text: string }) {
+  const t = text.replace(/\b(DO_NOT_RECOGNISE|NEED_MORE_INFORMATION|ALREADY_PAID|STOP_CONTACT)\b/g, (c) => GOAL_TITLE[c as UserGoal]);
+  return <>{t.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith("**") && p.endsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : p))}</>;
+}
+
 function prettyBody(b: string) {
   try { return JSON.stringify(JSON.parse(b), null, 2); } catch { return b; }
 }
@@ -525,11 +531,11 @@ function ExplainAndReply(p: {
             <>
               <p><span className="badge cloud">In the cloud, from six coded fields</span> Gemini with Google Search. Each statement below names its source, found by Google Search for this answer ({g.retrievedOn}, this device's date).</p>
               {g.operative.map((s, i) => (
-                <div key={i} className="seg"><div>{s.text}</div>
+                <div key={i} className="seg"><div><Md text={s.text} /></div>
                   <div className="src">{s.sources.filter((x) => x.approved).map((x, j) => <a key={j} href={x.uri} target="_blank" rel="noreferrer">{x.publisher ?? x.title}</a>).reduce<React.ReactNode[]>((acc, el, j) => (j ? [...acc, " · ", el] : [el]), [])}</div>
                 </div>
               ))}
-              {g.general.length > 0 && <details><summary>General statements without an approved source ({g.general.length})</summary>{g.general.map((s, i) => <p key={i} className="muted small">{s.text}</p>)}</details>}
+              {g.general.length > 0 && <details><summary>General statements without an approved source ({g.general.length})</summary>{g.general.map((s, i) => <p key={i} className="muted small"><Md text={s.text} /></p>)}</details>}
               {g.searchEntryPointHtml && <iframe title="Google Search suggestions" sandbox="allow-popups allow-popups-to-escape-sandbox" srcDoc={g.searchEntryPointHtml} style={{ width: "100%", border: 0, height: 90 }} />}
             </>
           )}
@@ -543,7 +549,7 @@ function ExplainAndReply(p: {
           {p.options && (
             <>
               <h2>The four reply options in plain words <span className={`badge ${p.options.inferenceSource === "on_device" ? "device" : "cloud"}`}>{p.options.inferenceSource === "on_device" ? "On this device" : "In the cloud"}</span></h2>
-              <div className="answer" style={{ whiteSpace: "pre-wrap" }}>{p.options.text}</div>
+              <div className="answer" style={{ whiteSpace: "pre-wrap" }}><Md text={p.options.text} /></div>
             </>
           )}
           <h2>Questions</h2>
@@ -556,7 +562,7 @@ function ExplainAndReply(p: {
               <div key={c} className="answer">
                 <b>{chipLabel(c)}</b><br />
                 {"error" in a ? <span className="error">{a.error} <br />{CHIP_LOCAL[c].text}</span> :
-                  <>{a.source === "built-in" ? <span className="badge rules">Built-in CFPB text</span> : <span className={`badge ${a.source === "on_device" ? "device" : "cloud"}`}>{a.source === "on_device" ? "On this device" : "In the cloud"}</span>} {a.text}</>}
+                  <>{a.source === "built-in" ? <span className="badge rules">Built-in CFPB text</span> : <span className={`badge ${a.source === "on_device" ? "device" : "cloud"}`}>{a.source === "on_device" ? "On this device" : "In the cloud"}</span>} <Md text={a.text} /></>}
               </div>
             );
           })}

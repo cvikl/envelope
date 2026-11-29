@@ -39,7 +39,7 @@ function setupAppCheck(app: FirebaseApp): AppCheckMode {
   const v3Key: string | undefined = env.VITE_RECAPTCHA_V3_SITE_KEY;
   // Debug provider: only the value "true", only on localhost, and only in the dev server. A debug
   // token string is never read from the environment, so none can be built into the public bundle.
-  const debugOn = import.meta.env.DEV && env.VITE_APPCHECK_DEBUG === "true" && ["localhost", "127.0.0.1"].includes(location.hostname);
+  const debugOn = import.meta.env.DEV && env.VITE_APPCHECK_DEBUG === "true" && typeof location !== "undefined" && ["localhost", "127.0.0.1"].includes(location.hostname);
   // Tokens are fetched on the first cloud call, not at page load.
   const auto = false;
   if (debugOn) {

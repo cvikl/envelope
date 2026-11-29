@@ -101,3 +101,10 @@ describe("sample dates follow the device date", () => {
     expect(shiftText("As of June 1, 2026, you owed $1,190.00.", 0)).toBe("As of June 1, 2026, you owed $1,190.00.");
   });
 });
+
+describe("never-say list from the concept note", () => {
+  it("refuses judging words seen in a live grounded answer (29 Nov)", () => {
+    for (const t of ["Because the notice missed key itemization details, ask for more.", "Missing Itemization: the notice lacks required baseline details", "ask for a compliant accounting", "the letter failed to include the itemization date"]) expect(refusedWording(t), t).not.toBeNull();
+    for (const t of ["You can ask the collector for an itemization in writing.", "The itemization date was not found in the reviewed text."]) expect(refusedWording(t), t).toBeNull();
+  });
+});
