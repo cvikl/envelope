@@ -6,7 +6,7 @@ Envelope helps a person in the United States answer a debt collection letter. Ge
 
 Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference. Platform: Web, Chrome on desktop.
 
-- Live app: added when the app is hosted.
+- Live app: https://envelope-706fd.web.app (Chrome on desktop; Gemini Nano needs the flag below)
 - Film: added when the film is published.
 - Not legal advice. Envelope reports what it found in a letter. It never says whether a debt is owed or a notice is valid.
 
@@ -97,6 +97,7 @@ What this means: on these letters Gemini Nano's edge over fixed rules is reading
 - The sample letters are fictional and were written by us. The photo path uses text recognition in the browser and was not tested on photographs of real letters.
 - The CFPB publishes no sample letter for a debt already paid, so that goal has no reply letter.
 - Not reviewed by a lawyer.
+- The grounded explanation uses Search grounding, which needs paid quota; the hosted app runs it on a hackathon quota project. If the cloud cannot answer, the app says so and shows its built-in CFPB guidance instead, and everything on the device keeps working.
 
 ## Team
 
