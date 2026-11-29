@@ -1,0 +1,30 @@
+{
+  "name": "envelope",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "ocr:assets": "node scripts/copy-ocr.mjs",
+    "predev": "node scripts/copy-ocr.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-ocr.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "eval": "ENVELOPE_EVAL=1 vite build --outDir out/eval-dist --emptyOutDir && node scripts/eval.mjs --serve out/eval-dist",
+    "concept:check": "node scripts/concept-check.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "firebase": "^13.4.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "description": "Answer a US debt collection letter without handing your identity to the cloud. Firebase AI Logic hybrid inference on the web.",
+  "license": "MIT"
+}
