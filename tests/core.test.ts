@@ -13,6 +13,8 @@ import { PACKET_KEYS, USER_GOALS } from "../src/core/schema";
 import { assembleLetter, EMPTY_DETAILS, letterToText, TEMPLATES } from "../src/core/templates";
 import { explainUser, EXPLAIN_SYSTEM, OPTION_SYSTEM, CHIP_SYSTEM, chipUser, optionUser } from "../src/core/prompts";
 import { buildLetters } from "../src/samples/letters";
+import { refusedWording } from "../src/core/wording";
+import { markPrivate } from "../src/core/privacy";
 
 const TODAY = "2026-11-29";
 const L = (texts: string[]) => numberLines(texts.map((text) => ({ text })));
@@ -109,7 +111,7 @@ describe("packet and guard", () => {
     expect(checkPacket({ ...p, days_remaining: 61 }).ok).toBe(false);
     expect(checkPacket({ ...p, days_remaining: 2.5 }).ok).toBe(false);
     expect(checkPacket({ ...p, not_found: ["CURRENT_AMOUNT", "CURRENT_AMOUNT"] }).ok).toBe(false);
-    expect(checkPacket({ ...p, window_open: true, end_date_printed: false, days_remaining: null }).ok).toBe(false);
+    expect(checkPacket({ ...p, window_open: true, days_remaining: null }).ok).toBe(false);
   });
   const secrets = { savedDetails: ["Jordan A. Sample", "417 Linden Avenue, Apt 3B", "ACCT 4417-2290-118"], letterLines: MODEL_NOTICE.map((l) => l.text) };
   it("the fixed instructions plus the packet pass the scan", () => {
@@ -229,5 +231,29 @@ describe("misc", () => {
     const r = rulesRead(MODEL_NOTICE);
     expect(r.deadline.kind).toBe("PRINTED_DATE");
     expect(r.deadline.line).toBe(7);
+  });
+});
+
+describe("wording rules and privacy marking", () => {
+  it("refuses legal conclusions in model text", () => {
+    for (const t of ["You don't owe this debt.", "This notice is invalid.", "The debt is time-barred.", "I recommend paying now.", "The letter appears non-compliant."]) expect(refusedWording(t), t).not.toBeNull();
+    for (const t of ["You can ask the collector for verification in writing.", "The CFPB has sample letters you can use."]) expect(refusedWording(t), t).toBeNull();
+  });
+  it("marks names, addresses, numbers and amounts on the letter, and the guard sees them", () => {
+    const lines = L(["Harbor Point Recovery LLC   To: Jordan A. Sample", "P.O. Box 4410   417 Linden Avenue, Apt 3B", "Tempe, AZ 85280   Dayton, OH 45402", "(800) 555-0100   Reference: 984-505", "Total amount of the debt now: $2,540.00"]);
+    const marked = markPrivate(lines).map((m) => m.value);
+    expect(marked).toContain("984-505");
+    expect(marked).toContain("$2,540.00");
+    expect(marked.some((v) => v.includes("Jordan A. Sample"))).toBe(true);
+    expect(scanRequest(`${EXPLAIN_SYSTEM} ref 984-505`, { savedDetails: marked, letterLines: [] }).length).toBeGreaterThan(0);
+    expect(scanRequest(`${EXPLAIN_SYSTEM} Jordan`, { savedDetails: marked, letterLines: [] }).length).toBeGreaterThan(0);
+  });
+  it("a validation notice with no deadline found is Needs review, not 'none'", () => {
+    const f = decide(nanoLike({ deadline: { kind: "NONE", line: null, date_as_printed: null } }), MODEL_NOTICE, TODAY, "gemini-nano");
+    expect(f.deadline.status).toBe("NEEDS_REVIEW");
+  });
+  it("a summons alone stops; a model-flagged line with a deterministic signal stops", () => {
+    expect(courtDecision(L(["SUMMONS"])).state).toBe("STOP");
+    expect(courtDecision(L(["Defendant copy retained by our office."]), [1]).state).toBe("STOP");
   });
 });

@@ -24,13 +24,13 @@ export function officialGuidance(p: Packet): GuidancePoint[] {
       url: ASK,
     },
   ];
-  if (p.end_date_printed && p.window_open) {
+  if (p.days_remaining !== null && p.window_open) {
     pts.push({
       text: `The letter prints a dispute end date, ${p.days_remaining} day${p.days_remaining === 1 ? "" : "s"} from today on this device. In the CFPB's model notice, a collector that receives a written dispute by that date must stop collecting the disputed amount until it sends information showing you owe it.`,
       source: "CFPB Model Validation Notice (Regulation F, Appendix B)",
       url: MVN,
     });
-  } else if (p.end_date_printed && !p.window_open) {
+  } else if (p.days_remaining !== null && !p.window_open) {
     pts.push({
       text: "The printed dispute end date has passed on this device's calendar. The CFPB still suggests asking for what you need in writing even after 30 days.",
       source: "CFPB: What should I do when a debt collector contacts me?",

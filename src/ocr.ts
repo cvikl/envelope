@@ -21,6 +21,11 @@ function getWorker(): Promise<Worker> {
   return worker;
 }
 
+/** Loads the engine and the English model as soon as the app opens, so reading works offline afterwards. */
+export function warmOcr(): Promise<unknown> {
+  return getWorker();
+}
+
 export async function recognise(image: HTMLCanvasElement | Blob): Promise<{ lines: Line[]; ms: number }> {
   const t0 = performance.now();
   const w = await getWorker();

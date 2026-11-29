@@ -43,7 +43,7 @@ h3 { font-size: 1rem; margin: 0 0 0.3rem; }
 .preflight li { padding: 0.4rem 0 0.4rem 1.6rem; position: relative; }
 .preflight li::before { position: absolute; left: 0; content: "●"; }
 .preflight li.ok::before { color: var(--blue); }
-.preflight li.warn::before { color: var(--amber); }
+.preflight li.warn::before { color: var(--muted); }
 .center { text-align: center; padding: 3rem 0; }
 .spinner { width: 42px; height: 42px; margin: 0 auto 1rem; border: 4px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -107,3 +107,7 @@ label.file input { display: none; }
   .split { display: block; }
   .page { border: 0; padding: 0; }
 }
+.caution { border-left: 4px solid var(--ink); padding: 0.5rem 0.9rem; background: var(--card); }
+.warning-line.small { font-size: 0.85rem; margin-top: 1.4rem; }
+.marked { font-size: 0.85rem; }
+.offline-note { color: var(--muted); }

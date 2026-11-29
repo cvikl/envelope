@@ -1,0 +1,86 @@
+{
+ "at": "2026-11-29T01:41:11.229Z",
+ "today": "2026-11-29",
+ "variants": [],
+ "reader": "rules",
+ "real": {
+  "source": "CFPB Model Validation Notice (English), files.consumerfinance.gov, PDF page 3, 150 dpi",
+  "ocrMs": 4151,
+  "lines": 46,
+  "deadline": {
+   "status": "CONFIRMED",
+   "iso": "2020-08-28",
+   "printed": "August 28, 2020",
+   "line": 9,
+   "deviceDate": "2026-11-29",
+   "daysLeft": -2284,
+   "flag": "past",
+   "reason": "The printed date has passed."
+  },
+  "deadlineLine": "You had a Main Street Department Store credit card from Bank = Call or write to us by August 28, 2020, to dispute all",
+  "noticeType": "VALIDATION_NOTICE",
+  "items": [
+   [
+    "COLLECTOR_NAME",
+    "FOUND",
+    6,
+    "North South Group is a debt collector. We are trying to collect a debt that you owe to Bank of"
+   ],
+   [
+    "CREDITOR_NAME",
+    "FOUND",
+    6,
+    "North South Group is a debt collector. We are trying to collect a debt that you owe to Bank of"
+   ],
+   [
+    "ITEMIZATION_DATE",
+    "FOUND",
+    12,
+    "As of January 2, 2017, you owed: $ 2,234.56 = If you write to us by August 28, 2020, we must stop"
+   ],
+   [
+    "AMOUNT_ON_ITEMIZATION_DATE",
+    "FOUND",
+    12,
+    "As of January 2, 2017, you owed: $ 2,234.56 = If you write to us by August 28, 2020, we must stop"
+   ],
+   [
+    "INTEREST_SINCE_ITEMIZATION",
+    "FOUND",
+    14,
+    "You were charged this amount in interest: ~~ + $ 75.00 information that shows you owe the debt. You may use"
+   ],
+   [
+    "FEES_SINCE_ITEMIZATION",
+    "NOT_FOUND_IN_REVIEWED_TEXT",
+    null,
+    null
+   ],
+   [
+    "PAYMENTS_SINCE_ITEMIZATION",
+    "NOT_FOUND_IN_REVIEWED_TEXT",
+    null,
+    null
+   ],
+   [
+    "CURRENT_AMOUNT",
+    "FOUND",
+    19,
+    "Total amount of the debt now: $ 2,284.56 What else can you do?"
+   ],
+   [
+    "DISPUTE_END_DATE",
+    "FOUND",
+    9,
+    "You had a Main Street Department Store credit card from Bank = Call or write to us by August 28, 2020, to dispute all"
+   ]
+  ],
+  "court": "CLEAR",
+  "truth": {
+   "endDate": "2020-08-28",
+   "noticeType": "VALIDATION_NOTICE",
+   "court": "CLEAR"
+  }
+ },
+ "rows": []
+}

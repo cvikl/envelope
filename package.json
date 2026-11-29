@@ -11,8 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "eval": "ENVELOPE_EVAL=1 vite build --outDir out/eval-dist --emptyOutDir && node scripts/eval.mjs --serve out/eval-dist",
-    "concept:check": "node scripts/concept-check.mjs"
+    "eval": "ENVELOPE_EVAL=1 vite build --outDir out/eval-dist --emptyOutDir && node scripts/eval.mjs --serve out/eval-dist"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",

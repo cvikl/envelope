@@ -65,16 +65,12 @@ export const QUESTION_CHIPS = [
 export type QuestionChip = (typeof QUESTION_CHIPS)[number];
 
 export const DAYS_REMAINING_MAX = 60;
-export const PACKET_SCHEMA_ID = "envelope.packet.v1" as const;
 
 export interface Packet {
-  schema: typeof PACKET_SCHEMA_ID;
   notice_type: NoticeType;
   /** True only when a printed dispute end date was confirmed by plain code and is today or later. */
   window_open: boolean;
-  /** True when the letter prints a dispute end date that plain code confirmed on a visible line. */
-  end_date_printed: boolean;
-  /** Days from the device date to the confirmed printed end date, 0..60; null when there is no confirmed date. */
+  /** Days from the device date to the confirmed printed end date, 0..60; null when no printed end date was confirmed. */
   days_remaining: number | null;
   /** Checklist items whose observed state is NOT_FOUND_IN_REVIEWED_TEXT, as codes. */
   not_found: ChecklistItem[];
@@ -84,10 +80,8 @@ export interface Packet {
 
 /** The exact allowed key set. Used by the guard; any other key is dropped or refused. */
 export const PACKET_KEYS = [
-  "schema",
   "notice_type",
   "window_open",
-  "end_date_printed",
   "days_remaining",
   "not_found",
   "debt_category",
@@ -100,10 +94,8 @@ export const PACKET_JSON_SCHEMA = {
   additionalProperties: false,
   required: [...PACKET_KEYS],
   properties: {
-    schema: { const: PACKET_SCHEMA_ID },
     notice_type: { enum: [...NOTICE_TYPES] },
     window_open: { type: "boolean" },
-    end_date_printed: { type: "boolean" },
     days_remaining: { anyOf: [{ type: "integer", minimum: 0, maximum: DAYS_REMAINING_MAX }, { type: "null" }] },
     not_found: { type: "array", uniqueItems: true, maxItems: CHECKLIST_ITEMS.length, items: { enum: [...CHECKLIST_ITEMS] } },
     debt_category: { enum: [...DEBT_CATEGORIES] },

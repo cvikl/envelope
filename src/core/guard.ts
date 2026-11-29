@@ -6,14 +6,16 @@
 //          spacing, case and partial numbers), long digit strings, e-mail addresses, phone
 //          numbers and any line of the letter itself.
 
+import { CHIP_SYSTEM, EXPLAIN_SYSTEM, OPTION_SYSTEM } from "./prompts";
 import {
   CHECKLIST_ITEMS,
   DAYS_REMAINING_MAX,
   DEBT_CATEGORIES,
   NOTICE_TYPES,
   PACKET_KEYS,
-  PACKET_SCHEMA_ID,
   USER_GOALS,
+  QUESTION_CHIPS,
+  OBSERVED_STATES,
   type Packet,
 } from "./schema";
 
@@ -37,10 +39,8 @@ export function checkPacket(input: unknown): { packet: Packet | null } & GuardRe
   const o = input as Record<string, unknown>;
   for (const k of Object.keys(o)) if (!(PACKET_KEYS as readonly string[]).includes(k)) dropped.push(k);
 
-  if (o.schema !== PACKET_SCHEMA_ID) reasons.push("Unknown packet version.");
   if (!inList(NOTICE_TYPES, o.notice_type)) reasons.push("Notice type is not an allowed code.");
   if (typeof o.window_open !== "boolean") reasons.push("Window open must be true or false.");
-  if (typeof o.end_date_printed !== "boolean") reasons.push("End date printed must be true or false.");
   const d = o.days_remaining;
   if (!(d === null || (Number.isInteger(d) && (d as number) >= 0 && (d as number) <= DAYS_REMAINING_MAX))) {
     reasons.push(`Days remaining must be a whole number from 0 to ${DAYS_REMAINING_MAX}, or empty.`);
@@ -52,15 +52,12 @@ export function checkPacket(input: unknown): { packet: Packet | null } & GuardRe
   if (!inList(DEBT_CATEGORIES, o.debt_category)) reasons.push("Debt category is not an allowed code.");
   if (!inList(USER_GOALS, o.user_goal)) reasons.push("Goal is not an allowed code.");
   // Consistency rules: plain code, not trust.
-  if (o.window_open === true && (o.end_date_printed !== true || d === null)) reasons.push("Window can only be open with a confirmed printed end date.");
-  if (o.end_date_printed === false && d !== null) reasons.push("Days remaining needs a confirmed printed end date.");
+  if (o.window_open === true && d === null) reasons.push("Window can only be open with a confirmed printed end date.");
 
   if (reasons.length) return { ok: false, packet: null, reasons, dropped };
   const packet: Packet = {
-    schema: PACKET_SCHEMA_ID,
     notice_type: o.notice_type as Packet["notice_type"],
     window_open: o.window_open as boolean,
-    end_date_printed: o.end_date_printed as boolean,
     days_remaining: d as number | null,
     not_found: [...(nf as Packet["not_found"])].sort((a, b) => CHECKLIST_ITEMS.indexOf(a) - CHECKLIST_ITEMS.indexOf(b)),
     debt_category: o.debt_category as Packet["debt_category"],
@@ -96,7 +93,7 @@ export function scanRequest(body: string, secrets: Secrets): string[] {
     // Each word of a name or address (3+ letters, not a common word).
     for (const w of v.split(/[\s,.;:/#-]+/)) {
       const ws = squash(w);
-      if (ws.length >= 4 && !/^\d+$/.test(ws) && !COMMON.has(ws) && new RegExp(`(^|[^a-z])${ws}([^a-z]|$)`).test(body.toLowerCase())) {
+      if (ws.length >= 4 && !/^\d+$/.test(ws) && !COMMON.has(ws) && !FIXED_WORDS.has(ws) && new RegExp(`(^|[^a-z])${ws}([^a-z]|$)`).test(body.toLowerCase())) {
         reasons.push("A word from your saved details appears in the request.");
         break;
       }
@@ -132,4 +129,15 @@ export function scanRequest(body: string, secrets: Secrets): string[] {
 // Words that appear in our own fixed instructions and in addresses; they are not identifying on their own.
 const COMMON = new Set(
   "street avenue road drive lane suite apartment unit box debt letter notice collector creditor dispute days with from your this that have will what about account amount since date name state city court phone mail email".split(" "),
+);
+
+// Words that are in our own fixed instructions or in the packet's codes: when one of them
+// appears in a request it is ours, not the user's, so the word-level check skips it. Whole
+// values, numbers, amounts, e-mails and phone numbers are still checked in full.
+const FIXED_WORDS = new Set(
+  [EXPLAIN_SYSTEM, OPTION_SYSTEM, CHIP_SYSTEM, "Packet Question Option", ...NOTICE_TYPES, ...CHECKLIST_ITEMS, ...DEBT_CATEGORIES, ...USER_GOALS, ...QUESTION_CHIPS, ...OBSERVED_STATES]
+    .join(" ")
+    .split(/[^A-Za-z]+/)
+    .map((w) => w.toLowerCase())
+    .filter((w) => w.length >= 4),
 );

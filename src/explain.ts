@@ -8,6 +8,7 @@ import { gate, type GateResult } from "./core/grounding";
 import { checkPacket, scanRequest, type Secrets } from "./core/guard";
 import { chipUser, explainUser, optionUser } from "./core/prompts";
 import type { Packet, QuestionChip, UserGoal } from "./core/schema";
+import { refusedWording } from "./core/wording";
 
 export interface ModelText {
   text: string;
@@ -28,7 +29,12 @@ export async function explain(p: Packet, secrets: Secrets, onRetry?: (n: number)
   const res = await withRetry(() => rt.explain().generateContent(user), { onRetry });
   const r = res.response;
   const raw = r.text();
-  return { gate: gate(raw, r.candidates?.[0]?.groundingMetadata, deviceDate()), inferenceSource: r.inferenceSource ?? "in_cloud", raw };
+  const g = gate(raw, r.candidates?.[0]?.groundingMetadata, deviceDate());
+  // Sentences that break the wording rules are removed from both lists, whatever their source.
+  g.operative = g.operative.filter((s) => !refusedWording(s.text));
+  g.general = g.general.filter((s) => !refusedWording(s.text));
+  if (!g.operative.length && g.status === "ok") g.status = "no-approved-source";
+  return { gate: g, inferenceSource: r.inferenceSource ?? "in_cloud", raw };
 }
 
 export async function explainOption(p: Packet, goal: UserGoal, secrets: Secrets): Promise<ModelText> {
@@ -36,7 +42,7 @@ export async function explainOption(p: Packet, goal: UserGoal, secrets: Secrets)
   const user = optionUser(p, goal);
   guarded(p, user, secrets);
   const res = await withRetry(() => rt.option().generateContent(user));
-  return { text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" };
+  return checked({ text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" });
 }
 
 export async function answerChip(p: Packet, chip: QuestionChip, secrets: Secrets, allowCloud: boolean): Promise<ModelText> {
@@ -44,5 +50,11 @@ export async function answerChip(p: Packet, chip: QuestionChip, secrets: Secrets
   const user = chipUser(p, chip);
   guarded(p, user, secrets);
   const res = await withRetry(() => rt.chip(allowCloud).generateContent(user));
-  return { text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" };
+  return checked({ text: res.response.text(), inferenceSource: res.response.inferenceSource ?? "unknown" });
+}
+
+function checked(t: ModelText): ModelText {
+  const hit = refusedWording(t.text);
+  if (hit) throw new Error(`Model text refused by the wording rules ("${hit}")`);
+  return t;
 }

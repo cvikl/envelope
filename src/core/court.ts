@@ -28,18 +28,21 @@ export function courtSignals(lines: Line[]): CourtSignal[] {
 }
 
 /**
- * STOP when one strong signal and any second signal appear, or three different weak kinds.
- * REVIEW when exactly one signal kind appears (or the model alone points at court lines that
- * carry at least one deterministic signal). CLEAR otherwise.
+ * STOP when a summons appears, when one strong signal and any second signal appear, when three
+ * different weak kinds appear, or when the on-device model points at a line that carries a
+ * deterministic signal. REVIEW (the user must confirm before going on) when one other signal kind
+ * appears alone. CLEAR otherwise.
  */
 export function courtDecision(lines: Line[], modelLines: number[] = []): { state: CourtState; signals: CourtSignal[] } {
   const signals = courtSignals(lines);
   const kinds = new Set(signals.map((s) => s.kind));
   const strong = signals.some((s) => s.strong);
-  if ((strong && kinds.size >= 2) || kinds.size >= 3) return { state: "STOP", signals };
+  if ((strong && kinds.size >= 2) || kinds.size >= 3 || kinds.has("summons")) return { state: "STOP", signals };
   if (kinds.size >= 1) {
+    // The on-device model may add a signal: when it points at a line that also carries a
+    // deterministic signal, the case stops. It never stops a page on its own.
     const modelBacked = modelLines.some((n) => signals.some((s) => s.line === n));
-    return { state: modelBacked && strong ? "STOP" : "REVIEW", signals };
+    return { state: modelBacked ? "STOP" : "REVIEW", signals };
   }
   return { state: "CLEAR", signals };
 }

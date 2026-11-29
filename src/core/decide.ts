@@ -11,7 +11,6 @@ import {
   DEBT_CATEGORIES,
   NOTICE_TYPES,
   OBSERVED_STATES,
-  PACKET_SCHEMA_ID,
   type ChecklistItem,
   type DebtCategory,
   type NoticeType,
@@ -118,7 +117,10 @@ function itemCheck(item: ChecklistItem, l: Line, lines: Line[]): boolean {
 export function decide(ex: Extraction, lines: Line[], today: string, reader: Findings["reader"]): Findings {
   const noticeType = (NOTICE_TYPES as readonly string[]).includes(ex.classify.letter_type) ? ex.classify.letter_type : "UNRESOLVED";
   const debtCategory = (DEBT_CATEGORIES as readonly string[]).includes(ex.classify.debt_category) ? ex.classify.debt_category : "UNRESOLVED";
-  const deadline = decideDeadline(ex, lines, today);
+  let deadline = decideDeadline(ex, lines, today);
+  if (deadline.status === "NONE" && noticeType === "VALIDATION_NOTICE") {
+    deadline = { ...deadline, status: "NEEDS_REVIEW", reason: "This looks like a validation notice, which normally states how long you have to dispute, but no end date or rule was found in the reviewed text. Read the letter for it yourself." };
+  }
   const byItem = new Map(ex.checklist.items.map((i) => [i.item, i]));
   const items: ItemFinding[] = CHECKLIST_ITEMS.map((item) => {
     const got = byItem.get(item);
@@ -165,10 +167,8 @@ export function buildPacket(f: Findings, goal: UserGoal): Packet {
   const confirmed = f.deadline.status === "CONFIRMED" && f.deadline.daysLeft !== null;
   const days = confirmed ? Math.max(0, Math.min(DAYS_REMAINING_MAX, f.deadline.daysLeft!)) : null;
   return {
-    schema: PACKET_SCHEMA_ID,
     notice_type: f.noticeType,
     window_open: confirmed && f.deadline.daysLeft! >= 0,
-    end_date_printed: confirmed,
     days_remaining: days,
     not_found: f.items.filter((i) => i.state === "NOT_FOUND_IN_REVIEWED_TEXT").map((i) => i.item),
     debt_category: f.debtCategory,

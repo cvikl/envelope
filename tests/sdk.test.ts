@@ -1,7 +1,7 @@
 // Integration test through the REAL Firebase AI Logic JS SDK (browser build), with the two
 // outside boundaries replaced: Chrome's LanguageModel (Gemini Nano) and the network (fetch).
 // It shows which inference mode runs where, and what the SDK actually puts on the wire.
-// These are test doubles at the SDK boundary, not a live run; the live run is in the README.
+// These are test doubles at the SDK boundary, not a live run.
 
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { scanRequest } from "../src/core/guard";
@@ -125,7 +125,7 @@ describe("Firebase AI Logic hybrid inference, through the real SDK", () => {
 
   it("question chips run PREFER_ON_DEVICE: on the device when Nano is ready, in the cloud with only the packet and the chip code when not", async () => {
     const { answerChip } = await import("../src/explain");
-    const packet = { schema: "envelope.packet.v1", notice_type: "VALIDATION_NOTICE", window_open: false, end_date_printed: false, days_remaining: null, not_found: [], debt_category: "MEDICAL", user_goal: "NOT_MY_DEBT" } as const;
+    const packet = { notice_type: "VALIDATION_NOTICE", window_open: false, days_remaining: null, not_found: [], debt_category: "MEDICAL", user_goal: "NOT_MY_DEBT" } as const;
     const secrets = { savedDetails: [], letterLines: LETTER.map((l) => l.text) };
     const onDevice = await answerChip({ ...packet, not_found: [] }, "HOW_DO_I_SEND_THIS", secrets, true);
     expect(onDevice.inferenceSource).toBe("on_device");
@@ -141,14 +141,14 @@ describe("Firebase AI Logic hybrid inference, through the real SDK", () => {
   it("a chip is never sent to the cloud when the user kept the packet on the device", async () => {
     const { answerChip } = await import("../src/explain");
     availability = "unavailable";
-    const packet = { schema: "envelope.packet.v1", notice_type: "VALIDATION_NOTICE", window_open: false, end_date_printed: false, days_remaining: null, not_found: [], debt_category: "MEDICAL", user_goal: "NOT_MY_DEBT" } as const;
+    const packet = { notice_type: "VALIDATION_NOTICE", window_open: false, days_remaining: null, not_found: [], debt_category: "MEDICAL", user_goal: "NOT_MY_DEBT" } as const;
     await expect(answerChip({ ...packet, not_found: [] }, "HOW_DO_I_SEND_THIS", { savedDetails: [], letterLines: [] }, false)).rejects.toThrow();
     expect(sent).toHaveLength(0);
   });
 
   it("option explanations run PREFER_IN_CLOUD", async () => {
     const { explainOption } = await import("../src/explain");
-    const packet = { schema: "envelope.packet.v1", notice_type: "VALIDATION_NOTICE", window_open: false, end_date_printed: false, days_remaining: null, not_found: [], debt_category: "MEDICAL", user_goal: "NOT_MY_DEBT" } as const;
+    const packet = { notice_type: "VALIDATION_NOTICE", window_open: false, days_remaining: null, not_found: [], debt_category: "MEDICAL", user_goal: "NOT_MY_DEBT" } as const;
     const r = await explainOption({ ...packet, not_found: [] }, "NOT_MY_DEBT", { savedDetails: [], letterLines: [] });
     expect(r.inferenceSource).toBe("in_cloud");
     expect(sent).toHaveLength(1);
@@ -156,7 +156,7 @@ describe("Firebase AI Logic hybrid inference, through the real SDK", () => {
 
   it("the guard blocks a packet with an invented free-text value before any request", async () => {
     const { explain } = await import("../src/explain");
-    const bad = { schema: "envelope.packet.v1", notice_type: "VALIDATION_NOTICE", window_open: false, end_date_printed: false, days_remaining: null, not_found: [], debt_category: "Jordan Sample", user_goal: "NOT_MY_DEBT" };
+    const bad = { notice_type: "VALIDATION_NOTICE", window_open: false, days_remaining: null, not_found: [], debt_category: "Jordan Sample", user_goal: "NOT_MY_DEBT" };
     await expect(explain(bad as never, { savedDetails: [], letterLines: [] })).rejects.toThrow(/blocked by the guard/);
     expect(sent).toHaveLength(0);
   });

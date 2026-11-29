@@ -26,7 +26,7 @@ const click = async (sel) => {
 };
 await shot("01-start");
 await click(`[data-sample="${sample}"]`);
-await page.waitForFunction(() => !document.querySelector(".spinner"), { timeout: 120000 });
+await page.waitForFunction(() => window.__envelope && !["start", "reading"].includes(window.__envelope.state.step), { timeout: 180000 });
 await shot("02-after-read");
 if (await page.$(".quote")) {
   await page.click(".quote");

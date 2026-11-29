@@ -10,11 +10,12 @@ import { CHIP_LABEL, CHIP_LOCAL, itemLabel, officialGuidance, OPTION_LOCAL, GUID
 import type { GateResult } from "./core/grounding";
 import type { Line } from "./core/lines";
 import { reminderIcs } from "./core/reminder";
+import { markPrivate, type Marked } from "./core/privacy";
 import { PACKET_JSON_SCHEMA, QUESTION_CHIPS, USER_GOALS, type Packet, type QuestionChip, type UserGoal } from "./core/schema";
 import { assembleLetter, EMPTY_DETAILS, letterToText, TEMPLATES, type Details } from "./core/templates";
 import { installCapture, onRequest, requests, setSecrets } from "./evidence";
 import { answerChip, explain, explainOption } from "./explain";
-import { recognise } from "./ocr";
+import { recognise, warmOcr } from "./ocr";
 import { nanoRead, rulesRead, type CallTrace } from "./reader";
 import { BUILT_IN, BUILT_IN_LABEL, buildLetters } from "./samples/letters";
 import { renderLetter } from "./samples/render";
@@ -40,6 +41,7 @@ interface State {
   trace: CallTrace[];
   readerNote: string | null;
   court: { state: CourtState; signals: CourtSignal[] } | null;
+  marked: Marked[];
   courtOverride: boolean;
   highlight: number | null;
   goal: UserGoal | null;
@@ -72,6 +74,7 @@ const S: State = {
   trace: [],
   readerNote: null,
   court: null,
+  marked: [],
   courtOverride: false,
   highlight: null,
   goal: null,
@@ -169,7 +172,7 @@ function viewStart(): string {
 // ---------- Reading ----------
 
 function viewReading(): string {
-  return `<section class="center"><div class="spinner"></div><p class="lead">${esc(S.progress)}</p><p class="muted">Nothing leaves this device while it reads.</p></section>`;
+  return `<section class="center" role="status" aria-live="polite"><div class="spinner"></div><p class="lead">${esc(S.progress)}</p><p class="muted">The letter does not leave this device while it is read.</p></section>`;
 }
 
 async function startFromCanvas(canvas: HTMLCanvasElement): Promise<void> {
@@ -182,7 +185,8 @@ async function startFromCanvas(canvas: HTMLCanvasElement): Promise<void> {
   const { lines, ms } = await recognise(canvas);
   S.lines = lines;
   S.ocrMs = ms;
-  setSecrets({ savedDetails: [], letterLines: lines.map((l) => l.text) });
+  S.marked = markPrivate(lines);
+  setSecrets({ savedDetails: S.marked.map((m) => m.value), letterLines: lines.map((l) => l.text) });
   S.rules = rulesRead(lines);
   S.rulesFindings = decide(S.rules, lines, deviceDate(), "rules");
   S.device = await deviceStatus();
@@ -323,21 +327,23 @@ function viewResult(): string {
   const items = f.items
     .map((i) => `<li class="${i.needsReview ? "needs-row" : ""}"><span>${esc(itemLabel(i.item))}</span><span class="state">${STATE_WORDS[i.state]}${i.needsReview ? " · needs review" : ""}</span>${i.line ? `<button class="link" data-line="${i.line}">line ${i.line}</button>` : ""}</li>`)
     .join("");
-  return `${judgeTip("The deadline card comes first. Tap the quoted line or any “line” link: the line lights up on the page. This ran on this device; try it with the network off.")}
+  return `${judgeTip(`The deadline card comes first. Tap the quoted line or any “line” link: the line lights up on the page. ${f.reader === "gemini-nano" ? "Gemini Nano read this on this device; the badge comes from the SDK's report." : "Gemini Nano is not available here, so fixed rules read this on this device."} Reading works with the network off once the page has loaded.`)}
   ${S.court?.state === "REVIEW" && S.courtOverride ? `<p class="needs">You confirmed this is not a court document.</p>` : ""}
   <div class="split"><div>${deadlineCard(f)}${readerLine(f)}
     <p><strong>${esc(TYPE_WORDS[f.noticeType])}</strong>${f.debtCategory !== "UNRESOLVED" ? ` · ${esc(f.debtCategory.replace(/_/g, " ").toLowerCase())} debt` : ""}</p>
+    ${f.noticeType !== "VALIDATION_NOTICE" ? `<p class="caution">This does not look like a validation notice. The federal dispute period starts with a validation notice, so the deadline and checklist may not apply to this letter. You can still use the CFPB's sample letters.</p>` : ""}
     <h2>Federal checklist, as observed</h2><ul class="items">${items}</ul>
     <p class="muted">Envelope reports what it found and did not find in the reviewed text. It does not decide whether a notice is valid or whether a debt is owed.</p>
     <label class="toggle"><input type="checkbox" data-act="compare" ${S.compare ? "checked" : ""}> Compare with the fixed-rules reader</label>${compareView()}
-    <button class="primary" data-go="goal">Next: what do you want to do?</button></div>
+    <button class="primary" data-go="goal">Next: what do you want to do?</button>
+    <p class="warning-line small">${esc(CAPTURE_WARNING)}</p></div>
     <div>${letterView()}</div></div>`;
 }
 
 // ---------- Goal ----------
 
 function viewGoal(): string {
-  return `${judgeTip("Pick “I do not owe this debt”. The choice becomes one code in the packet.")}<h1>What do you want to do?</h1>
+  return `${judgeTip("Pick “I do not recognise this debt”. The choice becomes one code in the packet.")}<h1>What do you want to do?</h1>
     <div class="goals">${USER_GOALS.map((g) => `<button class="goal ${S.goal === g ? "on" : ""}" data-goal="${g}"><strong>${esc(TEMPLATES[g].title)}</strong><span>${esc(OPTION_LOCAL[g].text)}</span></button>`).join("")}</div>
     <p class="muted">Each choice is one of the CFPB's five sample letters.</p>`;
 }
@@ -345,10 +351,8 @@ function viewGoal(): string {
 // ---------- What leaves ----------
 
 const PACKET_WORDS: Record<keyof Packet, string> = {
-  schema: "Packet version",
   notice_type: "Kind of letter",
   window_open: "Dispute window open",
-  end_date_printed: "End date printed and confirmed",
   days_remaining: "Days remaining",
   not_found: "Checklist items not found",
   debt_category: "Kind of debt",
@@ -366,9 +370,18 @@ function viewLeaves(): string {
     <table class="packet">${rows}</table>
     <p class="${g.ok ? "ok" : "stopline"}">${g.ok ? "Guard: passed. Every value is an allowed code, a true/false or a bounded number. There is no text field." : `Guard: blocked. ${esc(g.reasons.join(" "))}`}</p>
     <h2>Stays on this device</h2><ul>${stays.map((s) => `<li>${s}</li>`).join("")}</ul>
+    ${markedView()}
     <p class="muted">After you approve, this packet is processed by Gemini in the cloud through Firebase AI Logic, with Google Search grounding. Envelope has no server, database or account of its own. ${monitoringLine()}</p>
-    ${cloud.ready ? `<div class="row"><button class="primary" data-act="approve" ${g.ok ? "" : "disabled"}>Approve and explain</button><button class="secondary" data-act="keep-local">Keep it on this device</button></div>` : `<p class="needs">The cloud step is switched off in this copy. </p><button class="primary" data-act="keep-local">Continue on this device</button>`}
+    ${cloud.ready ? `<div class="row"><button class="primary" data-act="approve" ${g.ok ? "" : "disabled"}>Approve and explain</button><button class="secondary" data-act="keep-local">Keep it on this device</button></div>` : `<p class="offline-note">The cloud step is switched off in this copy.</p><button class="primary" data-act="keep-local">Continue on this device</button>`}
   </div></div>`;
+}
+
+function markedView(): string {
+  if (!S.marked.length) return "";
+  const kinds = [...new Set(S.marked.map((m) => m.kind))];
+  return `<details><summary>Marked on this letter by plain code: ${S.marked.length} values (${kinds.join(", ")}). Every request is scanned for each of them.</summary><ul class="marked">${S.marked
+    .map((m) => `<li><button class="link" data-line="${m.line}">line ${m.line}</button> ${esc(m.kind)}: <code>${esc(m.value)}</code></li>`)
+    .join("")}</ul></details>`;
 }
 
 function monitoringLine(): string {
@@ -408,13 +421,13 @@ function viewExplain(): string {
       <h2>Official CFPB guidance</h2><p class="muted">Envelope's built-in summary of CFPB pages read ${humanDate(GUIDANCE_READ_ON)}.</p>${guidanceList(officialGuidance(p))}`;
   }
   const opt = S.option;
-  const optHtml = !opt ? "" : "local" in opt ? `<p>${esc(opt.local.text)} <a href="${opt.local.url}" target="_blank" rel="noopener">${esc(opt.local.source)}</a></p>` : `<p>${badge(opt.inferenceSource)} ${esc(opt.text)}</p>`;
+  const optHtml = !opt ? "" : "local" in opt ? `<p>${esc(opt.local.text)} <a href="${opt.local.url}" target="_blank" rel="noopener">${esc(opt.local.source)}</a></p>` : `<p>${badge(opt.inferenceSource)} ${esc(opt.text)}</p><p class="muted">General explanation by Gemini, not tied to an official source. It is not legal advice.</p>`;
   const chips = QUESTION_CHIPS.map((c) => {
     const a = S.chips[c];
-    const ans = !a ? "" : "local" in a ? `<p class="chip-a">${esc(a.local.text)} <a href="${a.local.url}" target="_blank" rel="noopener">${esc(a.local.source)}</a> <span class="muted">${esc(a.note)}</span></p>` : `<p class="chip-a">${badge(a.inferenceSource)} ${esc(a.text)}</p>`;
+    const ans = !a ? "" : "local" in a ? `<p class="chip-a">${esc(a.local.text)} <a href="${a.local.url}" target="_blank" rel="noopener">${esc(a.local.source)}</a> <span class="muted">${esc(a.note)}</span></p>` : `<p class="chip-a">${badge(a.inferenceSource)} ${esc(a.text)} <span class="muted">(general explanation, no source attached)</span></p>`;
     return `<div><button class="chip" data-chip="${c}">${esc(CHIP_LABEL[c])}</button>${ans}</div>`;
   }).join("");
-  return `${judgeTip("Every operative sentence carries an approved official source and the retrieval date. The badge comes from the SDK's report of where the answer ran. Tap a question: it runs on this device first.")}
+  return `${judgeTip("Under “From official sources”, every sentence rests on an approved official source, with the retrieval date. The answers about your choice and the questions below are general explanations without a source and say so. Badges come from the SDK's report of where each answer ran. Questions run on this device first.")}
     <h1>Your options, explained</h1>${main}
     <h2>About your choice: ${esc(TEMPLATES[S.goal!].title)}</h2>${optHtml}
     <h2>Questions</h2><div class="chips">${chips}</div>
@@ -479,7 +492,7 @@ async function runChip(c: QuestionChip): Promise<void> {
 
 function detailValues(): string[] {
   const d = S.details;
-  return [d.yourName, d.yourAddress, d.collectorAddress, d.accountNumber, d.lawyerContact, d.allowedMail, d.allowedPhone].filter((v) => v.trim());
+  return [d.yourName, d.yourAddress, d.collectorAddress, d.accountNumber, d.lawyerContact, d.allowedMail, d.allowedPhone, ...S.marked.map((m) => m.value)].filter((v) => v.trim());
 }
 
 const FIELDS: [keyof Details, string, UserGoal[] | null][] = [
@@ -685,6 +698,8 @@ const cloud = { ready: false, appCheck: "off", rc: "off" };
 
 (async () => {
   render();
+  warmOcr().catch(() => undefined);
+  if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => undefined);
   const rt = await getRuntime();
   cloud.ready = rt.cloudReady;
   cloud.appCheck = rt.appCheck;

@@ -66,7 +66,7 @@ const OPEN = "I am responding to your contact about collecting a debt. You conta
 export const TEMPLATES: Record<UserGoal, Template> = {
   NOT_MY_DEBT: {
     goal: "NOT_MY_DEBT",
-    title: "I do not owe this debt",
+    title: "I do not recognise this debt",
     saying: "This is not my debt.",
     file: "cfpb_debt-collection-letter_1-not-my-debt.doc",
     salutation: "named",
