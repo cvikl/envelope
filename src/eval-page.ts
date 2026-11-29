@@ -50,12 +50,13 @@ interface Row {
   return {
     source: "CFPB Model Validation Notice (English), files.consumerfinance.gov, PDF page 3, 150 dpi",
     ocrMs: ms,
-    lines: lines.length,
+    lineCount: lines.length,
     deadline: f.deadline,
     deadlineLine: lines.find((l) => l.n === f.deadline.line)?.text ?? null,
     noticeType: f.noticeType,
     items: f.items.map((i) => [i.item, i.state, i.line, i.line ? lines.find((l) => l.n === i.line)?.text : null]),
     court: court.state,
+    lines: lines.map((l) => l.text),
     truth: { endDate: "2020-08-28", noticeType: "VALIDATION_NOTICE", court: "CLEAR" },
   };
 };
