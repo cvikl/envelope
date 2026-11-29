@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { validatePacket, serializePacket, type Packet } from "../src/core/packet";
+import { validatePacket, serializePacket, USER_GOALS, type Packet } from "../src/core/packet";
 import { guardOutbound, scanForIdentity } from "../src/core/guard";
 import { parsePrintedDate, daysBetween, assessDeadline } from "../src/core/dates";
 import { reviewRecord, buildPacket } from "../src/core/record";
 import { courtSignals } from "../src/core/court";
 import { rulesOnlyDeadline } from "../src/core/rulesBaseline";
-import { assembleLetter } from "../src/core/template";
+import { assembleLetter, EMPLOYER_LINE } from "../src/core/template";
 import { cloudPrompt, onDevicePrompt, chipPrompt, optionsPrompt, QUESTION_CHIPS } from "../src/core/prompts";
 import { SAMPLE_PRINTED_DATE, SAMPLE_PROSE_ONLY, SAMPLE_COURT } from "../src/core/samples";
 
@@ -87,10 +87,19 @@ describe("rules-only baseline", () => {
 });
 
 describe("template and prompts", () => {
-  const details = { yourName: "A", yourAddress: "B", collectorName: "C", collectorAddress: "D", accountReference: "E", today: "9 November 2026", letterDate: "F", debtDescription: "G" }; // two fields added 29 Nov with the CFPB templates
-  it("refuses to assemble without a reviewed template", () => expect(() => assembleLetter("ALREADY_PAID", details)).toThrow()); // 29 Nov: the CFPB has no sample letter for this goal; the other three are filled
+  const details = { yourName: "A", yourAddress: "B", collectorName: "C", collectorAddress: "D", accountReference: "E", today: "9 November 2026", letterDate: "F", debtDescription: "G", contactAt: "H", employerLine: "" }; // two fields added 29 Nov with the CFPB templates
+  it("refuses to assemble without a reviewed template", () => expect(() => assembleLetter("STOP_CONTACT", details, { DO_NOT_RECOGNISE: null, NEED_MORE_INFORMATION: null, STOP_CONTACT: null, HOW_TO_CONTACT_ME: null })).toThrow());
+  it("every goal ends in a printable CFPB letter (29 Nov)", () => {
+    for (const g of USER_GOALS) {
+      const out = assembleLetter(g, details);
+      expect(out.text).toContain("Sincerely,\nA"); expect(out.source).toContain("files.consumerfinance.gov");
+    }
+    const contact = assembleLetter("HOW_TO_CONTACT_ME", details).text;
+    expect(contact).toContain("You can only contact me at:\n\nH\n\nThank you"); expect(contact).not.toMatch(/\n{3,}/);
+    expect(assembleLetter("HOW_TO_CONTACT_ME", { ...details, employerLine: EMPLOYER_LINE }).text).toContain("H\n\nMy employer prohibits me from receiving communications like this at work.\n\nThank you");
+  });
   it("fills every placeholder and names its source", () => {
-    const t = { DO_NOT_RECOGNISE: { goal: "DO_NOT_RECOGNISE" as const, sourceTitle: "T", sourceUrl: "https://www.consumerfinance.gov/", reviewedOn: "29 November 2026", body: "{{today}} {{yourName}} {{yourAddress}} {{collectorName}} {{collectorAddress}} {{accountReference}}" }, NEED_MORE_INFORMATION: null, ALREADY_PAID: null, STOP_CONTACT: null };
+    const t = { DO_NOT_RECOGNISE: { goal: "DO_NOT_RECOGNISE" as const, sourceTitle: "T", sourceUrl: "https://www.consumerfinance.gov/", reviewedOn: "29 November 2026", body: "{{today}} {{yourName}} {{yourAddress}} {{collectorName}} {{collectorAddress}} {{accountReference}}" }, NEED_MORE_INFORMATION: null, STOP_CONTACT: null, HOW_TO_CONTACT_ME: null };
     const out = assembleLetter("DO_NOT_RECOGNISE", details, t);
     expect(out.text).toBe("9 November 2026 A B C D E"); expect(out.source).toContain("consumerfinance.gov");
   });

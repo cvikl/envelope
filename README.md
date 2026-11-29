@@ -24,7 +24,7 @@ Firebase AI Logic for web has four inference modes. Envelope uses each one for a
 
 Files: the read is `src/ai/read.ts`; the three packet calls are `src/ai/packetCalls.ts`; the plain code is `src/core/` (record, dates, packet, guard, template) and `src/lib/` (the extra checks below).
 
-The four model instances are created once, one per mode, in `src/ai/firebase.ts`. The letter text is passed to the on-device model and to nothing else: only `src/ai/read.ts` imports it, and only `src/ai/packetCalls.ts` imports the other three, each call taking the guarded packet as its only data. A test fails if any other file imports them (`test/isolation.test.ts`).
+The four model instances are created once, one per mode, in `src/ai/firebase.ts`: the on-device reader at page load on a Firebase app with no App Check, and the three packet models, with App Check, only on the first cloud call after the person presses Approve. The letter text is passed to the on-device model and to nothing else: only `src/ai/read.ts` imports it, and only `src/ai/packetCalls.ts` imports the other three, each call taking the guarded packet as its only data. A test fails if any other file imports them (`test/isolation.test.ts`).
 
 Every result carries a badge taken from the SDK's own `inferenceSource` report: **On this device** or **In the cloud**. If Gemini Nano is not ready, a rules-only reader runs on the device and the badge says **Fixed rules on this device**; the letter never falls back to the cloud, because `ONLY_ON_DEVICE` refuses instead.
 
@@ -43,12 +43,13 @@ Other safeguards, all plain code:
 - **Wording rules** (`src/lib/wording.ts`): model text that says a debt is not owed, a notice is invalid or non-compliant, a debt is time-barred, or that advises paying, is refused.
 - **Remote Config** has one flag, `cloud_enabled`. It can only switch the cloud off.
 - **No backend of our own.** No server, database or account. The cloud path is Firebase AI Logic with App Check.
+- **Nothing reaches Google before Approve.** App Check and its reCAPTCHA script, Remote Config and the cloud models start on the first cloud call, so loading the app and reading a letter make no request to Google.
 
 ## Check it yourself in two minutes
 
 1. Open https://envelope-706fd.web.app/app in Chrome on desktop and press "Read the example letter".
 2. Turn Wi-Fi off. The letter is still read, and the result carries the badge "On this device".
-3. Turn Wi-Fi on, open DevTools, go to Network, choose a goal and press "Approve and explain". The request body holds the six fields and the fixed instructions, nothing else.
+3. Turn Wi-Fi on, open DevTools, go to Network, choose a goal: nothing has gone to Google yet. Press "Approve and explain". The request body holds the six fields and the fixed instructions, nothing else.
 
 ## Run it
 
@@ -68,13 +69,13 @@ npm run dev
 
 ## Tests
 
-`npm test` runs 62 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
+`npm test` runs 66 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
 
 ## Compare: Gemini Nano against a rules-only reader
 
 The same letters, read by Gemini Nano on the device and by a rules-only reader (`src/core/rulesBaseline.ts`), and checked by the same plain code. A deadline counts only when plain code confirms the exact printed date. All letters are fictional and were written by us. Measured in Chrome 158 on Linux on 29 November 2026, with the device date fixed at that day; every raw answer is in `docs/results/` and `docs/results/SUMMARY.txt` re-scores them (`node scripts/score.mjs <file>`).
 
-Two plain-code steps run on every reading, from either reader, before anything is shown: `src/lib/normalise.ts` (a quoted date that sits one line away from the line the model named is moved to that line; a "date" that is really a number of days becomes "only a rule is stated") and `src/lib/disputeLine.ts` (a date is confirmed only on a line about disputing, never on a line about paying). Then `reviewRecord` and the checklist check decide. Both steps were added on 29 Nov after the first runs on these letters, so the letters are not a held-out test.
+Two plain-code steps run on every reading, from either reader, before anything is shown: `src/lib/normalise.ts` (a quoted date that sits one line away from the line the model named is moved to that line; a "date" that is really a number of days becomes "only a rule is stated") and `src/lib/disputeLine.ts` (a date is confirmed only on a line about disputing, never on a line about paying). Then `reviewRecord` and the checklist check decide (`src/lib/checkFacts.ts`: a line with "As of", a date and an amount is the itemization date; a line with "Between" and amounts, or "you were charged", is the itemization; a "RE:" line naming a company is the creditor; on these, plain code wins over the model). Both steps were added on 29 Nov after the first runs on these letters, so the letters are not a held-out test.
 
 | On the 60-letter set (18 printed deadlines, 12 stating only a 30-day rule, 15 court papers, 15 other collection letters) | Gemini Nano | Rules-only reader |
 |---|---|---|
@@ -99,7 +100,7 @@ The CFPB's own model validation notice ([PDF](https://files.consumerfinance.gov/
 - Federal rules only. No state law.
 - The court-document stop detects common signals. It does not recognise every court document, and it also stops on a collection letter that merely mentions a summons.
 - The sample letters are fictional and were written by us. The photo path uses text recognition in the browser and was not tested on photographs of real letters.
-- The CFPB publishes no sample letter for a debt already paid, so that goal has no reply letter.
+- The CFPB publishes no sample letter for a debt already paid, so Envelope offers the CFPB's "Here's how to contact me" letter in its place; all four goals end in a printable CFPB letter.
 - Not reviewed by a lawyer.
 - The grounded explanation uses Search grounding, which needs paid quota; the hosted app runs it on a hackathon quota project. If the cloud cannot answer, the app says so and shows its built-in CFPB guidance instead, and everything on the device keeps working.
 

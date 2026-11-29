@@ -62,30 +62,52 @@ function setupAppCheck(app: FirebaseApp): AppCheckMode {
 }
 
 const cfg = readConfig();
-// Without a Firebase config the app still runs on the device: ONLY_ON_DEVICE makes no request,
-// and every cloud step says it is switched off in this copy.
-const app = initializeApp(cfg ?? { apiKey: "device-only", projectId: "device-only", appId: "device-only" });
-export const appCheckMode: AppCheckMode = cfg ? setupAppCheck(app) : "off";
+// Two Firebase apps. The device app only reads the letter (ONLY_ON_DEVICE) and makes no request.
+// The cloud app, with App Check and reCAPTCHA, is created on the first cloud call, after the
+// person presses Approve, so nothing reaches Google while a letter is being read (29 Nov 2026).
+const deviceApp = initializeApp(cfg ?? { apiKey: "device-only", projectId: "device-only", appId: "device-only" }, "device");
+const appCheckPlanned: AppCheckMode = !cfg ? "off" : import.meta.env.DEV && env.VITE_APPCHECK_DEBUG === "true" ? "debug" : env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY ? "recaptcha-enterprise" : env.VITE_RECAPTCHA_V3_SITE_KEY ? "recaptcha-v3" : "off";
+/** The App Check provider that starts on the first cloud call. Nothing is loaded at page load. */
+export const appCheckMode: AppCheckMode = appCheckPlanned;
 export const projectId: string | null = cfg?.projectId ?? null;
 /** True when a Firebase config is present. Nothing is fetched to know this. */
 export const cloudConfigured = !!cfg;
-const ai = getAI(app, { backend: new GoogleAIBackend() });
 
 const TEXT_EN = [{ type: "text" as const, languages: ["en"] }];
 const deviceCreate: LanguageModelCreateOptions = { expectedInputs: TEXT_EN, expectedOutputs: TEXT_EN };
-const cloud = (grounded: boolean) => ({
+const cloudParams = (grounded: boolean) => ({
   model: CLOUD_MODEL,
   generationConfig: { temperature: 0.2, maxOutputTokens: 1400 },
   ...(grounded ? { tools: [{ googleSearch: {} }] } : {}),
 });
 
-export const readModel = getGenerativeModel(ai, {
+export const readModel = getGenerativeModel(getAI(deviceApp, { backend: new GoogleAIBackend() }), {
   mode: InferenceMode.ONLY_ON_DEVICE,
   onDeviceParams: { createOptions: deviceCreate, promptOptions: { responseConstraint: letterRecordSchema as unknown as object } },
 });
-export const chipModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: cloud(false), onDeviceParams: { createOptions: deviceCreate } });
-export const optionsModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: cloud(false), onDeviceParams: { createOptions: deviceCreate } });
-export const explainModel = getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: cloud(true) });
+
+type Model = ReturnType<typeof getGenerativeModel>;
+let cloudSide: { app: FirebaseApp; chip: Model; options: Model; explain: Model } | null = null;
+/** Created once, on the first cloud call: App Check first, then the three packet-only models. */
+function cloud() {
+  if (!cloudSide) {
+    if (!cfg) throw new Error("The cloud is not set up in this copy of Envelope.");
+    const app = initializeApp(cfg, "cloud");
+    setupAppCheck(app);
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    cloudSide = {
+      app,
+      chip: getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: cloudParams(false), onDeviceParams: { createOptions: deviceCreate } }),
+      options: getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: cloudParams(false), onDeviceParams: { createOptions: deviceCreate } }),
+      explain: getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: cloudParams(true) }),
+    };
+  }
+  return cloudSide;
+}
+const lazy = (pick: (c: NonNullable<typeof cloudSide>) => Model) => ({ generateContent: (prompt: string) => pick(cloud()).generateContent(prompt) });
+export const chipModel = lazy((c) => c.chip);
+export const optionsModel = lazy((c) => c.options);
+export const explainModel = lazy((c) => c.explain);
 
 // ---- Remote Config: one flag, cloud_enabled. It can only make the app stricter. Fetched on the
 // first cloud call (after the person approves), never at page load. ----
@@ -103,7 +125,7 @@ export function cloudPolicy(): Promise<CloudPolicy> {
     policyPromise = (async (): Promise<CloudPolicy> => {
       if (!cfg) return { configured: false, enabled: false, remoteConfig: "off" };
       try {
-        const rc = getRemoteConfig(app);
+        const rc = getRemoteConfig(cloud().app);
         rc.settings.minimumFetchIntervalMillis = 3_600_000;
         rc.settings.fetchTimeoutMillis = 4_000;
         rc.defaultConfig = { cloud_enabled: true };

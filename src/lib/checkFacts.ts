@@ -27,9 +27,35 @@ const PRESENT: Partial<Record<ReviewedFact["item"], RegExp>> = {
   ITEMIZATION: /\bcharged\b[^.]*\b(interest|fees)\b|\b(interest|fees)\b[^.]*\$\s?\d|\bpaid or (were )?credited\b/i,
 };
 
+// "Found" by plain code (29 Nov 2026, after a review of sample 1 gave three different checklists in
+// three runs): a line that plainly carries the item makes it FOUND on that line, whatever the model
+// said. Applied the same way to both readers; where plain code and the model disagree, plain code wins.
+const FOUND_BY_CODE: Partial<Record<ReviewedFact["item"], (t: string) => boolean>> = {
+  // "As of June 1, 2026, you owed $1,190.00": the itemization date, with its amount on the line.
+  ITEMIZATION_DATE: (t) => /\bas of\b/i.test(t) && hasDate(t) && hasAmount(t),
+  // "Between June 1, 2026 and today you were charged $94.60 in interest": the itemization.
+  ITEMIZATION: (t) => hasAmount(t) && (/\bbetween\b[^.]*\$\s?\d/i.test(t) || /\byou were charged\b/i.test(t)),
+  // "RE: Brightwave Wireless, reference ...": a reference line that names a company.
+  CREDITOR_NAME: (t) => /^\s*(RE|Re|re)\s*:\s*(account with\s+)?[A-Z][A-Za-z&'.-]*[A-Za-z]/.test(t) && !/^\s*re\s*:\s*(account|acct|reference|ref)\b[^A-Z]*$/i.test(t),
+};
+
+/** The first line (1-based) that plain code reads as carrying the item, or null. */
+export function codeLine(item: ReviewedFact["item"], lines: string[]): number | null {
+  const test = FOUND_BY_CODE[item];
+  const present = PRESENT[item];
+  let i = test ? lines.findIndex((l) => test(l)) : -1;
+  // The wordings plain code already trusts as "the letter carries it" also give the line.
+  if (i < 0 && present) i = lines.findIndex((l) => present.test(l));
+  return i < 0 ? null : i + 1;
+}
+
 export function checkFacts(rev: Reviewed, lines: string[]): Reviewed {
   const problems = [...rev.problems];
   const facts = rev.facts.map((f): ReviewedFact => {
+    // The dispute end date on the checklist follows the deadline card: found where plain code confirmed it.
+    if (f.item === "DISPUTE_END_DATE" && rev.deadline.state === "confirmed" && rev.deadline.line) return { item: f.item, state: "FOUND", line: rev.deadline.line };
+    const byCode = codeLine(f.item, lines);
+    if (byCode) return { item: f.item, state: "FOUND", line: byCode };
     if (f.item === "DISPUTE_END_DATE" && f.state === "FOUND" && rev.deadline.state !== "confirmed") {
       problems.push("the dispute end date was not confirmed by plain code");
       return { ...f, state: "NEEDS_REVIEW" };

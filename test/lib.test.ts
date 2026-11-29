@@ -110,14 +110,65 @@ describe("never-say list from the concept note", () => {
 });
 
 describe("checkFacts: a 'not found' claim must survive plain code", () => {
-  it("turns not-found collector and creditor names into Unresolved when the letter shows them", async () => {
+  it("never lets a not-found claim stand when the letter shows the item", async () => {
     const { checkFacts } = await import("../src/lib/checkFacts");
     const { REAL_CFPB_NOTICE } = await import("../src/samples/realNotice");
     const rev = { noticeType: "VALIDATION_NOTICE", debtCategory: "CREDIT_CARD", deadline: { state: "needs_review", reason: "x" }, problems: [],
       facts: [{ item: "COLLECTOR_NAME", state: "NOT_FOUND", line: null }, { item: "CREDITOR_NAME", state: "NOT_FOUND", line: null }, { item: "ITEMIZATION", state: "NOT_FOUND", line: null }] } as never;
     const out = checkFacts(rev, REAL_CFPB_NOTICE);
-    expect(out.facts.map((f) => f.state)).toEqual(["UNRESOLVED", "UNRESOLVED", "UNRESOLVED"]);
+    // Since 29 Nov a line that plainly carries the item makes it found on that line (the itemization is on line 14 of the real notice).
+    expect(out.facts.map((f) => f.state)).toEqual(["FOUND", "FOUND", "FOUND"]);
+    expect(out.facts[2].line).toBe(14);
     const plain = checkFacts({ ...(rev as object), facts: [{ item: "ITEMIZATION", state: "NOT_FOUND", line: null }] } as never, ["You now owe $412.18."]);
     expect(plain.facts[0].state).toBe("NOT_FOUND");
+  });
+});
+
+describe("checkFacts: plain code marks found items on their line (29 Nov review of sample 1)", () => {
+  const base = { noticeType: "VALIDATION_NOTICE", debtCategory: "MEDICAL", deadline: { state: "needs_review", reason: "x" }, problems: [] };
+  const all = ["ITEMIZATION", "ITEMIZATION_DATE", "CURRENT_AMOUNT", "DISPUTE_END_DATE", "COLLECTOR_NAME", "CREDITOR_NAME"] as const;
+  // Every combination the model could return for the two itemization rows gives the same checklist.
+  it("sample 1: both itemization rows are found on line 8, whatever the model said", async () => {
+    const { checkFacts } = await import("../src/lib/checkFacts");
+    const { buildPacket } = await import("../src/core/record");
+    const { SAMPLE_PRINTED_DATE } = await import("../src/core/samples");
+    const answers = [
+      { state: "NOT_FOUND", line: null }, { state: "UNRESOLVED", line: null }, { state: "FOUND", line: 3 }, { state: "FOUND", line: 8 }, { state: "NEEDS_REVIEW", line: 9 },
+    ];
+    for (const a of answers) {
+      const rev = { ...base, facts: all.map((item) => (item.startsWith("ITEMIZATION") ? { item, ...a } : { item, state: "UNRESOLVED", line: null })) } as never;
+      const out = checkFacts(rev, SAMPLE_PRINTED_DATE);
+      const it8 = out.facts.filter((f) => f.item.startsWith("ITEMIZATION"));
+      expect(it8, JSON.stringify(a)).toEqual([{ item: "ITEMIZATION", state: "FOUND", line: 8 }, { item: "ITEMIZATION_DATE", state: "FOUND", line: 8 }]);
+      expect(buildPacket(out, "DO_NOT_RECOGNISE").items_not_found).not.toContain("ITEMIZATION");
+      expect(buildPacket(out, "DO_NOT_RECOGNISE").items_not_found).not.toContain("ITEMIZATION_DATE");
+    }
+    // The whole checklist is the same whatever the model returns, once the deadline card is confirmed on line 9.
+    const { reviewRecord } = await import("../src/core/record");
+    const seen = new Set<string>();
+    for (const a of answers) {
+      const raw = { notice_type: "VALIDATION_NOTICE", debt_category: "MEDICAL", dispute_end: { kind: "PRINTED_DATE", line: 9, date_text: "December 2, 2026" }, checklist: all.map((item) => ({ item, ...a, state: a.state === "NEEDS_REVIEW" ? "FOUND" : a.state })) };
+      const out = checkFacts(reviewRecord(raw, SAMPLE_PRINTED_DATE, { y: 2026, m: 11, d: 29 }), SAMPLE_PRINTED_DATE);
+      seen.add(JSON.stringify(out.facts));
+    }
+    expect([...seen]).toHaveLength(1);
+    expect(JSON.parse([...seen][0])).toEqual([
+      { item: "ITEMIZATION", state: "FOUND", line: 8 }, { item: "ITEMIZATION_DATE", state: "FOUND", line: 8 }, { item: "CURRENT_AMOUNT", state: "FOUND", line: 8 },
+      { item: "DISPUTE_END_DATE", state: "FOUND", line: 9 }, { item: "COLLECTOR_NAME", state: "FOUND", line: 7 }, { item: "CREDITOR_NAME", state: "FOUND", line: 7 },
+    ]);
+  });
+  it("sample 2: the RE: line names the creditor", async () => {
+    const { checkFacts } = await import("../src/lib/checkFacts");
+    const { SAMPLE_PROSE_ONLY } = await import("../src/core/samples");
+    const rev = { ...base, facts: [{ item: "CREDITOR_NAME", state: "NOT_FOUND", line: null }] } as never;
+    expect(checkFacts(rev, SAMPLE_PROSE_ONLY).facts[0]).toEqual({ item: "CREDITOR_NAME", state: "FOUND", line: 4 });
+  });
+  it("does not invent: an account-number RE: line, a bare 'as of' line and a plain balance are not promoted", async () => {
+    const { codeLine } = await import("../src/lib/checkFacts");
+    expect(codeLine("CREDITOR_NAME", ["Re: 8841-2207-4471"])).toBeNull();
+    expect(codeLine("CREDITOR_NAME", ["Re: account 8841-2207-4471"])).toBeNull();
+    expect(codeLine("ITEMIZATION_DATE", ["As of today, please call us."])).toBeNull();
+    expect(codeLine("ITEMIZATION", ["You now owe $412.18."])).toBeNull();
+    expect(codeLine("CREDITOR_NAME", ["Re: account with Northfield Auto Finance"])).toBe(1);
   });
 });

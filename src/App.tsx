@@ -4,7 +4,7 @@ import { guardOutbound } from "./core/guard";
 import { reviewRecord, buildPacket, type Reviewed } from "./core/record";
 import type { CalendarDate } from "./core/dates";
 import { courtSignals, COURT_STOP_MESSAGE } from "./core/court";
-import { assembleLetter, TEMPLATES, type LetterDetails } from "./core/template";
+import { assembleLetter, EMPLOYER_LINE, TEMPLATES, type LetterDetails } from "./core/template";
 import { QUESTION_CHIPS, chipLabel, type QuestionChip } from "./core/prompts";
 import { START_SAMPLES } from "./core/samples";
 import { courtDecision } from "./lib/courtLines";
@@ -47,8 +47,8 @@ export const todayCal = (): CalendarDate => {
 const GOAL_TITLE: Record<UserGoal, string> = {
   DO_NOT_RECOGNISE: "I do not recognise this debt",
   NEED_MORE_INFORMATION: "I need more information",
-  ALREADY_PAID: "I have already paid this",
   STOP_CONTACT: "Stop contacting me",
+  HOW_TO_CONTACT_ME: "Tell them how to contact me",
 };
 
 const STEP_ORDER: Screen[] = ["start", "read", "goal", "leaves", "explain"];
@@ -387,7 +387,7 @@ export function App() {
 
 /** Model text: **bold** shown as bold, goal codes shown as their titles, nothing else interpreted. */
 function Md({ text }: { text: string }) {
-  const t = text.replace(/\b(DO_NOT_RECOGNISE|NEED_MORE_INFORMATION|ALREADY_PAID|STOP_CONTACT)\b/g, (c) => GOAL_TITLE[c as UserGoal]);
+  const t = text.replace(/\b(DO_NOT_RECOGNISE|NEED_MORE_INFORMATION|STOP_CONTACT|HOW_TO_CONTACT_ME)\b/g, (c) => GOAL_TITLE[c as UserGoal]);
   return <>{t.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith("**") && p.endsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : p))}</>;
 }
 
@@ -458,7 +458,7 @@ function Start(props: {
         </li>
         <li><span className={`dot ${cloudConfigured ? "ok" : ""}`} />
           {!cloudConfigured ? "The cloud explanation is not set up in this copy. Everything on this device still works." :
-            `Cloud explanation set up (project ${projectId}, App Check: ${appCheckMode}). Nothing is sent until you approve a packet.`}
+            `Cloud explanation set up (project ${projectId}, App Check: ${appCheckMode}, started when you approve). Nothing is sent until you approve a packet.`}
         </li>
       </ul>
     </section>
@@ -602,7 +602,7 @@ function Reply({ goal, reviewed, details, setDetails }: { goal: UserGoal; review
       </div>
     );
   }
-  const filled: LetterDetails = Object.fromEntries(Object.entries(details).map(([k, v]) => [k, v.trim() || `[${LABEL[k as keyof LetterDetails]}]`])) as unknown as LetterDetails;
+  const filled: LetterDetails = Object.fromEntries(Object.entries(details).map(([k, v]) => [k, k === "employerLine" ? v : v.trim() || `[${LABEL[k as keyof LetterDetails]}]`])) as unknown as LetterDetails;
   const letter = assembleLetter(goal, filled);
   const d = reviewed.deadline;
   const ics = d.state === "confirmed" && d.windowOpen ? reminderIcs(`${d.date.y}-${String(d.date.m).padStart(2, "0")}-${String(d.date.d).padStart(2, "0")}`) : null;
@@ -618,6 +618,10 @@ function Reply({ goal, reviewed, details, setDetails }: { goal: UserGoal; review
         {field("accountReference", "Account or reference number")}
         {field("letterDate", "Date of their letter")}
         {field("debtDescription", "How they described the debt", "e.g. a medical bill from Lakeside Medical Group")}
+        {goal === "HOW_TO_CONTACT_ME" && field("contactAt", "How they may contact you", "e.g. by mail at the address above only")}
+        {goal === "HOW_TO_CONTACT_ME" && (
+          <label className="check"><input type="checkbox" checked={details.employerLine !== ""} onChange={(e) => setDetails({ ...details, employerLine: e.target.checked ? EMPLOYER_LINE : "" })} /> My employer prohibits these communications at work</label>
+        )}
       </div>
       <div className="page">{letter.text}</div>
       <p className="src">{letter.source} The CFPB notes that its sample letters are not legal advice.</p>
@@ -633,6 +637,7 @@ function Reply({ goal, reviewed, details, setDetails }: { goal: UserGoal; review
 const LABEL: Record<keyof LetterDetails, string> = {
   yourName: "Your name", yourAddress: "Your address", collectorName: "Debt collector name", collectorAddress: "Debt collector address",
   accountReference: "Account number, if you have it", today: "Date", letterDate: "date", debtDescription: "any information they gave you about the debt",
+  contactAt: "Mailing address if you want to get mail, phone number and convenient times if you want to be contacted by phone", employerLine: "",
 };
 
 /** Details for the reply, filled on this device from the letter. The user's own name and address are typed by the user. */
@@ -648,5 +653,7 @@ function prefill(l: Letter, marks: Marked[]): LetterDetails {
     today: usDate(todayCal()),
     letterDate: date?.text ?? "",
     debtDescription: "",
+    contactAt: "",
+    employerLine: "",
   };
 }

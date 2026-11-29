@@ -173,3 +173,5 @@ table.results thead th { font-size: 0.85rem; color: var(--muted); font-weight: 6
 
 .l-prefig { margin: 0; }
 .l-prefig .l-pre { margin: 0 0 0.6rem; }
+.form label.check { display: flex; align-items: center; gap: 0.5rem; color: var(--ink); }
+.form label.check input { display: inline-block; width: auto; }

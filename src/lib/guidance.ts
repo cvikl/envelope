@@ -76,14 +76,14 @@ export const OPTION_LOCAL: Record<UserGoal, GuidancePoint> = {
     source: "CFPB sample letter: Tell me more about this debt",
     url: ASK,
   },
-  ALREADY_PAID: {
-    text: "The CFPB does not publish a sample letter for a debt you have already paid, so Envelope does not write one. The tear-off form on a validation notice has an 'Other' box where you can say so; keep your proof of payment and send copies, never originals.",
-    source: "CFPB Model Validation Notice (dispute form) and CFPB sample letters",
-    url: MVN,
-  },
   STOP_CONTACT: {
     text: "Asks the collector to stop all communication about the debt and records that you dispute it. Stopping contact does not cancel the debt.",
     source: "CFPB sample letter: I want the debt collector to stop contacting me",
+    url: ASK,
+  },
+  HOW_TO_CONTACT_ME: {
+    text: "Tells the collector the only way and place they may contact you about the debt, for example by mail only. The CFPB notes that making yourself too hard to reach can make it harder to work something out.",
+    source: "CFPB sample letter: Here’s how to contact me",
     url: ASK,
   },
 };

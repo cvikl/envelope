@@ -63,5 +63,5 @@ FACTS ${guardedPacketBody}`;
  * Used with InferenceMode.PREFER_IN_CLOUD. Explains the four reply options in plain words.
  * Input is the guarded packet only, so the offline fallback to the device is safe too.
  */
-export const optionsPrompt = (guardedPacketBody: string) => `A person in the United States must choose how to reply to a debt collector. The four choices are DO_NOT_RECOGNISE, NEED_MORE_INFORMATION, ALREADY_PAID and STOP_CONTACT. For each one, write two plain sentences on when a person would choose it and what it asks the collector to do. General information only, not legal advice. Do not recommend one. Do not draft a letter.
+export const optionsPrompt = (guardedPacketBody: string) => `A person in the United States must choose how to reply to a debt collector. The four choices are DO_NOT_RECOGNISE, NEED_MORE_INFORMATION, STOP_CONTACT and HOW_TO_CONTACT_ME. For each one, write two plain sentences on when a person would choose it and what it asks the collector to do. General information only, not legal advice. Do not recommend one. Do not draft a letter.
 FACTS ${guardedPacketBody}`;
