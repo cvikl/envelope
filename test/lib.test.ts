@@ -108,3 +108,16 @@ describe("never-say list from the concept note", () => {
     for (const t of ["You can ask the collector for an itemization in writing.", "The itemization date was not found in the reviewed text."]) expect(refusedWording(t), t).toBeNull();
   });
 });
+
+describe("checkFacts: a 'not found' claim must survive plain code", () => {
+  it("turns not-found collector and creditor names into Unresolved when the letter shows them", async () => {
+    const { checkFacts } = await import("../src/lib/checkFacts");
+    const { REAL_CFPB_NOTICE } = await import("../src/samples/realNotice");
+    const rev = { noticeType: "VALIDATION_NOTICE", debtCategory: "CREDIT_CARD", deadline: { state: "needs_review", reason: "x" }, problems: [],
+      facts: [{ item: "COLLECTOR_NAME", state: "NOT_FOUND", line: null }, { item: "CREDITOR_NAME", state: "NOT_FOUND", line: null }, { item: "ITEMIZATION", state: "NOT_FOUND", line: null }] } as never;
+    const out = checkFacts(rev, REAL_CFPB_NOTICE);
+    expect(out.facts.map((f) => f.state)).toEqual(["UNRESOLVED", "UNRESOLVED", "UNRESOLVED"]);
+    const plain = checkFacts({ ...(rev as object), facts: [{ item: "ITEMIZATION", state: "NOT_FOUND", line: null }] } as never, ["You now owe $412.18."]);
+    expect(plain.facts[0].state).toBe("NOT_FOUND");
+  });
+});

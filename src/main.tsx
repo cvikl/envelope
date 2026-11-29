@@ -7,10 +7,12 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import { App } from "./App";
+import { Landing } from "./Landing";
 import { installCapture } from "./lib/evidence";
 
 installCapture();
-createRoot(document.getElementById("app")!).render(<StrictMode><App /></StrictMode>);
+const isApp = location.pathname.startsWith("/app");
+createRoot(document.getElementById("app")!).render(<StrictMode>{isApp ? <App /> : <Landing />}</StrictMode>);
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
   // Hand the worker every same-origin file this page has loaded, so a reload works offline.

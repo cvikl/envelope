@@ -24,6 +24,7 @@ import { appCheckMode, cloudConfigured, deviceStatus, downloadNano, projectId, C
 import { readOnDevice, readWithRules, type ReadResult } from "./ai/read";
 import { answerChip, explainOptions, explainRules, setScanIdentity, Blocked, type Explanation, type ModelText } from "./ai/packetCalls";
 import { Compare } from "./Compare";
+import { REAL_CFPB_NOTICE, REAL_CFPB_SOURCE } from "./samples/realNotice";
 
 type Screen = "start" | "reading" | "court" | "court-confirm" | "read" | "goal" | "leaves" | "explain" | "evidence" | "compare";
 
@@ -237,6 +238,7 @@ export function App() {
         <img src="/logo_light.png" alt="Envelope" onClick={reset} style={{ cursor: "pointer" }} />
         <span className="tag">Answer the letter. Keep your identity.</span>
         <span className="spacer" />
+        <a className="link noprint" href="/">About</a>
         {screen !== "compare" && <button className="link noprint" onClick={() => setScreen("compare")}>Compare readers</button>}
         {reqs.length > 0 && <button className="link noprint" onClick={() => setScreen("evidence")}>Request evidence ({reqs.length})</button>}
       </header>
@@ -249,6 +251,7 @@ export function App() {
         {screen === "start" && (
           <Start device={device} progress={progress} error={startError} paste={paste} setPaste={setPaste} openPaste={openPaste} onFile={onFile}
             onSample={(s) => open({ title: s.title, lines: numberLines(shiftLines(s.lines, sampleOffset()).map((text) => ({ text }))), imageUrl: null, imageSize: null })}
+            onReal={() => open({ title: "The CFPB's model validation notice (real public document, 2020)", lines: numberLines(REAL_CFPB_NOTICE.map((text) => ({ text }))), imageUrl: null, imageSize: null })}
             onDownload={async () => {
               setProgress(0);
               try { await downloadNano((p) => setProgress(p)); } catch { /* status line shows the result */ }
@@ -407,14 +410,24 @@ function PacketView({ body }: { body: string }) {
 
 function Start(props: {
   device: DeviceStatus; progress: number | null; error: string | null; paste: string; setPaste: (s: string) => void; openPaste: () => void;
-  onFile: (f: File) => void; onSample: (s: { title: string; lines: string[] }) => void; onDownload: () => void;
+  onFile: (f: File) => void; onSample: (s: { title: string; lines: string[] }) => void; onReal: () => void; onDownload: () => void;
 }) {
   const { device, progress } = props;
   const fileRef = useRef<HTMLInputElement>(null);
   return (
     <section>
-      <h1>A debt collection letter, read inside this browser.</h1>
-      <p className="lead">Gemini Nano reads the letter in Chrome. Plain code checks what it found and builds a packet of five codes and one number. You see that packet before anything is sent; only then does Gemini in the cloud explain your options with current CFPB sources. Your reply is assembled from the CFPB's own sample letters.</p>
+      <h1>Answer a debt collection letter without sending it to a server.</h1>
+      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud for a sourced explanation. Your reply is built from the CFPB's own sample letters.</p>
+      <button className="btn" onClick={() => props.onSample(START_SAMPLES[0])}>Read the example letter</button>
+      <p className="muted small proofline">Built for #BuildHybridAI with Firebase AI Logic: Gemini Nano on the device, Gemini with Google Search in the cloud. Measured on 60 letters: 0 wrong deadlines confirmed; 12 of 12 rule-only letters recognised (<a href="https://github.com/cvikl/envelope/tree/main/docs/results">results</a>).</p>
+      <div className="judge">
+        <b>For a judge, three clicks</b>
+        <ol>
+          <li><b>Read the example letter</b>: the deadline card with its line and the badge "On this device" (works with Wi-Fi off).</li>
+          <li><b>Next</b>, pick a goal, <b>Next</b>: "What leaves this browser", six coded fields. Open DevTools, Network, then <b>Approve and explain</b>: the request body holds those fields and nothing from the letter.</li>
+          <li>The sourced explanation, then the reply letter built from the CFPB sample it names.</li>
+        </ol>
+      </div>
       {props.error && <p className="error">{props.error}</p>}
       <p className="warning">If this document mentions a court, lawsuit, summons, hearing, case number or response deadline, Envelope is not the right tool.</p>
       <h2>Open a sample letter</h2>
@@ -427,6 +440,7 @@ function Start(props: {
           </button>
         ))}
       </div>
+      <p><button className="link" onClick={props.onReal}>Or read a real public document: the CFPB's model validation notice</button> <span className="muted small">(<a href={REAL_CFPB_SOURCE}>source</a>; its dispute date is in 2020, so the right answer is "Needs review")</span></p>
       <h2>Or paste a letter</h2>
       <textarea rows={5} placeholder="Paste the text of the letter here. It stays in this browser." value={props.paste} onChange={(e) => props.setPaste(e.target.value)} />
       <button className="btn" disabled={!props.paste.trim()} onClick={props.openPaste}>Read the pasted letter</button>

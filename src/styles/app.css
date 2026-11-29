@@ -87,3 +87,29 @@ table.compare td.rev { color: var(--review-ink); }
 .spinner { width: 40px; height: 40px; margin: 3rem auto 1rem; border: 4px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media print { .top, .steps, .noprint { display: none !important; } .grid2 { display: block; } .page { border: 0; padding: 0; } }
+/* Landing */
+.landing .top .btn { margin: 0 0 0 1rem; }
+.l-hero { max-width: 1240px; margin: 0 auto; padding: 3rem 2rem 2rem; display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: center; }
+.l-hero h1 { font-size: 2.6rem; }
+.shot { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.l-band { max-width: 1240px; margin: 0 auto; padding: 2.2rem 2rem; border-top: 1px solid var(--line); }
+.l-band h2 { font-size: 1.6rem; font-weight: 800; margin-top: 0; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 1rem 0; }
+.figs.two { grid-template-columns: 1fr 1fr; }
+.figs > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; display: grid; gap: 0.35rem; }
+.figs b { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--blue-deep); }
+.figs a { font-size: 0.8rem; color: var(--muted); }
+.flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; counter-reset: s; }
+.flow li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: grid; gap: 0.4rem; position: relative; }
+.flow li b { font-size: 1.15rem; }
+.flow code { font-family: var(--mono); font-size: 0.78rem; color: var(--blue); }
+.l-proof { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: start; }
+.l-proof pre { font-family: var(--mono); background: var(--ink); color: #e9edf2; padding: 1rem 1.2rem; border-radius: var(--radius); font-size: 0.9rem; }
+table.modes { border-collapse: collapse; width: 100%; background: var(--card); }
+table.modes td { border-bottom: 1px solid var(--line); padding: 0.55rem 0.7rem; vertical-align: top; font-size: 0.95rem; }
+table.modes code { font-family: var(--mono); font-size: 0.85rem; }
+@media (max-width: 900px) { .l-hero, .l-proof, .figs, .figs.two, .flow { grid-template-columns: 1fr; } }
+/* App first screen: the judge strip */
+.judge { background: var(--blue-tint); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin: 1rem 0; max-width: 60rem; }
+.judge ol { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.proofline { font-size: 0.95rem; }

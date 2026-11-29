@@ -17,6 +17,16 @@ const NEEDS: Partial<Record<ReviewedFact["item"], (t: string) => boolean>> = {
   DISPUTE_END_DATE: hasDate,
 };
 
+// "Not found" is a claim too: it goes into the packet as items_not_found. When the letter visibly
+// carries the item (a plain-code signal on some line), the claim becomes "Unresolved" instead.
+const PRESENT: Partial<Record<ReviewedFact["item"], RegExp>> = {
+  COLLECTOR_NAME: /\bis a debt collector\b|\bthis (office|communication) is from a debt collector\b/i,
+  CREDITOR_NAME: /\b(owe|owed) to [A-Z][\w&.,' -]{2,}|\bcreditor\b[^.]*:\s*[A-Z]/,
+  CURRENT_AMOUNT: /\b(now owe|amount of the debt now|balance (due|owed)|amount due)\b[^$]*\$\s?\d/i,
+  ITEMIZATION_DATE: /\bas of [A-Z][a-z]+\.? \d{1,2},? \d{4}/i,
+  ITEMIZATION: /\bcharged\b[^.]*\b(interest|fees)\b|\b(interest|fees)\b[^.]*\$\s?\d|\bpaid or (were )?credited\b/i,
+};
+
 export function checkFacts(rev: Reviewed, lines: string[]): Reviewed {
   const problems = [...rev.problems];
   const facts = rev.facts.map((f): ReviewedFact => {
@@ -28,6 +38,11 @@ export function checkFacts(rev: Reviewed, lines: string[]): Reviewed {
     if (f.state === "FOUND" && f.line && test && !test(lines[f.line - 1] ?? "")) {
       problems.push(`${f.item} points at a line without ${test === hasAmount ? "an amount" : "a date"}`);
       return { ...f, state: "NEEDS_REVIEW" };
+    }
+    const present = PRESENT[f.item];
+    if (f.state === "NOT_FOUND" && present && lines.some((l) => present.test(l))) {
+      problems.push(`${f.item} was reported as not found, but the letter appears to contain it`);
+      return { ...f, state: "UNRESOLVED", line: null };
     }
     return f;
   });

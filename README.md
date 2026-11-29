@@ -6,7 +6,7 @@ Envelope helps a person in the United States answer a debt collection letter. Ge
 
 Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference. Platform: Web, Chrome on desktop.
 
-- Live app: https://envelope-706fd.web.app (Chrome on desktop; Gemini Nano needs the flag below)
+- Live: https://envelope-706fd.web.app (the pitch) and https://envelope-706fd.web.app/app (the app; Chrome on desktop, Gemini Nano needs the flag below)
 - Film: added when the film is published.
 - Not legal advice. Envelope reports what it found in a letter. It never says whether a debt is owed or a notice is valid.
 
@@ -46,7 +46,7 @@ Other safeguards, all plain code:
 
 ## Check it yourself in two minutes
 
-1. Open the live app in Chrome on desktop and pick a sample letter.
+1. Open https://envelope-706fd.web.app/app in Chrome on desktop and press "Read the example letter".
 2. Turn Wi-Fi off. The letter is still read, and the result carries the badge "On this device".
 3. Turn Wi-Fi on, open DevTools, go to Network, choose a goal and press "Approve and explain". The request body holds the six fields and the fixed instructions, nothing else.
 
@@ -88,6 +88,10 @@ Two plain-code steps run on every reading, from either reader, before anything i
 On the ten letters in the Compare panel, three runs of Gemini Nano: 4 of 4 printed deadlines in every run (the rules-only reader: 3 of 4; it misses "Last day to dispute in writing: Friday, December 18, 2026"), the 30-day rule recognised in 4, 4 and 3 of 4 letters, and 0 wrong dates in every run. Gemini Nano's answers vary from run to run; plain code is what keeps the varying answers from becoming wrong dates.
 
 What this means: on these letters Gemini Nano's edge over fixed rules is reading the deadline in wording a pattern does not expect and naming the 30-day rule when no date is printed. The safety against wrong dates comes from the plain-code checks, for both readers.
+
+## A real public document
+
+The CFPB's own model validation notice ([PDF](https://files.consumerfinance.gov/f/documents/cfpb_debt-collection_model-validation-notice.pdf)), read by text recognition in the browser and then by Gemini Nano (one of the start-screen options): Gemini Nano pointed at the right line for the dispute date ("Call or write to us by August 28, 2020") and plain code marked it "Needs review: more than a year in the past", which is the right answer today. On its checklist, Gemini Nano first reported the collector's and the creditor's names as not found although the letter shows them; plain code now turns such a "not found" into "Unresolved" when the letter visibly carries the item, so it never reaches the packet as missing. The checklist is the least reliable part of the on-device read; the deadline is the part plain code checks hardest.
 
 ## Limits
 
