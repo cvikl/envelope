@@ -6,6 +6,7 @@ import { parsePrintedDate, formatDate, type CalendarDate } from "./core/dates";
 import { readOnDevice, readWithRules } from "./ai/read";
 import type { DeviceStatus } from "./ai/firebase";
 import { checkDisputeLine } from "./lib/disputeLine";
+import { normaliseRecord } from "./lib/normalise";
 
 // The Compare panel: the rules-only reader (src/core/rulesBaseline.ts) and Gemini Nano on the same
 // letters, both checked by the same plain code (reviewRecord). A reader "recovers" a deadline only
@@ -62,8 +63,8 @@ export function Compare({ device, today, onBack }: { device: DeviceStatus; today
       if (stopped) { next[i] = { ...next[i], nano: score(s.expected, null, true, null), nanoText: "Court signals (plain code stops first)" }; setRows(next.slice()); continue; }
       try {
         const r = await readOnDevice(s.lines);
-        const rev = checkDisputeLine(reviewRecord(r.raw, s.lines, today), s.lines);
-        next[i] = { ...next[i], nano: score(s.expected, rev, false, r.raw), nanoText: describe(rev), nanoMs: r.ms, nanoSource: r.source };
+        const rev = checkDisputeLine(reviewRecord(normaliseRecord(r.raw, s.lines), s.lines, today), s.lines);
+        next[i] = { ...next[i], nano: score(s.expected, rev, false, normaliseRecord(r.raw, s.lines)), nanoText: describe(rev), nanoMs: r.ms, nanoSource: r.source };
       } catch (e) {
         setErr(`Gemini Nano stopped at letter ${i + 1}: ${(e as Error).message}`);
         break;

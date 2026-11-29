@@ -45,3 +45,16 @@ it("the dispute-line check turns a confirmed payment date into Needs review, for
     expect(checkDisputeLine(reviewRecord(ok, p.lines, today), p.lines).deadline.state, p.id).toBe("confirmed");
   }
 });
+
+it("normaliseRecord moves a quoted date to the adjacent line it is on, and turns 'within thirty days' into a rule", async () => {
+  const { normaliseRecord } = await import("../src/lib/normalise");
+  const s = SAMPLES.find((x) => x.id === "form-style")!;
+  const off = { notice_type: "VALIDATION_NOTICE", debt_category: "UTILITY", dispute_end: { kind: "PRINTED_DATE", line: 9, date_text: "12/28/2026" }, checklist: [] };
+  expect(reviewRecord(off, s.lines, today).deadline.state).toBe("needs_review");
+  expect(reviewRecord(normaliseRecord(off, s.lines), s.lines, today).deadline.state).toBe("confirmed");
+  const p = SAMPLES.find((x) => x.id === "prose-short")!;
+  const rule = { notice_type: "VALIDATION_NOTICE", debt_category: "TELECOM", dispute_end: { kind: "PRINTED_DATE", line: 6, date_text: "within 30 days" }, checklist: [] };
+  expect((normaliseRecord(rule, p.lines) as { dispute_end: { kind: string } }).dispute_end.kind).toBe("RULE_ONLY");
+  const far = { ...off, dispute_end: { kind: "PRINTED_DATE", line: 3, date_text: "12/28/2026" } };
+  expect(reviewRecord(normaliseRecord(far, s.lines), s.lines, today).deadline.state).toBe("needs_review");
+});

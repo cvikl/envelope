@@ -1,7 +1,7 @@
 // Keeps Envelope usable offline after the first visit: same-origin files (the app, the text
 // recognition engine and its English model) are served from a local cache. Requests to other
 // origins, including Firebase AI Logic, are never cached or touched.
-const CACHE = "envelope-v1";
+const CACHE = "envelope-v9";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {

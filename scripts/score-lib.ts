@@ -4,6 +4,7 @@ import { SAMPLES, type Expected } from "../src/core/samples";
 import { reviewRecord } from "../src/core/record";
 import { score, type Outcome } from "../src/Compare";
 import { checkDisputeLine } from "../src/lib/disputeLine";
+import { normaliseRecord } from "../src/lib/normalise";
 import { buildLetters } from "../src/samples/letters";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -33,9 +34,10 @@ export function rescore(file: { r: { summary: { set: "samples" | "extended"; tod
   const out = file.r.rows.map((row) => {
     const c = byId.get(row.id)!;
     if (c.expected.kind === "COURT" || row.raw === null) return { id: row.id, outcome: row.outcome, ms: row.ms };
-    const rev0 = reviewRecord(row.raw, c.lines, today);
+    const raw = withCheck ? normaliseRecord(row.raw, c.lines) : row.raw;
+    const rev0 = reviewRecord(raw, c.lines, today);
     const rev = withCheck ? checkDisputeLine(rev0, c.lines) : rev0;
-    return { id: row.id, outcome: score(c.expected, rev, false, row.raw), ms: row.ms };
+    return { id: row.id, outcome: score(c.expected, rev, false, raw), ms: row.ms };
   });
   const all = cases(set, t);
   const n = (o: Outcome) => out.filter((r) => r.outcome === o).length;

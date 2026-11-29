@@ -4,10 +4,8 @@ import { fileURLToPath } from "node:url";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 // Dev server only: lets eval.html save its measurement to out/results/<name>.json. Never part of a build.
-const saveResults = {
-  name: "envelope-save-results",
-  apply: "serve" as const,
-  configureServer(server: { middlewares: { use: (path: string, fn: (req: NodeJS.ReadableStream & { method?: string; url?: string }, res: { end: (s: string) => void; statusCode: number }) => void) => void } }) {
+type Mw = { middlewares: { use: (path: string, fn: (req: NodeJS.ReadableStream & { method?: string; url?: string }, res: { end: (s: string) => void; statusCode: number }) => void) => void } };
+function saveMiddleware(server: Mw) {
     server.middlewares.use("/__save", (req, res) => {
       if (req.method !== "POST") { res.statusCode = 405; res.end("POST only"); return; }
       const name = (req.url ?? "").replace(/[^a-z0-9-]/gi, "") || "result";
@@ -19,8 +17,9 @@ const saveResults = {
         res.end("saved");
       });
     });
-  },
-};
+}
+// Dev server and local preview only (the frozen evaluation build): never part of a deployed build.
+const saveResults = { name: "envelope-save-results", configureServer: saveMiddleware, configurePreviewServer: saveMiddleware };
 
 export default defineConfig({
   plugins: [react(), saveResults],

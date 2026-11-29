@@ -13,6 +13,7 @@ import { numberLines } from "./lib/lines";
 import { buildLetters } from "./samples/letters";
 import type { CalendarDate } from "./core/dates";
 import { checkDisputeLine } from "./lib/disputeLine";
+import { normaliseRecord } from "./lib/normalise";
 
 interface Case { id: string; lines: string[]; expected: Expected }
 
@@ -46,10 +47,10 @@ export async function runCompare(opts: { reader: "nano" | "rules"; set: "samples
     }
     try {
       const r = opts.reader === "nano" ? await readOnDevice(c.lines) : readWithRules(c.lines);
-      const rev0 = reviewRecord(r.raw, c.lines, today);
+      const rev0 = reviewRecord(opts.disputeLine === false ? r.raw : normaliseRecord(r.raw, c.lines), c.lines, today);
       const rev = opts.disputeLine === false ? rev0 : checkDisputeLine(rev0, c.lines);
       const got = rev.deadline.state === "confirmed" ? `${rev.deadline.date.y}-${rev.deadline.date.m}-${rev.deadline.date.d}` : `review: ${rev.deadline.reason}`;
-      if (c.expected.kind !== "COURT") rows.push({ id: c.id, expected: c.expected, outcome: score(c.expected, rev, false, r.raw), got, ms: r.ms, source: r.source, raw: r.raw });
+      if (c.expected.kind !== "COURT") rows.push({ id: c.id, expected: c.expected, outcome: score(c.expected, rev, false, opts.disputeLine === false ? r.raw : normaliseRecord(r.raw, c.lines)), got, ms: r.ms, source: r.source, raw: r.raw });
     } catch (e) {
       rows.push({ id: c.id, expected: c.expected, outcome: "review", got: `error: ${(e as Error).message}`, ms: 0, source: "error", raw: null });
     }

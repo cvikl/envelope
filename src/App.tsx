@@ -9,6 +9,7 @@ import { QUESTION_CHIPS, chipLabel, type QuestionChip } from "./core/prompts";
 import { START_SAMPLES } from "./core/samples";
 import { courtDecision } from "./lib/courtLines";
 import { checkDisputeLine } from "./lib/disputeLine";
+import { normaliseRecord } from "./lib/normalise";
 import { numberLines, type Line } from "./lib/lines";
 import { markPrivate, type Marked } from "./lib/privacy";
 import { findDates, deviceDate } from "./lib/findDates";
@@ -117,7 +118,9 @@ export function App() {
     const b = courtSignals(texts);
     const ours = courtDecision(l.lines);
     if (b.stop || ours.state === "STOP") {
-      setCourtWhy([...new Set([...b.signals, ...ours.signals.map((s) => `${s.kind} (line ${s.line})`)])]);
+      const byKind = new Map<string, number[]>();
+      for (const sg of ours.signals) byKind.set(sg.kind, [...new Set([...(byKind.get(sg.kind) ?? []), sg.line])]);
+      setCourtWhy(byKind.size ? [...byKind].map(([k, ls]) => `${k} (line${ls.length > 1 ? "s" : ""} ${ls.join(", ")})`) : b.signals);
       setScreen("court");
       return;
     }
@@ -143,7 +146,7 @@ export function App() {
       r = readWithRules(texts);
     }
     setRead(r);
-    setReviewed(checkDisputeLine(reviewRecord(r.raw, texts, today), texts));
+    setReviewed(checkDisputeLine(reviewRecord(normaliseRecord(r.raw, texts), texts, today), texts));
     setDetails(prefill(l, markPrivate(l.lines)));
     setScreen("read");
   }
