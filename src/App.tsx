@@ -251,7 +251,10 @@ export function App() {
       </header>
       {idx >= 0 && (
         <nav className="steps noprint">
-          {STEP_LABEL.map((s, i) => <span key={s} className={i === idx ? "on" : i < idx ? "done" : ""}>{i + 1}. {s}</span>)}
+          {STEP_LABEL.map((s, i) => i < idx
+            // A finished step can be opened again; step 1 starts over with another letter (30 Nov 2026).
+            ? <button key={s} className="link done" onClick={() => (i === 0 ? reset() : setScreen(STEP_ORDER[i]!))}>{i + 1}. {s}</button>
+            : <span key={s} className={i === idx ? "on" : ""}>{i + 1}. {s}</span>)}
         </nav>
       )}
       <main>
@@ -368,6 +371,7 @@ export function App() {
             keptLocal={keptLocal} busy={busy} cloudError={cloudError} explanation={explanation} options={options} reviewed={reviewed} body={body} goal={goal}
             chipAnswers={chipAnswers} ask={ask} details={details} setDetails={setDetails} reqCount={reqs.length} showEvidence={() => setScreen("evidence")} />
         )}
+        {screen === "explain" && <p className="noprint"><button className="btn ghost" onClick={reset}>Open another letter</button></p>}
 
         {screen === "evidence" && (
           <section>

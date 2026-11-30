@@ -69,7 +69,7 @@ npm run dev
 
 ## Tests
 
-`npm test` runs 69 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
+`npm test` runs 70 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
 
 ## Compare: Gemini Nano against a rules-only reader
 

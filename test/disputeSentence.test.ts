@@ -15,3 +15,11 @@ for (const [name, p] of [["A",A],["B",B],["C",C]] as const) test(name, () => {
   const nano = run(p, { notice_type: "SETTLEMENT_OFFER", debt_category: "UNKNOWN", dispute_end: { kind: "PRINTED_DATE", line, date_text: "December 15, 2026" }, checklist: [] });
   expect(nano.state).toBe("needs_review");
 });
+
+import { rulesNoticeType, rulesDebtCategory } from "../src/ai/read";
+import { SAMPLES } from "../src/core/samples";
+test("rules reader names the example letter: a medical validation notice (Bernard, 30 Nov)", () => {
+  const s = SAMPLES.find((x) => x.id === "printed-date")!;
+  expect(rulesNoticeType(s.lines)).toBe("VALIDATION_NOTICE");
+  expect(rulesDebtCategory(s.lines)).toBe("MEDICAL");
+});

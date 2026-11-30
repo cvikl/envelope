@@ -180,3 +180,4 @@ table.results thead th { font-size: 0.85rem; color: var(--muted); font-weight: 6
 .l-figcap { margin: 0; }
 .l-figcap .l-src { margin-top: 0.6rem; }
 .l-fbh .fb-mark { width: 32px; height: 32px; margin: 0 0.6rem 0 0; vertical-align: -0.1em; }
+.steps button.link { padding: 0; border: 0; background: none; font: inherit; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
