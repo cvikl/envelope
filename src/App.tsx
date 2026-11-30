@@ -428,7 +428,7 @@ function Start(props: {
   return (
     <section>
       <h1>Answer a debt collection letter without sending it to a server.</h1>
-      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud" for a sourced explanation". Your reply is built from the CFPB's own sample letters.</p>
+      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud for a sourced explanation. Your reply is built from the CFPB's own sample letters.</p>
       <button className="btn" onClick={() => props.onSample(START_SAMPLES[0])}>Read the example letter</button>
       <p className="muted small proofline">Built for #BuildHybridAI with Firebase AI Logic: Gemini Nano on the device, Gemini{GROUNDED ? " with Google Search" : ""} in the cloud. Measured on 60 letters: 0 wrong deadlines confirmed; 12 of 12 rule-only letters recognised (<a href="https://github.com/cvikl/envelope/tree/main/docs/results">results</a>).</p>
       <div className="judge">
