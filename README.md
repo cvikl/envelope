@@ -19,7 +19,7 @@ Firebase AI Logic for web has four inference modes. Envelope uses each one for a
 | Read the letter into a typed record | `ONLY_ON_DEVICE`, structured output | The raw letter must never have a cloud path |
 | Answer a fixed question chip | `PREFER_ON_DEVICE` | Works offline. The input is the packet and a fixed question, so the cloud fallback is safe by construction |
 | Explain the four reply options | `PREFER_IN_CLOUD` | Better wording in the cloud. Offline it falls back to the device, which is safe for the same reason |
-| Explain the rules with sources | `ONLY_IN_CLOUD`, Search grounding | Needs current official sources. Receives only the approved packet |
+| Explain the rules with sources | `ONLY_IN_CLOUD`, from the built-in CFPB register (Search grounding on a paid plan) | Cites only verified official entries. Receives only the approved packet and public CFPB text |
 | Check, count, build the packet, assemble the reply | plain code | A deadline and a letter must never depend on a model |
 
 Files: the read is `src/ai/read.ts`; the three packet calls are `src/ai/packetCalls.ts`; the plain code is `src/core/` (record, dates, packet, guard, template) and `src/lib/` (the extra checks below).
@@ -69,7 +69,7 @@ npm run dev
 
 ## Tests
 
-`npm test` runs 70 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
+`npm test` runs 73 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
 
 ## Compare: Gemini Nano against a rules-only reader
 
@@ -102,7 +102,7 @@ The CFPB's own model validation notice ([PDF](https://files.consumerfinance.gov/
 - The sample letters are fictional and were written by us. The photo path uses text recognition in the browser and was not tested on photographs of real letters.
 - The CFPB publishes no sample letter for a debt already paid, so Envelope offers the CFPB's "Here's how to contact me" letter in its place; all four goals end in a printable CFPB letter.
 - Not reviewed by a lawyer.
-- The grounded explanation uses Search grounding, which needs a paid plan. The hosted app runs on the free plan (`npm run build:free`, `VITE_GROUNDING=false`): it makes no grounded call, shows the built-in CFPB guidance with its sources, and Gemini in the cloud still explains the reply options and answers the questions from the six coded fields. `npm run build` with a paid project turns grounding on. Everything on the device works either way.
+- The hosted app runs on the free plan (`npm run build:free`, `VITE_GROUNDING=false`). Gemini in the cloud explains the rules from Envelope's register of official CFPB guidance (`src/lib/register.ts`): it receives the six coded fields and the register entries that match them, cites an entry after every sentence, and plain code keeps a sentence as guidance only when the entry it cites exists, then shows that entry's consumerfinance.gov source. `npm run build` with a paid project switches the same step to Grounding with Google Search and the approved-publisher gate (`src/lib/grounding.ts`).
 
 ## Team
 

@@ -5,7 +5,9 @@
 // boundary, so the guard runs twice: on what we build, and on what the SDK actually sends.
 
 import { guardOutbound, scanForIdentity, type Identity } from "../core/guard";
-import { chipPrompt, cloudPrompt, optionsPrompt, type QuestionChip } from "../core/prompts";
+import { chipPrompt, cloudPrompt, optionsPrompt, registerPrompt, type QuestionChip } from "../core/prompts";
+import { citeGate, registerFor } from "../lib/register";
+import type { Packet } from "../core/packet";
 import { CHECKLIST_ITEMS, DEBT_CATEGORIES, NOTICE_TYPES, USER_GOALS } from "../core/packet";
 import { deviceDate } from "../lib/findDates";
 import { withRetry, type FailureKind } from "../lib/errors";
@@ -20,7 +22,7 @@ let identity: Identity = {};
 // removed from the identity values before the scan; whole values, numbers, amounts and e-mails
 // are still checked, and the network-boundary scan (src/lib/evidence.ts) checks again.
 const PROMPT_WORDS = new Set(
-  [cloudPrompt(""), chipPrompt("", "WHAT_IS_THIS_LETTER"), chipPrompt("", "WHAT_HAPPENS_IF_I_DISPUTE"), chipPrompt("", "WHAT_IF_THE_WINDOW_HAS_CLOSED"), chipPrompt("", "WHAT_SHOULD_I_KEEP"), optionsPrompt(""), ...NOTICE_TYPES, ...CHECKLIST_ITEMS, ...DEBT_CATEGORIES, ...USER_GOALS]
+  [cloudPrompt(""), registerPrompt("", [true, false].flatMap((w) => registerFor({ notice_type: "VALIDATION_NOTICE", window_open: w, days_remaining: 1, items_not_found: ["ITEMIZATION"], debt_category: "UNKNOWN", user_goal: "STOP_CONTACT" } as Packet))), chipPrompt("", "WHAT_IS_THIS_LETTER"), chipPrompt("", "WHAT_HAPPENS_IF_I_DISPUTE"), chipPrompt("", "WHAT_IF_THE_WINDOW_HAS_CLOSED"), chipPrompt("", "WHAT_SHOULD_I_KEEP"), optionsPrompt(""), ...NOTICE_TYPES, ...CHECKLIST_ITEMS, ...DEBT_CATEGORIES, ...USER_GOALS]
     .join(" ").toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 5),
 );
 const strip = (v?: string) => v?.split(/\s+/).filter((w) => !PROMPT_WORDS.has(w.toLowerCase().replace(/[^a-z]/g, ""))).join(" ") || undefined;
@@ -70,8 +72,17 @@ export interface Explanation {
 /** ONLY_IN_CLOUD with Grounding with Google Search. */
 export async function explainRules(body: string, onRetry?: (n: number, k: FailureKind) => void): Promise<Explanation> {
   await cloudAllowed();
-  // Free build: no grounded call; the built-in CFPB guidance carries the explanation.
-  if (!GROUNDED) return { gate: { operative: [], general: [], sources: [], status: "no-grounding", searchEntryPointHtml: null, retrievedOn: deviceDate() }, inferenceSource: "none" };
+  // Free build: Gemini explains from the register of official CFPB guidance and cites an entry per sentence.
+  if (!GROUNDED) {
+    const b = guarded(body);
+    const entries = registerFor(JSON.parse(b) as Packet);
+    const res = await withRetry(() => explainModel.generateContent(scanned(registerPrompt(b, entries))), { onRetry });
+    const g = citeGate(res.response.text(), entries);
+    g.operative = g.operative.filter((s) => !refusedWording(s.text));
+    g.general = g.general.filter((s) => !refusedWording(s.text));
+    if (!g.operative.length) g.status = "no-approved-source";
+    return { gate: g, inferenceSource: res.response.inferenceSource ?? "in_cloud" };
+  }
   const prompt = scanned(cloudPrompt(guarded(body)));
   const res = await withRetry(() => explainModel.generateContent(prompt), { onRetry });
   const r = res.response;

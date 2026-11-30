@@ -356,7 +356,7 @@ export function App() {
                   <h3>Leaves, if you approve</h3>
                   <PacketView body={body} />
                 </div>
-                <p className="who">If you approve, it is processed by the cloud model, Gemini ({CLOUD_MODEL}), through Firebase AI Logic{GROUNDED ? <> with Grounding with Google Search, followed by a second request for the four options in plain words</> : <>, which explains the four reply options in plain words</>}. Envelope has no server, database or account of its own.</p>
+                <p className="who">If you approve, it is processed by the cloud model, Gemini ({CLOUD_MODEL}), through Firebase AI Logic{GROUNDED ? <> with Grounding with Google Search, followed by a second request for the four options in plain words</> : <>, which explains the rules from Envelope's register of official CFPB guidance, followed by a second request for the four options in plain words</>}. Envelope has no server, database or account of its own.</p>
                 {cloudConfigured && import.meta.env.VITE_AI_MONITORING_OFF_VERIFIED === "true" && <p className="who">The team switched Firebase AI monitoring off for this project.</p>}
                 {!cloudConfigured && <p className="who">The cloud is not set up in this copy, so nothing can be sent. Everything on this device still works.</p>}
                 <button className="btn" disabled={!cloudConfigured} onClick={approve}>Approve and explain</button>
@@ -428,7 +428,7 @@ function Start(props: {
   return (
     <section>
       <h1>Answer a debt collection letter without sending it to a server.</h1>
-      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud{GROUNDED ? " for a sourced explanation" : ", which explains your reply options"}. Your reply is built from the CFPB's own sample letters.</p>
+      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud" for a sourced explanation". Your reply is built from the CFPB's own sample letters.</p>
       <button className="btn" onClick={() => props.onSample(START_SAMPLES[0])}>Read the example letter</button>
       <p className="muted small proofline">Built for #BuildHybridAI with Firebase AI Logic: Gemini Nano on the device, Gemini{GROUNDED ? " with Google Search" : ""} in the cloud. Measured on 60 letters: 0 wrong deadlines confirmed; 12 of 12 rule-only letters recognised (<a href="https://github.com/cvikl/envelope/tree/main/docs/results">results</a>).</p>
       <div className="judge">
@@ -554,7 +554,9 @@ function ExplainAndReply(p: {
         <div>
           {g && g.status === "ok" && (
             <>
-              <p><span className="badge cloud">In the cloud, from six coded fields</span><FirebaseMark /> Gemini with Google Search. Each statement below names its source, found by Google Search for this answer ({g.retrievedOn}, this device's date).</p>
+              {GROUNDED
+                ? <p><span className="badge cloud">In the cloud, from six coded fields</span><FirebaseMark /> Gemini with Google Search. Each statement below names its source, found by Google Search for this answer ({g.retrievedOn}, this device's date).</p>
+                : <p><span className="badge cloud">In the cloud, from six coded fields</span><FirebaseMark /> Gemini, writing only from Envelope's register of official CFPB guidance. Each statement names the entry it rests on and that entry's source.</p>}
               {g.operative.map((s, i) => (
                 <div key={i} className="seg"><div><Md text={s.text} /></div>
                   <div className="src">{s.sources.filter((x) => x.approved).map((x, j) => <a key={j} href={x.uri} target="_blank" rel="noreferrer">{x.publisher ?? x.title}</a>).reduce<React.ReactNode[]>((acc, el, j) => (j ? [...acc, " · ", el] : [el]), [])}</div>

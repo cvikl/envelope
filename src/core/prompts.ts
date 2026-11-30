@@ -40,6 +40,17 @@ If window_open is false and days_remaining is 0, the letter's deadline may simpl
 FACTS
 ${guardedPacketBody}`;
 
+/** Free-plan cloud prompt (30 Nov 2026): the guarded packet plus the register entries that match it.
+ * Gemini may use only the entries and cites one after every sentence; src/lib/register.ts checks it. */
+export const registerPrompt = (guardedPacketBody: string, entries: { id: string; text: string }[]) => `A person in the United States received a letter from a debt collector. You are given a small set of coded facts about it and a register of official CFPB guidance. You do not know who they are and must not ask.
+Explain in plain words, for a non-lawyer, what these facts mean together, what the person can ask the collector for, and what happens after a written dispute. Use only the register entries below; add nothing from elsewhere. Write four to six sentences, one per line, and end each line with the id of the entry it rests on in square brackets, for example [R2]. No markdown, no headings, no lists. Never write a field name or a code; say what it means. If window_open is false and days_remaining is 0, the deadline may simply not have been confirmed; do not say that the dispute period has ended. Federal rules only. Do not say whether the debt is owed or whether the notice is valid. Do not draft a letter. This is general information, not legal advice.
+
+REGISTER
+${entries.map((e) => `${e.id}: ${e.text}`).join("\n")}
+
+FACTS
+${guardedPacketBody}`;
+
 /** Question chips. Fixed questions only, so no typed text can reach a model. */
 export const QUESTION_CHIPS = ["WHAT_IS_THIS_LETTER", "WHAT_HAPPENS_IF_I_DISPUTE", "WHAT_IF_THE_WINDOW_HAS_CLOSED", "WHAT_SHOULD_I_KEEP"] as const;
 export type QuestionChip = (typeof QUESTION_CHIPS)[number];
