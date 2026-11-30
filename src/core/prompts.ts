@@ -35,7 +35,7 @@ export const letterRecordSchema = {
 
 /** Cloud prompt. Its only variable input is the guarded packet string. (29 Nov: one sentence added, because buildPacket sends an unconfirmed deadline as window_open false, days_remaining 0.) Used with ONLY_IN_CLOUD and Search grounding. */
 export const cloudPrompt = (guardedPacketBody: string) => `A person in the United States received a letter from a debt collector. You are given a small set of coded facts about it and nothing else. You do not know who they are and must not ask.
-If window_open is false and days_remaining is 0, the letter's deadline may simply not have been confirmed; do not say that the dispute period has ended. items_not_found lists items not found in the reviewed text; never say the notice missed, lacks or failed to include them. Explain in plain words, for a non-lawyer: what these facts mean together, what the person can ask the collector for, and what happens after a written dispute. Use current guidance from consumerfinance.gov and cite it. Federal rules only. Do not state any state law. Do not say whether the debt is owed or whether the notice is valid. Do not draft a letter. This is general information, not legal advice.
+If window_open is false and days_remaining is 0, the letter's deadline may simply not have been confirmed; do not say that the dispute period has ended. items_not_found lists items not found in the reviewed text; never say the notice missed, lacks or failed to include them. Explain in plain words, for a non-lawyer: what these facts mean together, what the person can ask the collector for, and what happens after a written dispute. Use current guidance from consumerfinance.gov and cite it. Federal rules only. Do not state any state law. Do not say whether the debt is owed or whether the notice is valid. Do not draft a letter. This is general information, not legal advice. Write plain sentences with no markdown, no headings and no lists. Never write a field name or a code such as window_open, days_remaining or OTHER_COLLECTION_LETTER; say in ordinary words what it means.
 
 FACTS
 ${guardedPacketBody}`;
@@ -55,7 +55,7 @@ export const chipLabel = (c: QuestionChip) => CHIP_TEXT[c];
  * Used with InferenceMode.PREFER_ON_DEVICE. The input is the guarded packet and a fixed question,
  * so if Chrome falls back to the cloud nothing personal can travel.
  */
-export const chipPrompt = (guardedPacketBody: string, chip: QuestionChip) => `Answer in three short sentences for a non-lawyer in the United States. General information only, federal rules only, not legal advice. If you are not sure, say so and point to consumerfinance.gov. Do not say whether the debt is owed.
+export const chipPrompt = (guardedPacketBody: string, chip: QuestionChip) => `Answer in three short sentences for a non-lawyer in the United States. General information only, federal rules only, not legal advice. If you are not sure, say so and point to consumerfinance.gov. Do not say whether the debt is owed. No markdown. Never write a field name or a code; say what it means.
 QUESTION ${CHIP_TEXT[chip]}
 FACTS ${guardedPacketBody}`;
 
@@ -63,5 +63,5 @@ FACTS ${guardedPacketBody}`;
  * Used with InferenceMode.PREFER_IN_CLOUD. Explains the four reply options in plain words.
  * Input is the guarded packet only, so the offline fallback to the device is safe too.
  */
-export const optionsPrompt = (guardedPacketBody: string) => `A person in the United States must choose how to reply to a debt collector. The four choices are DO_NOT_RECOGNISE, NEED_MORE_INFORMATION, STOP_CONTACT and HOW_TO_CONTACT_ME. For each one, write two plain sentences on when a person would choose it and what it asks the collector to do. General information only, not legal advice. Do not recommend one. Do not draft a letter.
+export const optionsPrompt = (guardedPacketBody: string) => `A person in the United States must choose how to reply to a debt collector. The four choices are DO_NOT_RECOGNISE, NEED_MORE_INFORMATION, STOP_CONTACT and HOW_TO_CONTACT_ME. For each one, write two plain sentences on when a person would choose it and what it asks the collector to do. General information only, not legal advice. Do not recommend one. Do not draft a letter. Name each choice in ordinary words, not as a code. No markdown except a blank line between choices. Never write a field name such as window_open; say what it means.
 FACTS ${guardedPacketBody}`;

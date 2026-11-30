@@ -11,7 +11,7 @@ import { deviceDate } from "../lib/findDates";
 import { withRetry, type FailureKind } from "../lib/errors";
 import { gate, type GateResult } from "../lib/grounding";
 import { refusedWording } from "../lib/wording";
-import { chipModel, cloudPolicy, deviceStatus, explainModel, optionsModel } from "./firebase";
+import { chipModel, cloudPolicy, deviceStatus, explainModel, GROUNDED, optionsModel } from "./firebase";
 
 let identity: Identity = {};
 
@@ -70,6 +70,8 @@ export interface Explanation {
 /** ONLY_IN_CLOUD with Grounding with Google Search. */
 export async function explainRules(body: string, onRetry?: (n: number, k: FailureKind) => void): Promise<Explanation> {
   await cloudAllowed();
+  // Free build: no grounded call; the built-in CFPB guidance carries the explanation.
+  if (!GROUNDED) return { gate: { operative: [], general: [], sources: [], status: "no-grounding", searchEntryPointHtml: null, retrievedOn: deviceDate() }, inferenceSource: "none" };
   const prompt = scanned(cloudPrompt(guarded(body)));
   const res = await withRetry(() => explainModel.generateContent(prompt), { onRetry });
   const r = res.response;

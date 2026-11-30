@@ -69,7 +69,7 @@ npm run dev
 
 ## Tests
 
-`npm test` runs 66 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
+`npm test` runs 69 tests: the 29 core tests of the v9 core (packet, guard, dates, review, court stop, rules baseline, template, prompts; one adapted when the CFPB templates were filled), the scans and the grounding gate, the import isolation rule, and integration tests through the real Firebase AI Logic SDK with Chrome's on-device model and the network replaced by test doubles (`test/sdk.test.ts`). The integration tests show the read making no request at all, and the cloud body holding only the fixed instructions and the six fields.
 
 ## Compare: Gemini Nano against a rules-only reader
 
@@ -102,7 +102,7 @@ The CFPB's own model validation notice ([PDF](https://files.consumerfinance.gov/
 - The sample letters are fictional and were written by us. The photo path uses text recognition in the browser and was not tested on photographs of real letters.
 - The CFPB publishes no sample letter for a debt already paid, so Envelope offers the CFPB's "Here's how to contact me" letter in its place; all four goals end in a printable CFPB letter.
 - Not reviewed by a lawyer.
-- The grounded explanation uses Search grounding, which needs paid quota; the hosted app runs it on a hackathon quota project. If the cloud cannot answer, the app says so and shows its built-in CFPB guidance instead, and everything on the device keeps working.
+- The grounded explanation uses Search grounding, which needs a paid plan. The hosted app runs on the free plan (`npm run build:free`, `VITE_GROUNDING=false`): it makes no grounded call, shows the built-in CFPB guidance with its sources, and Gemini in the cloud still explains the reply options and answers the questions from the six coded fields. `npm run build` with a paid project turns grounding on. Everything on the device works either way.
 
 ## Team
 

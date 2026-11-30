@@ -16,6 +16,11 @@ import { letterRecordSchema } from "../core/prompts";
 
 const env = import.meta.env;
 
+/** Grounding with Google Search needs a paid plan. The free build (VITE_GROUNDING=false, 30 Nov 2026)
+ * makes no grounded call: the explanation is the built-in CFPB guidance, the reply options and the
+ * question chips still go to Gemini in the cloud from the six coded fields. */
+export const GROUNDED = env.VITE_GROUNDING !== "false";
+
 /** The cloud model. Firebase AI Logic's current default for the Gemini Developer API (docs read 29 Nov 2026). */
 export const CLOUD_MODEL = "gemini-3.5-flash-lite";
 
@@ -99,7 +104,7 @@ function cloud() {
       app,
       chip: getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: cloudParams(false), onDeviceParams: { createOptions: deviceCreate } }),
       options: getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: cloudParams(false), onDeviceParams: { createOptions: deviceCreate } }),
-      explain: getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: cloudParams(true) }),
+      explain: getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: cloudParams(GROUNDED) }),
     };
   }
   return cloudSide;

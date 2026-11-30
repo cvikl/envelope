@@ -20,7 +20,7 @@ import { classify, PLAIN } from "./lib/errors";
 import { reminderIcs } from "./lib/reminder";
 import { requests, onRequest, setSecrets, type CapturedRequest } from "./lib/evidence";
 import { recognise, warmOcr } from "./lib/ocr";
-import { appCheckMode, cloudConfigured, deviceStatus, downloadNano, projectId, CLOUD_MODEL, type DeviceStatus } from "./ai/firebase";
+import { appCheckMode, cloudConfigured, deviceStatus, downloadNano, projectId, CLOUD_MODEL, GROUNDED, type DeviceStatus } from "./ai/firebase";
 import { readOnDevice, readWithRules, type ReadResult } from "./ai/read";
 import { answerChip, explainOptions, explainRules, setScanIdentity, Blocked, type Explanation, type ModelText } from "./ai/packetCalls";
 import { Compare } from "./Compare";
@@ -176,7 +176,7 @@ export function App() {
     setKeptLocal(false);
     setScreen("explain");
     setCloudError(null);
-    setBusy("Asking Gemini in the cloud, with Google Search grounding…");
+    setBusy(GROUNDED ? "Asking Gemini in the cloud, with Google Search grounding…" : "Asking Gemini in the cloud…");
     try {
       setExplanation(await explainRules(body, (n) => setBusy(`The cloud did not answer. Trying again (${n} of 2)…`)));
     } catch (e) {
@@ -353,7 +353,7 @@ export function App() {
                   <h3>Leaves, if you approve</h3>
                   <PacketView body={body} />
                 </div>
-                <p className="who">If you approve, it is processed by the cloud model, Gemini ({CLOUD_MODEL}), through Firebase AI Logic with Grounding with Google Search, followed by a second request for the four options in plain words. Envelope has no server, database or account of its own.</p>
+                <p className="who">If you approve, it is processed by the cloud model, Gemini ({CLOUD_MODEL}), through Firebase AI Logic{GROUNDED ? <> with Grounding with Google Search, followed by a second request for the four options in plain words</> : <>, which explains the four reply options in plain words</>}. Envelope has no server, database or account of its own.</p>
                 {cloudConfigured && import.meta.env.VITE_AI_MONITORING_OFF_VERIFIED === "true" && <p className="who">The team switched Firebase AI monitoring off for this project.</p>}
                 {!cloudConfigured && <p className="who">The cloud is not set up in this copy, so nothing can be sent. Everything on this device still works.</p>}
                 <button className="btn" disabled={!cloudConfigured} onClick={approve}>Approve and explain</button>
@@ -424,9 +424,9 @@ function Start(props: {
   return (
     <section>
       <h1>Answer a debt collection letter without sending it to a server.</h1>
-      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud for a sourced explanation. Your reply is built from the CFPB's own sample letters.</p>
+      <p className="lead">Gemini Nano reads the letter inside Chrome. Only six coded fields you approve go to Gemini in the cloud{GROUNDED ? " for a sourced explanation" : ", which explains your reply options"}. Your reply is built from the CFPB's own sample letters.</p>
       <button className="btn" onClick={() => props.onSample(START_SAMPLES[0])}>Read the example letter</button>
-      <p className="muted small proofline">Built for #BuildHybridAI with Firebase AI Logic: Gemini Nano on the device, Gemini with Google Search in the cloud. Measured on 60 letters: 0 wrong deadlines confirmed; 12 of 12 rule-only letters recognised (<a href="https://github.com/cvikl/envelope/tree/main/docs/results">results</a>).</p>
+      <p className="muted small proofline">Built for #BuildHybridAI with Firebase AI Logic: Gemini Nano on the device, Gemini{GROUNDED ? " with Google Search" : ""} in the cloud. Measured on 60 letters: 0 wrong deadlines confirmed; 12 of 12 rule-only letters recognised (<a href="https://github.com/cvikl/envelope/tree/main/docs/results">results</a>).</p>
       <div className="judge">
         <b>For a judge, three clicks</b>
         <ol>
@@ -563,7 +563,7 @@ function ExplainAndReply(p: {
           {showLocal && (
             <>
               <h2>Official CFPB guidance (built into Envelope)</h2>
-              {g && g.status !== "ok" && <p className="muted small">The cloud answer had no statement with a source from an approved official site, so it is not shown as guidance.</p>}
+              {g && g.status !== "ok" && <p className="muted small">{GROUNDED ? "The cloud answer had no statement with a source from an approved official site, so it is not shown as guidance." : "The rules come from the official CFPB guidance built into Envelope, each with its source. Gemini in the cloud explains the reply options below, from the six coded fields."}</p>}
               {local.map((pt, i) => <div key={i} className="seg"><div>{pt.text}</div><Sources p={pt} /></div>)}
             </>
           )}

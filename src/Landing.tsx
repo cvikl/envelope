@@ -150,7 +150,7 @@ user_goal        DO_NOT_RECOGNISE`}</pre>
             <tr><th>Read the letter</th><td><code>ONLY_ON_DEVICE</code>, structured output</td><td>No cloud path, ever</td></tr>
             <tr><th>Answer a fixed question</th><td><code>PREFER_ON_DEVICE</code></td><td>Fixed input, safe fallback</td></tr>
             <tr><th>Explain reply options</th><td><code>PREFER_IN_CLOUD</code></td><td>Better wording, offline fallback</td></tr>
-            <tr><th>Explain rules with sources</th><td><code>ONLY_IN_CLOUD</code>, Search grounding</td><td>Needs current official sources</td></tr>
+            <tr><th>Explain rules with sources</th><td><code>ONLY_IN_CLOUD</code>, Search grounding</td><td>{import.meta.env.VITE_GROUNDING === "false" ? "In the code; needs a paid plan, so this copy shows the built-in CFPB guidance" : "Needs current official sources"}</td></tr>
           </tbody>
         </table>
         <p className="l-src">Also App Check, a Remote Config kill switch, inference-source badges. <a href={`${REPO}/tree/main/src/ai`}>src/ai</a></p>
